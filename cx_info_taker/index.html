@@ -494,8 +494,8 @@
             </div>
             <div class="field">
               <label for="customer-phone">Cellphone number <span class="required">*</span></label>
-              <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 09XX XXX XXXX" required maxlength="30">
-              <p class="help">Enter a Philippine mobile number starting with 09 or +639.</p>
+              <input id="customer-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0999-999-9999" pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}" required maxlength="13">
+              <p class="help">Use the format 0999-999-9999.</p>
             </div>
             <div class="field">
               <label class="agreement" for="storage-agreement">
@@ -619,14 +619,24 @@
         }
 
         function isValidPhilippineMobileNumber(value) {
-          const compact = value.trim().replace(/[\s()-]/g, "");
-          return /^(?:09\d{9}|\+639\d{9})$/.test(compact);
+          let digits = value.trim().replace(/\D/g, "");
+          if (digits.startsWith("63") && digits.length === 12) digits = `0${digits.slice(2)}`;
+          return /^09\d{9}$/.test(digits);
+        }
+
+        function formatPhoneNumber(value) {
+          let digits = value.replace(/\D/g, "");
+          if (digits.startsWith("63") && digits.length === 12) digits = `0${digits.slice(2)}`;
+          digits = digits.slice(0, 11);
+          if (digits.length <= 4) return digits;
+          if (digits.length <= 7) return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+          return `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`;
         }
 
         function validatePhoneInput() {
           const phone = phoneInput.value.trim();
           phoneInput.setCustomValidity(phone && !isValidPhilippineMobileNumber(phone)
-            ? "Enter a valid Philippine mobile number, such as 09XX XXX XXXX or +63 9XX XXX XXXX."
+            ? "Enter a valid Philippine mobile number in the format 0999-999-9999."
             : "");
         }
 
@@ -762,7 +772,7 @@
         function createCustomerTextMessage(record) {
           const formattedDate = new Intl.DateTimeFormat(undefined, { month: "long", day: "numeric", year: "numeric" })
             .format(new Date(record.createdAt));
-          return `Hello ${record.name}, greetings from J V Cabiao Electronics!\n\nWe received your ${record.item || "item"} on ${formattedDate}. Your check-up is free, and we’ll message you with the results once it’s done.\n\nStorage: Free for up to 7 days from drop-off, including repair time. Time spent waiting for spare parts to arrive is not counted. After that, storage fees may apply, and unclaimed items may be recycled or sold.\n\nPlease reply “OK” to confirm and agree to these terms.\n\nThank you, and God bless!`;
+          return `J V Cabiao Electronics Repair Shop\n\nHello ${record.name},\n\nWe received your ${record.item || "item"} on ${formattedDate}. Your check-up is free, and we’ll message you with the results once it’s done.\n\nStorage: Free for up to 7 days from drop-off, including repair time. Time spent waiting for spare parts to arrive is not counted. After that, storage fees may apply, and unclaimed items may be recycled or sold.\n\nPlease reply “OK” to confirm and agree to these terms.\n\nThank you, and God bless!`;
         }
 
         async function renderRecords() {
@@ -1019,7 +1029,10 @@
         });
 
         agreementInput.addEventListener("change", updateSaveButton);
-        phoneInput.addEventListener("input", validatePhoneInput);
+        phoneInput.addEventListener("input", () => {
+          phoneInput.value = formatPhoneNumber(phoneInput.value);
+          validatePhoneInput();
+        });
         staffRecordSearch.addEventListener("input", () => {
           renderRecords().catch((error) => setMessage(`Could not search records: ${error.message}`, "error"));
         });
