@@ -314,6 +314,37 @@
         border-color: #3c617f;
         background: rgb(56 189 248 / 4%);
       }
+      .agreement.attention {
+        border-color: var(--brand-amber);
+        background: rgb(255 209 102 / 9%);
+        box-shadow:
+          0 0 0 3px rgb(255 209 102 / 15%),
+          0 0 18px rgb(255 209 102 / 16%);
+        animation: agreement-attention-pulse 1.6s ease-in-out 2;
+      }
+      .agreement-prompt {
+        display: block;
+        margin-top: 10px;
+        padding: 8px 10px;
+        border: 1px solid rgb(255 209 102 / 30%);
+        border-radius: 8px;
+        background: rgb(255 209 102 / 10%);
+        color: #ffe09a;
+        font-size: 12px;
+        font-weight: 750;
+      }
+      @keyframes agreement-attention-pulse {
+        50% {
+          box-shadow:
+            0 0 0 6px rgb(255 209 102 / 24%),
+            0 0 28px rgb(255 209 102 / 25%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .agreement.attention {
+          animation: none;
+        }
+      }
       .agreement input {
         width: 18px;
         height: 18px;
@@ -907,6 +938,14 @@
                     time; after 7 days, fees may apply, and unclaimed items may
                     be recycled or sold to recover costs.</span
                   >
+                  <span
+                    class="agreement-prompt"
+                    id="agreement-prompt"
+                    role="status"
+                    hidden
+                    >Last step: please review and accept the storage
+                    agreement.</span
+                  >
                 </span>
               </label>
             </div>
@@ -1057,6 +1096,8 @@
         const itemInput = document.getElementById("item-name");
         const issueInput = document.getElementById("item-issue");
         const agreementInput = document.getElementById("storage-agreement");
+        const agreementLabel = agreementInput.closest(".agreement");
+        const agreementPrompt = document.getElementById("agreement-prompt");
         const introTitle = document.getElementById("intro-title");
         const introDescription = document.getElementById("intro-description");
         const successDialog = document.getElementById("success-dialog");
@@ -1128,6 +1169,27 @@
               ? "Enter a valid Philippine mobile number in the format 0999-999-9999."
               : "",
           );
+        }
+
+        function scrollToStorageAgreement() {
+          agreementInput
+            .closest(".field")
+            .scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function updateAgreementPrompt() {
+          const detailsComplete = Boolean(
+            itemInput.value.trim() &&
+              nameInput.value.trim() &&
+              phoneInput.value.trim() &&
+              phoneInput.validity.valid,
+          );
+          const shouldShow = detailsComplete && !agreementInput.checked;
+          const wasHidden = agreementPrompt.hidden;
+
+          agreementPrompt.hidden = !shouldShow;
+          agreementLabel.classList.toggle("attention", shouldShow);
+          if (shouldShow && wasHidden) scrollToStorageAgreement();
         }
 
         successDialogSendSmsLink.addEventListener("click", () =>
@@ -1617,6 +1679,7 @@
             const recipient = record.phone.replace(/[^\d+]/g, "");
             successDialogSendSmsLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
             form.reset();
+            updateAgreementPrompt();
             successDialogMessage.textContent = `Thank you, ${name}! Your item record has been saved. Use the button below to prepare a text for this customer.`;
             successDialog.showModal();
           } catch (error) {
@@ -1626,18 +1689,20 @@
           }
         });
 
-        agreementInput.addEventListener("change", updateSaveButton);
+        agreementInput.addEventListener("change", () => {
+          updateSaveButton();
+          updateAgreementPrompt();
+        });
+        itemInput.addEventListener("input", updateAgreementPrompt);
+        nameInput.addEventListener("input", updateAgreementPrompt);
         phoneInput.addEventListener("input", () => {
           phoneInput.value = formatPhoneNumber(phoneInput.value);
           validatePhoneInput();
+          updateAgreementPrompt();
         });
         phoneInput.addEventListener("blur", () => {
           validatePhoneInput();
-          if (phoneInput.value.trim() && phoneInput.validity.valid) {
-            agreementInput
-              .closest(".field")
-              .scrollIntoView({ behavior: "smooth", block: "center" });
-          }
+          updateAgreementPrompt();
         });
         staffRecordSearch.addEventListener("input", () => {
           renderRecords().catch((error) =>
