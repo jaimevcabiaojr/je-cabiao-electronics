@@ -366,6 +366,30 @@
         font-weight: 400;
         line-height: 1.5;
       }
+      .remember-session {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin: 4px 0 14px;
+        color: var(--muted);
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .remember-session input {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 auto;
+        margin: 1px 0 0;
+        accent-color: var(--accent);
+      }
+      .remember-session-copy {
+        display: grid;
+        gap: 3px;
+      }
+      .remember-session-copy strong {
+        color: var(--text);
+        font-size: 12px;
+      }
       .storage-duration {
         display: inline-block;
         margin: 0 2px;
@@ -695,6 +719,11 @@
         color: var(--muted);
         font-size: 11px;
       }
+      .record-sync-status {
+        margin-top: 5px;
+        color: var(--brand-amber);
+        font-size: 11px;
+      }
       .record-actions {
         display: flex;
         flex-wrap: wrap;
@@ -842,7 +871,9 @@
         </div>
         <div class="local-note">
           <span class="local-note-indicator" aria-hidden="true"></span>
-          <span class="local-note-text">Saved in this browser</span>
+          <span class="local-note-text" id="storage-status">
+            Saved on this device; staff sign-in syncs records
+          </span>
         </div>
       </div>
     </header>
@@ -984,62 +1015,43 @@
             </button>
           </div>
           <div class="staff-access" id="staff-access">
-            <form id="create-staff-pin-form" hidden>
-              <h3>Set up staff access</h3>
-              <p>
-                Create a six-digit PIN before customers use this device. This
-                PIN is only for opening staff records.
-              </p>
+            <form id="staff-login-form">
+              <h3>Staff sign in</h3>
+              <p>Use your staff account to access shared customer records.</p>
               <div class="field">
-                <label for="new-staff-pin">Create staff PIN</label>
+                <label for="staff-email">Email</label>
                 <input
-                  id="new-staff-pin"
-                  type="password"
-                  inputmode="numeric"
-                  autocomplete="new-password"
-                  pattern="[0-9]{6}"
-                  minlength="6"
-                  maxlength="6"
+                  id="staff-email"
+                  type="email"
+                  autocomplete="username"
                   required
                 />
               </div>
               <div class="field">
-                <label for="confirm-staff-pin">Confirm staff PIN</label>
+                <label for="staff-password">Password</label>
                 <input
-                  id="confirm-staff-pin"
+                  id="staff-password"
                   type="password"
-                  inputmode="numeric"
-                  autocomplete="new-password"
-                  pattern="[0-9]{6}"
-                  minlength="6"
-                  maxlength="6"
-                  required
-                />
-              </div>
-              <button class="button primary" type="submit">Set PIN</button>
-              <p class="message" id="create-pin-message" role="status"></p>
-            </form>
-            <form id="unlock-staff-pin-form" hidden>
-              <h3>Staff access</h3>
-              <p>Enter the staff PIN to view saved records.</p>
-              <div class="field">
-                <label for="staff-pin">Six-digit PIN</label>
-                <input
-                  id="staff-pin"
-                  type="password"
-                  inputmode="numeric"
                   autocomplete="current-password"
-                  pattern="[0-9]{6}"
-                  minlength="6"
-                  maxlength="6"
                   required
                 />
               </div>
-              <button class="button primary" type="submit">
-                Open staff records
-              </button>
-              <p class="message" id="unlock-pin-message" role="status"></p>
+              <label class="remember-session" for="keep-staff-signed-in">
+                <input id="keep-staff-signed-in" type="checkbox" checked />
+                <span class="remember-session-copy">
+                  <strong>Keep me signed in on this device</strong>
+                  <span>Your password is not saved.</span>
+                </span>
+              </label>
+              <button class="button primary" type="submit">Sign in</button>
+              <p class="message" id="staff-login-message" role="status"></p>
             </form>
+            <div id="staff-signed-in" hidden>
+              <p id="staff-account-label"></p>
+              <button class="button" id="staff-sign-out" type="button">
+                Sign out
+              </button>
+            </div>
           </div>
           <div class="field staff-search" id="staff-search" hidden>
             <label for="staff-record-search">Search records</label>
@@ -1050,6 +1062,7 @@
               placeholder="Customer, phone, item, or issue"
             />
           </div>
+          <p class="message" id="staff-message" role="status" hidden></p>
           <div class="record-list" id="record-list" aria-live="polite" hidden>
             <div class="empty-state">
               No records yet.<br />Saved items will appear here.
@@ -1086,6 +1099,7 @@
       </div>
     </dialog>
 
+    <script src="./firebase-cloud.js"></script>
     <script>
       (() => {
         const databaseName = "item-intake";
@@ -1117,31 +1131,44 @@
         const closeStaffViewButton =
           document.getElementById("close-staff-view");
         const staffAccess = document.getElementById("staff-access");
-        const createStaffPinForm = document.getElementById(
-          "create-staff-pin-form",
+        const staffLoginForm = document.getElementById("staff-login-form");
+        const staffLoginMessage = document.getElementById(
+          "staff-login-message",
         );
-        const unlockStaffPinForm = document.getElementById(
-          "unlock-staff-pin-form",
+        const keepStaffSignedIn = document.getElementById(
+          "keep-staff-signed-in",
         );
-        const createPinMessage = document.getElementById("create-pin-message");
-        const unlockPinMessage = document.getElementById("unlock-pin-message");
+        const staffMessage = document.getElementById("staff-message");
+        const staffSignedIn = document.getElementById("staff-signed-in");
+        const staffAccountLabel = document.getElementById(
+          "staff-account-label",
+        );
+        const staffSignOutButton = document.getElementById("staff-sign-out");
         const saveButton = document.getElementById("save-button");
         const message = document.getElementById("form-message");
+        const storageStatus = document.getElementById("storage-status");
         const recordList = document.getElementById("record-list");
         const staffSearch = document.getElementById("staff-search");
         const staffRecordSearch = document.getElementById(
           "staff-record-search",
         );
-        const staffPinStorageKey = `${databaseName}-staff-pin`;
+        const deviceIdStorageKey = `${databaseName}-device-id`;
+        const syncingRecordIds = new Set();
         let database;
         let databaseReady = false;
-        let staffPinConfigured = false;
+        let firebaseClient;
+        let currentStaffUser = null;
+        let cloudRecords = [];
+        let unsubscribeCloudRecords;
         let staffRevealTapCount = 0;
         let staffRevealTapTimer = null;
 
         function setMessage(text, kind = "") {
           message.textContent = text;
           message.className = `message${kind ? ` ${kind}` : ""}`;
+          staffMessage.textContent = text;
+          staffMessage.className = `message${kind ? ` ${kind}` : ""}`;
+          staffMessage.hidden = !text;
         }
 
         function isValidPhilippineMobileNumber(value) {
@@ -1207,7 +1234,7 @@
             ? "Saved item records"
             : "Job Order Form";
           introDescription.textContent = staffMode
-            ? "View and manage records saved on this device."
+            ? "View records shared by signed-in staff devices."
             : "Enter the appliance or item details, then the customer's contact details.";
         }
 
@@ -1222,12 +1249,17 @@
           recordList.replaceChildren();
           recordList.hidden = true;
           staffAccess.hidden = false;
-          createStaffPinForm.hidden = true;
-          unlockStaffPinForm.hidden = true;
+          staffLoginForm.hidden = false;
+          staffLoginForm.reset();
+          staffLoginMessage.textContent = "";
+          staffSignedIn.hidden = true;
           staffPanel.hidden = true;
           customerPanel.hidden = false;
           staffSearch.hidden = true;
           staffRecordSearch.value = "";
+          unsubscribeCloudRecords?.();
+          unsubscribeCloudRecords = undefined;
+          cloudRecords = [];
           updateModeSwitch("customer");
           hideStaffPageTools();
         }
@@ -1256,6 +1288,21 @@
 
         function updateSaveButton() {
           saveButton.disabled = !databaseReady || !agreementInput.checked;
+        }
+
+        function updateStorageStatus() {
+          if (!firebaseClient) {
+            storageStatus.textContent =
+              "Saved on this device; cloud sync is unavailable";
+          } else if (!navigator.onLine) {
+            storageStatus.textContent =
+              "Offline; shared changes will sync when reconnected";
+          } else if (currentStaffUser) {
+            storageStatus.textContent = "Shared storage sync is active";
+          } else {
+            storageStatus.textContent =
+              "Saved on this device; staff sign-in syncs records";
+          }
         }
 
         function openDatabase() {
@@ -1300,6 +1347,160 @@
           });
         }
 
+        function createCloudId() {
+          return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+            byte.toString(16).padStart(2, "0"),
+          ).join("");
+        }
+
+        function getDeviceId() {
+          let deviceId;
+          try {
+            deviceId = localStorage.getItem(deviceIdStorageKey);
+            if (!deviceId) {
+              deviceId = createCloudId();
+              localStorage.setItem(deviceIdStorageKey, deviceId);
+            }
+          } catch (error) {
+            throw new Error(`Could not prepare this device for sync: ${error.message}`);
+          }
+          return deviceId;
+        }
+
+        function normalizeLegacyRecord(record) {
+          const normalized = { ...record };
+          if (typeof normalized.name !== "string" || !normalized.name.trim())
+            throw new Error("the customer name is missing");
+          normalized.name = normalized.name.trim();
+          if (normalized.name.length > 100)
+            throw new Error("the customer name is longer than 100 characters");
+          if (typeof normalized.item !== "string" || !normalized.item.trim())
+            throw new Error("the item description is missing");
+          normalized.item = normalized.item.trim();
+          if (normalized.item.length > 100)
+            throw new Error(
+              "the item description is longer than 100 characters",
+            );
+
+          if (normalized.issue == null) normalized.issue = "";
+          if (typeof normalized.issue !== "string")
+            throw new Error("the item issue description is invalid");
+          normalized.issue = normalized.issue.trim();
+          if (normalized.issue.length > 500)
+            throw new Error(
+              "the item issue description is longer than 500 characters",
+            );
+          if (typeof normalized.storageAgreement !== "boolean")
+            normalized.storageAgreement = false;
+
+          if (normalized.createdAt instanceof Date) {
+            normalized.createdAt = normalized.createdAt.getTime();
+          } else if (typeof normalized.createdAt === "string") {
+            normalized.createdAt = /^\d{10,13}$/.test(normalized.createdAt)
+              ? Number(normalized.createdAt)
+              : Date.parse(normalized.createdAt);
+          }
+          if (!Number.isSafeInteger(normalized.createdAt))
+            throw new Error("the saved date is missing or invalid");
+
+          const phoneDigits = String(normalized.phone ?? "").replace(/\D/g, "");
+          const localPhoneDigits =
+            phoneDigits.startsWith("63") && phoneDigits.length === 12
+              ? `0${phoneDigits.slice(2)}`
+              : phoneDigits;
+          if (!/^09\d{9}$/.test(localPhoneDigits))
+            throw new Error("the cellphone number is invalid");
+          normalized.phone = [
+            localPhoneDigits.slice(0, 4),
+            localPhoneDigits.slice(4, 7),
+            localPhoneDigits.slice(7),
+          ].join("-");
+
+          return normalized;
+        }
+
+        async function syncPendingLocalRecords() {
+          if (!databaseReady || !firebaseClient || !currentStaffUser) return;
+
+          const records = await transaction("readonly", (store) =>
+            store.getAll(),
+          );
+          const deviceId = records.some((record) => !record.cloudId)
+            ? getDeviceId()
+            : null;
+
+          for (const record of records) {
+            if (!record.cloudId) {
+              record.cloudId = `${deviceId}-${record.id}`;
+            }
+            try {
+              const normalized = normalizeLegacyRecord(record);
+              await transaction("readwrite", (store) => store.put(normalized));
+              if (!normalized.synced) queueCloudSync(normalized);
+            } catch (error) {
+              setMessage(
+                `Could not prepare saved record ${record.id} for sync: ${error.message}. It remains on this device.`,
+                "error",
+              );
+            }
+          }
+        }
+
+        function queueCloudSync(record) {
+          if (
+            !firebaseClient ||
+            !currentStaffUser ||
+            record.synced ||
+            syncingRecordIds.has(record.cloudId)
+          )
+            return;
+
+          const cloudId = record.cloudId;
+          syncingRecordIds.add(cloudId);
+          record.syncState = "syncing";
+
+          const saveSyncState = async () => {
+            try {
+              await transaction("readwrite", (store) => store.put(record));
+            } catch (error) {
+              setMessage(
+                `Could not update local sync status: ${error.message}`,
+                "error",
+              );
+            }
+          };
+
+          const saveToCloud = async () => {
+            try {
+              await firebaseClient.saveRecord(cloudId, record);
+            } catch (error) {
+              record.syncState = "pending";
+              await saveSyncState();
+              setMessage(
+                `Could not sync this record: ${error.message}. It remains saved on this device.`,
+                "error",
+              );
+              syncingRecordIds.delete(cloudId);
+              return;
+            }
+
+            record.synced = true;
+            record.syncState = "synced";
+            await saveSyncState();
+            if (!staffPanel.hidden) {
+              renderRecords().catch((error) =>
+                setMessage(
+                  `The record synced, but the list could not refresh: ${error.message}`,
+                  "error",
+                ),
+              );
+            }
+            syncingRecordIds.delete(cloudId);
+          };
+
+          saveSyncState().then(saveToCloud);
+        }
+
         function removeLegacyProtectedRecords() {
           return new Promise((resolve, reject) => {
             const stores = [storeName];
@@ -1331,32 +1532,6 @@
           });
         }
 
-        function encodeBase64(value) {
-          return btoa(String.fromCharCode(...value));
-        }
-
-        function decodeBase64(value) {
-          return Uint8Array.from(atob(value), (character) =>
-            character.charCodeAt(0),
-          );
-        }
-
-        async function hashStaffPin(pin, salt) {
-          const material = await crypto.subtle.importKey(
-            "raw",
-            new TextEncoder().encode(pin),
-            "PBKDF2",
-            false,
-            ["deriveBits"],
-          );
-          const hash = await crypto.subtle.deriveBits(
-            { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" },
-            material,
-            256,
-          );
-          return encodeBase64(new Uint8Array(hash));
-        }
-
         function formatDate(date) {
           return new Intl.DateTimeFormat(undefined, {
             dateStyle: "medium",
@@ -1374,9 +1549,23 @@
         }
 
         async function renderRecords() {
-          const records = await transaction("readonly", (store) =>
+          const localRecords = await transaction("readonly", (store) =>
             store.getAll(),
           );
+          const mergedRecords = new Map();
+          for (const record of localRecords) {
+            const key = record.cloudId || `local-${record.id}`;
+            mergedRecords.set(key, { ...record, localId: record.id });
+          }
+          for (const record of cloudRecords) {
+            const existing = mergedRecords.get(record.cloudId);
+            mergedRecords.set(record.cloudId, {
+              ...existing,
+              ...record,
+              localId: existing?.localId,
+            });
+          }
+          const records = [...mergedRecords.values()];
           records.sort((a, b) => b.createdAt - a.createdAt);
           const searchTerm = staffRecordSearch.value.trim().toLowerCase();
           const matchingRecords = records.filter((record) =>
@@ -1449,6 +1638,16 @@
               const date = document.createElement("div");
               date.className = "record-date";
               date.textContent = formatDate(new Date(record.createdAt));
+              const syncStatus = document.createElement("div");
+              syncStatus.className = "record-sync-status";
+              syncStatus.hidden =
+                !record.syncState || record.syncState === "synced";
+              if (record.syncState && record.syncState !== "synced") {
+                syncStatus.textContent =
+                  record.syncState === "syncing"
+                    ? "Syncing to shared storage..."
+                    : "Waiting to sync with shared storage";
+              }
               const recipient = record.phone.replace(/[^\d+]/g, "");
               const textLink = document.createElement("a");
               textLink.className = "button primary";
@@ -1503,6 +1702,7 @@
                 issue,
                 agreement,
                 date,
+                syncStatus,
                 actions,
               );
               const remove = document.createElement("button");
@@ -1516,9 +1716,21 @@
               remove.textContent = "×";
               remove.addEventListener("click", async () => {
                 try {
-                  await transaction("readwrite", (store) =>
-                    store.delete(record.id),
-                  );
+                  if (record.localId !== undefined) {
+                    await transaction("readwrite", (store) =>
+                      store.delete(record.localId),
+                    );
+                  }
+                  if (record.cloudId && currentStaffUser) {
+                    firebaseClient
+                      .deleteRecord(record.cloudId)
+                      .catch((error) =>
+                        setMessage(
+                          `Could not delete the shared record: ${error.message}`,
+                          "error",
+                        ),
+                      );
+                  }
                   await renderRecords();
                 } catch (error) {
                   setMessage(
@@ -1534,13 +1746,57 @@
           }
         }
 
+        function showStaffSignIn() {
+          staffAccess.hidden = false;
+          staffLoginForm.hidden = false;
+          staffSignedIn.hidden = true;
+          staffSearch.hidden = true;
+          recordList.hidden = true;
+          recordList.replaceChildren();
+        }
+
         async function openStaffRecords() {
-          await renderRecords();
+          if (!currentStaffUser)
+            throw new Error("Sign in with a staff account to view records.");
+
+          try {
+            await syncPendingLocalRecords();
+          } catch (error) {
+            setMessage(
+              `Could not sync this device's saved records: ${error.message}`,
+              "error",
+            );
+          }
+
           updateModeSwitch("staff");
           customerPanel.hidden = true;
           staffPanel.hidden = false;
-          staffAccess.hidden = true;
+          staffAccess.hidden = false;
+          staffLoginForm.hidden = true;
+          staffSignedIn.hidden = false;
+          staffAccountLabel.textContent =
+            currentStaffUser.email || "Signed-in staff";
           staffSearch.hidden = false;
+          recordList.hidden = false;
+          unsubscribeCloudRecords?.();
+          unsubscribeCloudRecords = firebaseClient.subscribeToRecords(
+            (records) => {
+              cloudRecords = records;
+              renderRecords().catch((error) =>
+                setMessage(
+                  `Could not refresh shared records: ${error.message}`,
+                  "error",
+                ),
+              );
+            },
+            (error) => {
+              setMessage(
+                `Could not load shared records: ${error.message}`,
+                "error",
+              );
+            },
+          );
+          await renderRecords();
         }
 
         staffModeButton.addEventListener("click", () => {
@@ -1551,104 +1807,61 @@
           updateModeSwitch("staff");
           customerPanel.hidden = true;
           staffPanel.hidden = false;
-          staffAccess.hidden = false;
-          recordList.hidden = true;
-          recordList.replaceChildren();
-          createPinMessage.textContent = "";
-          unlockPinMessage.textContent = "";
-          try {
-            staffPinConfigured =
-              localStorage.getItem(staffPinStorageKey) !== null;
-            updateModeSwitch("staff");
-            createStaffPinForm.hidden = staffPinConfigured;
-            unlockStaffPinForm.hidden = !staffPinConfigured;
-          } catch (error) {
-            setMessage(
-              `Could not check staff access: ${error.message}`,
-              "error",
+          if (currentStaffUser) {
+            openStaffRecords().catch((error) =>
+              setMessage(
+                `Could not reopen staff records: ${error.message}`,
+                "error",
+              ),
             );
+          } else {
+            showStaffSignIn();
+            recordList.hidden = true;
+            staffLoginMessage.textContent = "";
           }
         });
 
         customerModeButton.addEventListener("click", showCustomerView);
         closeStaffViewButton.addEventListener("click", showCustomerView);
 
-        createStaffPinForm.addEventListener("submit", async (event) => {
+        staffLoginForm.addEventListener("submit", async (event) => {
           event.preventDefault();
-          const pin = document.getElementById("new-staff-pin").value;
-          const confirmation =
-            document.getElementById("confirm-staff-pin").value;
-          createPinMessage.textContent = "";
-          createPinMessage.className = "message";
-          if (!/^\d{6}$/.test(pin)) {
-            createPinMessage.textContent = "Enter a six-digit PIN.";
-            createPinMessage.className = "message error";
-            return;
-          }
-          if (pin !== confirmation) {
-            createPinMessage.textContent = "The PINs do not match.";
-            createPinMessage.className = "message error";
-            return;
-          }
-          const submit = createStaffPinForm.querySelector(
-            'button[type="submit"]',
-          );
+          const email = document.getElementById("staff-email").value.trim();
+          const password = document.getElementById("staff-password").value;
+          staffLoginMessage.textContent = "";
+          staffLoginMessage.className = "message";
+          const submit = staffLoginForm.querySelector('button[type="submit"]');
           submit.disabled = true;
           try {
-            const salt = crypto.getRandomValues(new Uint8Array(16));
-            const pinSettings = {
-              salt: encodeBase64(salt),
-              hash: await hashStaffPin(pin, salt),
-            };
-            localStorage.setItem(
-              staffPinStorageKey,
-              JSON.stringify(pinSettings),
-            );
-            staffPinConfigured = true;
-            updateModeSwitch("staff");
-            createStaffPinForm.reset();
+            if (!firebaseClient)
+              throw new Error("Firebase is not available in this app build.");
+            await firebaseClient.setPersistence(keepStaffSignedIn.checked);
+            const credential = await firebaseClient.signIn(email, password);
+            currentStaffUser = credential.user;
+            staffLoginForm.reset();
             await openStaffRecords();
           } catch (error) {
-            createPinMessage.textContent = `Could not set the staff PIN: ${error.message}`;
-            createPinMessage.className = "message error";
+            staffLoginMessage.textContent = `Could not sign in: ${error.message}`;
+            staffLoginMessage.className = "message error";
           } finally {
             submit.disabled = false;
           }
         });
 
-        unlockStaffPinForm.addEventListener("submit", async (event) => {
-          event.preventDefault();
-          const pin = document.getElementById("staff-pin").value;
-          unlockPinMessage.textContent = "";
-          unlockPinMessage.className = "message";
-          const submit = unlockStaffPinForm.querySelector(
-            'button[type="submit"]',
-          );
-          submit.disabled = true;
+        staffSignOutButton.addEventListener("click", async () => {
+          staffSignOutButton.disabled = true;
           try {
-            const storedPin = localStorage.getItem(staffPinStorageKey);
-            if (!storedPin)
-              throw new Error(
-                "Staff PIN is not set. Return to the intake and set up staff access.",
-              );
-            const pinSettings = JSON.parse(storedPin);
-            if (!pinSettings.salt || !pinSettings.hash)
-              throw new Error("Staff PIN settings are invalid.");
-            const enteredHash = await hashStaffPin(
-              pin,
-              decodeBase64(pinSettings.salt),
-            );
-            if (enteredHash !== pinSettings.hash)
-              throw new Error("Incorrect PIN.");
-            unlockStaffPinForm.reset();
-            await openStaffRecords();
+            if (!firebaseClient) throw new Error("Firebase is not available.");
+            await firebaseClient.signOut();
+            currentStaffUser = null;
+            cloudRecords = [];
+            unsubscribeCloudRecords?.();
+            unsubscribeCloudRecords = undefined;
+            showStaffSignIn();
           } catch (error) {
-            recordList.replaceChildren();
-            recordList.hidden = true;
-            unlockPinMessage.textContent = error.message;
-            unlockPinMessage.className = "message error";
+            setMessage(`Could not sign out: ${error.message}`, "error");
           } finally {
-            submit.disabled = false;
+            staffSignOutButton.disabled = false;
           }
         });
 
@@ -1674,13 +1887,21 @@
               issue: issueInput.value.trim(),
               storageAgreement: agreementInput.checked,
               createdAt: Date.now(),
+              cloudId: createCloudId(),
+              synced: false,
+              syncState: currentStaffUser ? "syncing" : "waiting",
             };
-            await transaction("readwrite", (store) => store.add(record));
+            const recordId = await transaction("readwrite", (store) =>
+              store.add(record),
+            );
+            record.id = recordId;
+            await transaction("readwrite", (store) => store.put(record));
+            if (currentStaffUser) queueCloudSync(record);
             const recipient = record.phone.replace(/[^\d+]/g, "");
             successDialogSendSmsLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
             form.reset();
             updateAgreementPrompt();
-            successDialogMessage.textContent = `Thank you, ${name}! Your item record has been saved. Use the button below to prepare a text for this customer.`;
+            successDialogMessage.textContent = `Thank you, ${name}! Your item record is saved on this device. Shared records sync while staff is signed in and will catch up when the device reconnects. Use the button below to prepare a text for this customer.`;
             successDialog.showModal();
           } catch (error) {
             setMessage(`Could not save this record: ${error.message}`, "error");
@@ -1720,10 +1941,51 @@
                   "Previous protected records were removed.",
                   "success",
                 );
-              staffPinConfigured =
-                localStorage.getItem(staffPinStorageKey) !== null;
               updateModeSwitch("customer");
               updateSaveButton();
+              try {
+                if (!globalThis.FirebaseCloud)
+                  throw new Error(
+                    "Firebase bundle is missing. Run the web build before opening this page.",
+                  );
+                firebaseClient = globalThis.FirebaseCloud.getFirebaseClient();
+                firebaseClient.onAuthStateChanged((user) => {
+                  const wasSignedIn = Boolean(currentStaffUser);
+                  currentStaffUser = user;
+                  updateStorageStatus();
+                  if (user) {
+                    syncPendingLocalRecords().catch((error) =>
+                      setMessage(
+                        `Could not sync saved records: ${error.message}`,
+                        "error",
+                      ),
+                    );
+                    if (
+                      !wasSignedIn &&
+                      !staffPanel.hidden &&
+                      !staffLoginForm.hidden
+                    ) {
+                      openStaffRecords().catch((error) =>
+                        setMessage(
+                          `Could not reopen staff records: ${error.message}`,
+                          "error",
+                        ),
+                      );
+                    }
+                  } else {
+                    unsubscribeCloudRecords?.();
+                    unsubscribeCloudRecords = undefined;
+                    cloudRecords = [];
+                    if (!staffPanel.hidden) showStaffSignIn();
+                  }
+                });
+              } catch (error) {
+                setMessage(
+                  `Cloud sync is unavailable; records will stay on this device. ${error.message}`,
+                  "error",
+                );
+              }
+              updateStorageStatus();
             });
           })
           .catch((error) => {
@@ -1733,6 +1995,14 @@
             );
             updateSaveButton();
           });
+
+        window.addEventListener("online", () => {
+          updateStorageStatus();
+          syncPendingLocalRecords().catch((error) =>
+            setMessage(`Could not sync saved records: ${error.message}`, "error"),
+          );
+        });
+        window.addEventListener("offline", updateStorageStatus);
       })();
     </script>
   </body>

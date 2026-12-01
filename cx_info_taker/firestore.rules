@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == "password";
+    }
+
+    function isValidRecord(record) {
+      return record.keys().hasAll([
+          "name",
+          "phone",
+          "item",
+          "issue",
+          "storageAgreement",
+          "createdAt"
+        ])
+        && record.keys().hasOnly([
+          "name",
+          "phone",
+          "item",
+          "issue",
+          "storageAgreement",
+          "createdAt"
+        ])
+        && record.name is string
+        && record.name.size() > 0
+        && record.name.size() <= 100
+        && record.phone is string
+        && record.phone.matches("^09[0-9]{2}-[0-9]{3}-[0-9]{4}$")
+        && record.item is string
+        && record.item.size() > 0
+        && record.item.size() <= 100
+        && record.issue is string
+        && record.issue.size() <= 500
+        && record.storageAgreement is bool
+        && record.createdAt is int;
+    }
+
+    match /records/{recordId} {
+      allow read, delete: if isStaff();
+      allow create, update: if isStaff() && isValidRecord(request.resource.data);
+    }
+  }
+}

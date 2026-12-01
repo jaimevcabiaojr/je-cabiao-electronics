@@ -3,3 +3,4 @@ www/
 android/.gradle/
 android/build/
 android/app/build/
+/firebase-cloud.js
