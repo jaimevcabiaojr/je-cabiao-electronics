@@ -453,6 +453,28 @@
         font-size: 11px;
         line-height: 1.5;
       }
+      .item-photo-input {
+        width: 100%;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .item-photo-preview {
+        display: block;
+        width: min(100%, 320px);
+        max-height: 240px;
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        object-fit: cover;
+      }
+      .record-photo {
+        display: block;
+        width: min(100%, 240px);
+        max-height: 180px;
+        margin-top: 10px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
       .staff-search {
         margin: 18px 20px 0;
       }
@@ -920,6 +942,42 @@
               <p class="help">Optional. Up to 500 characters.</p>
             </div>
             <div class="field">
+              <span class="field-label">Item photo</span>
+              <div class="record-actions">
+                <button class="button primary" id="take-item-photo" type="button">
+                  Take a picture
+                </button>
+                <button class="button" id="choose-item-photo" type="button">
+                  Choose from device
+                </button>
+              </div>
+              <input
+                class="item-photo-input"
+                id="item-photo"
+                name="photo"
+                type="file"
+                accept="image/*"
+                hidden
+              />
+              <p class="help">
+                Optional. Photos are resized and saved on this device only.
+              </p>
+              <img
+                class="item-photo-preview"
+                id="item-photo-preview"
+                alt="Preview of the item photo"
+                hidden
+              />
+              <button
+                class="button"
+                id="remove-item-photo"
+                type="button"
+                hidden
+              >
+                Remove photo
+              </button>
+            </div>
+            <div class="field">
               <label for="customer-name"
                 >Customer name <span class="required">*</span></label
               >
@@ -1099,6 +1157,7 @@
       </div>
     </dialog>
 
+    <script src="./item-camera.js"></script>
     <script src="./firebase-cloud.js"></script>
     <script>
       (() => {
@@ -1109,6 +1168,11 @@
         const phoneInput = document.getElementById("customer-phone");
         const itemInput = document.getElementById("item-name");
         const issueInput = document.getElementById("item-issue");
+        const photoInput = document.getElementById("item-photo");
+        const takePhotoButton = document.getElementById("take-item-photo");
+        const choosePhotoButton = document.getElementById("choose-item-photo");
+        const photoPreview = document.getElementById("item-photo-preview");
+        const removePhotoButton = document.getElementById("remove-item-photo");
         const agreementInput = document.getElementById("storage-agreement");
         const agreementLabel = agreementInput.closest(".agreement");
         const agreementPrompt = document.getElementById("agreement-prompt");
@@ -1162,6 +1226,10 @@
         let unsubscribeCloudRecords;
         let staffRevealTapCount = 0;
         let staffRevealTapTimer = null;
+        let itemPhoto = null;
+        let photoPreviewUrl = null;
+        let photoProcessing = false;
+        const recordPhotoUrls = new Set();
 
         function setMessage(text, kind = "") {
           message.textContent = text;
@@ -1287,7 +1355,54 @@
         });
 
         function updateSaveButton() {
-          saveButton.disabled = !databaseReady || !agreementInput.checked;
+          saveButton.disabled =
+            !databaseReady || !agreementInput.checked || photoProcessing;
+        }
+
+        function clearItemPhoto() {
+          itemPhoto = null;
+          photoInput.value = "";
+          photoPreview.hidden = true;
+          photoPreview.removeAttribute("src");
+          removePhotoButton.hidden = true;
+          if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+          photoPreviewUrl = null;
+        }
+
+        async function prepareItemPhoto(image) {
+          if (!image.type.startsWith("image/")) {
+            throw new Error("Choose an image file for the item photo.");
+          }
+          if (typeof createImageBitmap !== "function") {
+            throw new Error("Image processing is unavailable in this browser.");
+          }
+
+          const bitmap = await createImageBitmap(image);
+          try {
+            const maxDimension = 1280;
+            const scale = Math.min(
+              1,
+              maxDimension / Math.max(bitmap.width, bitmap.height),
+            );
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(bitmap.width * scale);
+            canvas.height = Math.round(bitmap.height * scale);
+            const context = canvas.getContext("2d");
+            if (!context) throw new Error("Could not prepare the item photo.");
+            context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+            return await new Promise((resolve, reject) => {
+              canvas.toBlob(
+                (blob) =>
+                  blob
+                    ? resolve(blob)
+                    : reject(new Error("Could not prepare the item photo.")),
+                "image/jpeg",
+                0.8,
+              );
+            });
+          } finally {
+            bitmap.close();
+          }
         }
 
         function updateStorageStatus() {
@@ -1549,6 +1664,8 @@
         }
 
         async function renderRecords() {
+          for (const url of recordPhotoUrls) URL.revokeObjectURL(url);
+          recordPhotoUrls.clear();
           const localRecords = await transaction("readonly", (store) =>
             store.getAll(),
           );
@@ -1627,6 +1744,15 @@
               const item = document.createElement("div");
               item.className = "record-item";
               item.textContent = `Appliance / item: ${record.item || "Not specified"}`;
+              let photo;
+              if (record.photo instanceof Blob) {
+                photo = document.createElement("img");
+                photo.className = "record-photo";
+                photo.alt = `Photo of ${record.item || "the item"}`;
+                const photoUrl = URL.createObjectURL(record.photo);
+                recordPhotoUrls.add(photoUrl);
+                photo.src = photoUrl;
+              }
               const issue = document.createElement("div");
               issue.className = "record-issue";
               issue.textContent = `Issue: ${record.issue || "Not provided"}`;
@@ -1699,6 +1825,7 @@
                 customer,
                 phone,
                 item,
+                ...(photo ? [photo] : []),
                 issue,
                 agreement,
                 date,
@@ -1885,6 +2012,7 @@
               phone,
               item,
               issue: issueInput.value.trim(),
+              ...(itemPhoto ? { photo: itemPhoto } : {}),
               storageAgreement: agreementInput.checked,
               createdAt: Date.now(),
               cloudId: createCloudId(),
@@ -1900,6 +2028,7 @@
             const recipient = record.phone.replace(/[^\d+]/g, "");
             successDialogSendSmsLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
             form.reset();
+            clearItemPhoto();
             updateAgreementPrompt();
             successDialogMessage.textContent = `Thank you, ${name}! Your item record is saved on this device. Shared records sync while staff is signed in and will catch up when the device reconnects. Use the button below to prepare a text for this customer.`;
             successDialog.showModal();
@@ -1914,6 +2043,62 @@
           updateSaveButton();
           updateAgreementPrompt();
         });
+        function setPhotoProcessing(processing) {
+          photoProcessing = processing;
+          photoInput.disabled = processing;
+          takePhotoButton.disabled = processing;
+          choosePhotoButton.disabled = processing;
+          removePhotoButton.disabled = processing;
+          updateSaveButton();
+        }
+
+        async function processItemPhoto(getImage) {
+          setPhotoProcessing(true);
+          setMessage("Preparing item photo...");
+          try {
+            const image = await getImage();
+            const preparedPhoto = await prepareItemPhoto(image);
+            clearItemPhoto();
+            itemPhoto = preparedPhoto;
+            photoPreviewUrl = URL.createObjectURL(preparedPhoto);
+            photoPreview.src = photoPreviewUrl;
+            photoPreview.hidden = false;
+            removePhotoButton.hidden = false;
+            setMessage("");
+          } catch (error) {
+            photoInput.value = "";
+            if (!error.message?.toLowerCase().includes("cancel")) {
+              setMessage(`Could not use this photo: ${error.message}`, "error");
+            } else {
+              setMessage("");
+            }
+          } finally {
+            setPhotoProcessing(false);
+          }
+        }
+
+        photoInput.addEventListener("change", () => {
+          const file = photoInput.files?.[0];
+          if (file) processItemPhoto(() => file);
+        });
+        takePhotoButton.addEventListener("click", () => {
+          processItemPhoto(async () => {
+            if (!globalThis.ItemCamera?.takePicture) {
+              throw new Error("The camera is unavailable in this app.");
+            }
+            const photo = await globalThis.ItemCamera.takePicture();
+            if (!photo.dataUrl) {
+              throw new Error("The camera did not return an image.");
+            }
+            const response = await fetch(photo.dataUrl);
+            if (!response.ok) {
+              throw new Error("Could not read the captured photo.");
+            }
+            return response.blob();
+          });
+        });
+        choosePhotoButton.addEventListener("click", () => photoInput.click());
+        removePhotoButton.addEventListener("click", clearItemPhoto);
         itemInput.addEventListener("input", updateAgreementPrompt);
         nameInput.addEventListener("input", updateAgreementPrompt);
         phoneInput.addEventListener("input", () => {

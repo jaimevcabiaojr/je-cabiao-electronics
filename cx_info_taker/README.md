@@ -38,6 +38,11 @@ enabled, signed-in staff can continue working offline and changes sync after
 reconnection. Records stored locally on another device need to be migrated by
 signing in on that device too.
 
+The item intake form can capture an optional item photo directly with the
+device's rear camera or select one from the device. Photos are resized and
+saved with the local record on this device only. They are not uploaded to
+Firebase or shared with other devices.
+
 ## Build the APK
 
 Install Node.js, JDK 21, and Android SDK Platform 35 plus Build Tools 35.0.0.

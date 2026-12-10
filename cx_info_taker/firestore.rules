@@ -34,7 +34,7 @@ service cloud.firestore {
         && record.item.size() <= 100
         && record.issue is string
         && record.issue.size() <= 500
-        && record.storageAgreement is bool
+        && record.storageAgreement == true
         && record.createdAt is int;
     }
 
