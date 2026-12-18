@@ -22,7 +22,14 @@ service cloud.firestore {
           "item",
           "issue",
           "storageAgreement",
-          "createdAt"
+          "createdAt",
+          "readyForPickup",
+          "readyAt",
+          "claimed",
+          "claimedAt",
+          "waitingForParts",
+          "partsNeeded",
+          "partsRequestedAt"
         ])
         && record.name is string
         && record.name.size() > 0
@@ -35,7 +42,29 @@ service cloud.firestore {
         && record.issue is string
         && record.issue.size() <= 500
         && record.storageAgreement == true
-        && record.createdAt is int;
+        && record.createdAt is int
+        && (!record.keys().hasAny(["readyForPickup"])
+          || record.readyForPickup is bool)
+        && (!record.keys().hasAny(["readyAt"])
+          || record.readyAt == null
+          || record.readyAt is int)
+        && (!record.keys().hasAny(["claimed"])
+          || record.claimed is bool)
+        && (!record.keys().hasAny(["claimedAt"])
+          || record.claimedAt == null
+          || record.claimedAt is int)
+        && (!record.keys().hasAny(["waitingForParts"])
+          || record.waitingForParts is bool)
+        && (!record.keys().hasAny(["partsNeeded"])
+          || (record.partsNeeded is string
+            && record.partsNeeded.size() <= 300))
+        && (!record.keys().hasAny(["partsRequestedAt"])
+          || record.partsRequestedAt == null
+          || record.partsRequestedAt is int)
+        && (!record.keys().hasAny(["waitingForParts"])
+          || !record.waitingForParts
+          || (record.partsNeeded is string
+            && record.partsNeeded.size() > 0));
     }
 
     match /records/{recordId} {

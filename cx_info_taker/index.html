@@ -405,6 +405,7 @@
 
       input[type="text"],
       input[type="tel"],
+      input[type="email"],
       input[type="password"],
       input[type="search"],
       textarea {
@@ -423,6 +424,7 @@
 
       input[type="text"],
       input[type="tel"],
+      input[type="email"],
       input[type="password"],
       input[type="search"] {
         height: 48px;
@@ -471,9 +473,18 @@
         display: block;
         width: min(100%, 240px);
         max-height: 180px;
-        margin-top: 10px;
+        margin: 0;
         border-radius: 10px;
         object-fit: cover;
+        cursor: zoom-in;
+      }
+      .record-photo:focus-visible,
+      .item-photo-preview:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .item-photo-preview {
+        cursor: zoom-in;
       }
       .staff-search {
         margin: 18px 20px 0;
@@ -608,6 +619,44 @@
         background: rgb(2 8 23 / 72%);
         backdrop-filter: blur(3px);
       }
+      #photo-zoom-dialog {
+        width: min(920px, calc(100% - 24px));
+        max-width: 920px;
+        max-height: calc(100% - 24px);
+        padding: 10px;
+        overflow: hidden;
+        border: 1px solid #3b5068;
+        border-radius: 14px;
+        background: #07101d;
+        box-shadow: 0 24px 70px rgb(0 0 0 / 70%);
+      }
+      #photo-zoom-dialog::backdrop {
+        background: rgb(0 0 0 / 82%);
+        backdrop-filter: blur(4px);
+      }
+      .photo-zoom-content {
+        position: relative;
+      }
+      #photo-zoom-image {
+        display: block;
+        width: 100%;
+        max-height: calc(100vh - 44px);
+        object-fit: contain;
+        border-radius: 8px;
+      }
+      #close-photo-zoom {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 1;
+        width: 38px;
+        min-height: 38px;
+        padding: 0;
+        border: 1px solid rgb(255 255 255 / 20%);
+        background: rgb(7 16 29 / 88%);
+        color: white;
+        font-size: 22px;
+      }
       .success-dialog-content {
         padding: 25px;
         text-align: center;
@@ -693,7 +742,7 @@
       }
       .record {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 32px;
+        grid-template-columns: minmax(0, 1fr) auto 32px;
         align-items: center;
         gap: 12px;
         margin: 8px 0;
@@ -702,55 +751,227 @@
         border-radius: 13px;
         background: rgb(7 16 29 / 38%);
       }
+      .record.ready-for-pickup {
+        border-color: rgb(250 204 21 / 48%);
+        background: rgb(250 204 21 / 14%);
+      }
+      .record.claimed {
+        border-color: rgb(74 222 128 / 48%);
+        background: rgb(34 197 94 / 16%);
+        gap: 8px;
+        padding: 10px;
+      }
+      .record.claimed .record-photo {
+        width: min(100%, 140px);
+        max-height: 90px;
+        margin-top: 6px;
+      }
+      .record.claimed .record-details {
+        gap: 4px;
+      }
+      .record.claimed .record-days {
+        margin: 0;
+        width: 56px;
+        min-height: 56px;
+      }
+      .record.claimed .record-actions {
+        gap: 6px;
+        margin-top: 7px;
+      }
+      .record.claimed .record-actions .button {
+        min-height: 32px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+      .record.claimed .delete-button {
+        width: 28px;
+        height: 28px;
+      }
+      .record.claimed:not(.claimed-expanded) {
+        align-items: center;
+        padding: 8px 10px;
+      }
+      .record.claimed:not(.claimed-expanded) > div > :not(.claimed-details-toggle) {
+        display: none;
+      }
+      .record.claimed:not(.claimed-expanded) > .record-actions {
+        display: none;
+      }
+      .record.claimed:not(.claimed-expanded) > .record-photo-field,
+      .record.claimed:not(.claimed-expanded) > .record-parts-form {
+        display: none;
+      }
+      .claimed-details-toggle {
+        display: block;
+        width: 100%;
+        min-height: 28px;
+        padding: 2px 4px;
+        overflow: hidden;
+        border: 0;
+        background: transparent;
+        color: #bbf7d0;
+        font-size: 12px;
+        font-weight: 650;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .claimed-details-toggle:hover {
+        color: white;
+      }
+      .record.waiting-for-parts {
+        border-color: rgb(167 139 250 / 52%);
+        background: rgb(139 92 246 / 18%);
+      }
 
       .record:last-child {
         margin-bottom: 0;
       }
-      .record-name {
+      .record-details {
+        display: grid;
+        gap: 8px;
+        min-width: 0;
+      }
+      .record-field {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        min-width: 0;
+      }
+      .record-field-label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 650;
+      }
+      .record-field-value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+      }
+      .record-name .record-field-value {
         overflow: hidden;
         font-size: 13px;
         font-weight: 700;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
-      .record-phone {
-        margin-top: 4px;
+      .record-phone .record-field-value,
+      .record-date .record-field-value,
+      .record-agreement .record-field-value {
         color: var(--muted);
         font-size: 11px;
       }
-      .record-item {
-        margin-top: 8px;
+      .record-item .record-field-value {
         color: var(--accent);
+        font-weight: 650;
+      }
+      .record-days {
+        display: grid;
+        width: 68px;
+        min-height: 68px;
+        align-self: center;
+        place-content: center;
+        gap: 2px;
+        padding: 4px;
+        border: 2px solid var(--accent);
+        border-radius: 8px;
+        background: rgb(7 16 29 / 62%);
+        text-align: center;
+      }
+      .day-count-number {
+        color: #f8fafc;
+        font-family: Impact, "Arial Black", sans-serif;
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        -webkit-text-stroke: 1px var(--accent);
+      }
+      .day-count-label {
+        color: var(--accent);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+      .record-issue .record-field-value {
+        color: #d9e5f3;
+        white-space: pre-wrap;
+      }
+      .record-sync-status .record-field-value {
+        color: var(--brand-amber);
+        font-size: 11px;
+      }
+      .record-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .record-photo-field .record-field-value {
+        display: block;
+      }
+      .status-badge {
+        padding: 4px 8px;
+        border: 1px solid rgb(74 222 128 / 24%);
+        border-radius: 999px;
+        background: rgb(74 222 128 / 8%);
+        color: #86efac;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .status-badge.claimed {
+        border-color: rgb(56 189 248 / 24%);
+        background: rgb(56 189 248 / 8%);
+        color: #7dd3fc;
+      }
+      .status-badge.parts {
+        border-color: rgb(251 191 36 / 30%);
+        background: rgb(251 191 36 / 10%);
+        color: #fcd34d;
+      }
+      .record-parts-form {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+      }
+      .record-parts-form label {
+        grid-column: 1;
+        color: var(--muted);
         font-size: 12px;
         font-weight: 650;
       }
-      .record-issue {
-        margin-top: 6px;
-        color: #d9e5f3;
-        font-size: 12px;
-        overflow-wrap: anywhere;
-        white-space: pre-wrap;
+      .record-parts-form textarea {
+        grid-column: 2;
+        width: 100%;
+        min-height: 64px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: rgb(7 16 29 / 62%);
+        color: var(--text);
+        font: inherit;
+        resize: vertical;
       }
-      .record-agreement {
-        margin-top: 8px;
-        color: var(--muted);
-        font-size: 11px;
+      .record-parts-form .record-actions {
+        grid-column: 2;
+        margin-top: 0;
       }
-      .record-date {
-        margin-top: 5px;
-        color: var(--muted);
-        font-size: 11px;
-      }
-      .record-sync-status {
-        margin-top: 5px;
-        color: var(--brand-amber);
-        font-size: 11px;
+      .record > .record-photo-field,
+      .record > .record-parts-form,
+      .record > .record-actions {
+        grid-column: 1 / -1;
       }
       .record-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         margin-top: 10px;
+      }
+      .edit-button {
+        color: var(--accent);
+        font-weight: 700;
       }
       .delete-button {
         display: grid;
@@ -778,6 +999,7 @@
         }
         .page {
           width: min(100% - 28px, 520px);
+          padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
         }
         .header-inner {
           flex-direction: column;
@@ -792,6 +1014,51 @@
         .intro {
           margin-top: 20px;
           padding-top: 8px;
+        }
+        .panel {
+          border-radius: 14px;
+        }
+        .panel-heading {
+          padding: 16px 18px;
+        }
+        form {
+          padding: 20px;
+        }
+        .field {
+          margin-bottom: 18px;
+        }
+        .button {
+          min-height: 44px;
+        }
+        .record {
+          grid-template-columns: minmax(0, 1fr) 56px 30px;
+          gap: 8px;
+          padding: 12px;
+        }
+        .record-field {
+          grid-template-columns: 64px minmax(0, 1fr);
+          gap: 8px;
+        }
+        .record-days {
+          width: 56px;
+          min-height: 56px;
+        }
+        .day-count-number {
+          font-size: 22px;
+        }
+        .record-photo {
+          width: min(100%, 180px);
+          max-height: 140px;
+        }
+        .record-actions {
+          gap: 7px;
+        }
+        .record-actions .button {
+          flex: 1 1 130px;
+          min-height: 44px;
+        }
+        .record-date-group summary {
+          padding: 11px 13px;
         }
         .page-tools {
           margin-top: 22px;
@@ -827,13 +1094,49 @@
         }
         form,
         .staff-access {
-          padding: 19px;
+          padding: 16px;
+        }
+        .record-field,
+        .record-parts-form {
+          grid-template-columns: 52px minmax(0, 1fr);
+          gap: 6px;
         }
         .record-list {
-          padding: 10px 12px 14px;
+          padding: 9px 10px 14px;
         }
         .record {
-          padding: 13px;
+          grid-template-columns: minmax(0, 1fr) 48px 28px;
+          gap: 7px;
+          padding: 10px;
+        }
+        .record.claimed:not(.claimed-expanded) {
+          padding: 7px 8px;
+        }
+        .record-days {
+          width: 48px;
+          min-height: 48px;
+        }
+        .record.claimed .record-days {
+          width: 48px;
+          min-height: 48px;
+        }
+        .day-count-number {
+          font-size: 20px;
+        }
+        .record-field-label {
+          font-size: 10px;
+        }
+        .record-photo {
+          width: min(100%, 150px);
+          max-height: 120px;
+        }
+        .record-actions .button {
+          flex-basis: 118px;
+          padding-right: 9px;
+          padding-left: 9px;
+        }
+        .item-photo-preview {
+          max-height: 200px;
         }
         .staff-search {
           margin: 14px 12px 0;
@@ -966,6 +1269,8 @@
                 class="item-photo-preview"
                 id="item-photo-preview"
                 alt="Preview of the item photo"
+                role="button"
+                tabindex="0"
                 hidden
               />
               <button
@@ -1045,6 +1350,14 @@
               disabled
             >
               Save item record
+            </button>
+            <button
+              class="button"
+              id="cancel-edit-button"
+              type="button"
+              hidden
+            >
+              Cancel edit
             </button>
           </form>
         </section>
@@ -1157,6 +1470,20 @@
       </div>
     </dialog>
 
+    <dialog id="photo-zoom-dialog" aria-label="Zoomed item photo">
+      <div class="photo-zoom-content">
+        <button
+          class="button"
+          id="close-photo-zoom"
+          type="button"
+          aria-label="Close zoomed photo"
+        >
+          ×
+        </button>
+        <img id="photo-zoom-image" alt="Zoomed item photo" />
+      </div>
+    </dialog>
+
     <script src="./item-camera.js"></script>
     <script src="./firebase-cloud.js"></script>
     <script>
@@ -1185,6 +1512,10 @@
         const successDialogSendSmsLink = document.getElementById(
           "success-dialog-send-sms",
         );
+        const photoZoomDialog = document.getElementById("photo-zoom-dialog");
+        const photoZoomImage = document.getElementById("photo-zoom-image");
+        const closePhotoZoomButton =
+          document.getElementById("close-photo-zoom");
         const customerPanel = document.getElementById("customer-panel");
         const staffPanel = document.getElementById("staff-panel");
         const pageTools = document.getElementById("page-tools");
@@ -1216,6 +1547,8 @@
         const staffRecordSearch = document.getElementById(
           "staff-record-search",
         );
+        const cancelEditButton = document.getElementById("cancel-edit-button");
+        const formTitle = document.getElementById("form-title");
         const deviceIdStorageKey = `${databaseName}-device-id`;
         const syncingRecordIds = new Set();
         let database;
@@ -1229,6 +1562,7 @@
         let itemPhoto = null;
         let photoPreviewUrl = null;
         let photoProcessing = false;
+        let editingRecord = null;
         const recordPhotoUrls = new Set();
 
         function setMessage(text, kind = "") {
@@ -1237,6 +1571,93 @@
           staffMessage.textContent = text;
           staffMessage.className = `message${kind ? ` ${kind}` : ""}`;
           staffMessage.hidden = !text;
+        }
+
+        function openPhotoZoom(photo, description) {
+          if (!photo?.src) return;
+          photoZoomImage.src = photo.src;
+          photoZoomImage.alt = description || "Zoomed item photo";
+          photoZoomDialog.showModal();
+        }
+
+        closePhotoZoomButton.addEventListener("click", () =>
+          photoZoomDialog.close(),
+        );
+        photoZoomDialog.addEventListener("click", (event) => {
+          if (event.target === photoZoomDialog) photoZoomDialog.close();
+        });
+        photoPreview.addEventListener("click", () => {
+          if (!photoPreview.hidden) {
+            openPhotoZoom(
+              photoPreview,
+              `Zoomed photo of ${itemInput.value.trim() || "the item"}`,
+            );
+          }
+        });
+        photoPreview.addEventListener("keydown", (event) => {
+          if (
+            (event.key === "Enter" || event.key === " ") &&
+            !photoPreview.hidden
+          ) {
+            event.preventDefault();
+            openPhotoZoom(
+              photoPreview,
+              `Zoomed photo of ${itemInput.value.trim() || "the item"}`,
+            );
+          }
+        });
+
+        function resetEditMode() {
+          editingRecord = null;
+          form.reset();
+          clearItemPhoto();
+          saveButton.textContent = "Save item record";
+          cancelEditButton.hidden = true;
+          formTitle.textContent = "Item & customer details";
+          introTitle.textContent = "Job Order Form";
+          introDescription.textContent =
+            "Enter the appliance or item details, then the customer's contact details.";
+          updateAgreementPrompt();
+          updateSaveButton();
+        }
+
+        function beginEditRecord(record) {
+          resetEditMode();
+          editingRecord = record;
+          itemInput.value = record.item || "";
+          issueInput.value = record.issue || "";
+          nameInput.value = record.name || "";
+          phoneInput.value = formatPhoneNumber(record.phone || "");
+          agreementInput.checked = Boolean(record.storageAgreement);
+          validatePhoneInput();
+
+          if (record.photo instanceof Blob) {
+            itemPhoto = record.photo;
+            photoPreviewUrl = URL.createObjectURL(record.photo);
+            photoPreview.src = photoPreviewUrl;
+            photoPreview.hidden = false;
+            removePhotoButton.hidden = false;
+          }
+
+          setMessage("");
+          unsubscribeCloudRecords?.();
+          unsubscribeCloudRecords = undefined;
+          recordList.replaceChildren();
+          recordList.hidden = true;
+          staffPanel.hidden = true;
+          staffSearch.hidden = true;
+          customerPanel.hidden = false;
+          saveButton.textContent = "Update item record";
+          cancelEditButton.hidden = false;
+          formTitle.textContent = "Edit item & customer details";
+          introTitle.textContent = "Edit saved record";
+          introDescription.textContent =
+            "Update the item or customer's details, then save the changes.";
+          updateModeSwitch("customer");
+          updateAgreementPrompt();
+          updateSaveButton();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          itemInput.focus();
         }
 
         function isValidPhilippineMobileNumber(value) {
@@ -1314,6 +1735,7 @@
 
         function showCustomerView() {
           setMessage("");
+          resetEditMode();
           recordList.replaceChildren();
           recordList.hidden = true;
           staffAccess.hidden = false;
@@ -1507,6 +1929,26 @@
             );
           if (typeof normalized.storageAgreement !== "boolean")
             normalized.storageAgreement = false;
+          if (typeof normalized.readyForPickup !== "boolean")
+            normalized.readyForPickup = false;
+          if (typeof normalized.claimed !== "boolean")
+            normalized.claimed = false;
+          if (!Number.isSafeInteger(normalized.readyAt))
+            normalized.readyAt = null;
+          if (!Number.isSafeInteger(normalized.claimedAt))
+            normalized.claimedAt = null;
+          if (typeof normalized.waitingForParts !== "boolean")
+            normalized.waitingForParts = false;
+          if (normalized.partsNeeded == null) normalized.partsNeeded = "";
+          if (typeof normalized.partsNeeded !== "string")
+            throw new Error("the needed parts description is invalid");
+          normalized.partsNeeded = normalized.partsNeeded.trim();
+          if (normalized.partsNeeded.length > 300)
+            throw new Error(
+              "the needed parts description is longer than 300 characters",
+            );
+          if (!Number.isSafeInteger(normalized.partsRequestedAt))
+            normalized.partsRequestedAt = null;
 
           if (normalized.createdAt instanceof Date) {
             normalized.createdAt = normalized.createdAt.getTime();
@@ -1616,6 +2058,29 @@
           saveSyncState().then(saveToCloud);
         }
 
+        async function updateRecordStatus(record, updates) {
+          const updatedRecord = {
+            ...record,
+            ...updates,
+            synced: false,
+            syncState: currentStaffUser ? "syncing" : "waiting",
+          };
+
+          if (updatedRecord.localId !== undefined) {
+            updatedRecord.id = updatedRecord.localId;
+            await transaction("readwrite", (store) =>
+              store.put(updatedRecord),
+            );
+          } else {
+            updatedRecord.id = await transaction("readwrite", (store) =>
+              store.add(updatedRecord),
+            );
+          }
+
+          if (currentStaffUser) queueCloudSync(updatedRecord);
+          await renderRecords();
+        }
+
         function removeLegacyProtectedRecords() {
           return new Promise((resolve, reject) => {
             const stores = [storeName];
@@ -1654,6 +2119,39 @@
           }).format(date);
         }
 
+        function getDaysWithUs(record) {
+          const received = new Date(record.createdAt);
+          const end = new Date(
+            record.claimed && record.claimedAt
+              ? record.claimedAt
+              : Date.now(),
+          );
+          const receivedDay = Date.UTC(
+            received.getFullYear(),
+            received.getMonth(),
+            received.getDate(),
+          );
+          const endDay = Date.UTC(
+            end.getFullYear(),
+            end.getMonth(),
+            end.getDate(),
+          );
+          return Math.max(1, Math.floor((endDay - receivedDay) / 86400000) + 1);
+        }
+
+        function createRecordField(label, text, className = "") {
+          const field = document.createElement("div");
+          field.className = `record-field${className ? ` ${className}` : ""}`;
+          const labelElement = document.createElement("span");
+          labelElement.className = "record-field-label";
+          labelElement.textContent = label;
+          const valueElement = document.createElement("span");
+          valueElement.className = "record-field-value";
+          valueElement.textContent = text;
+          field.append(labelElement, valueElement);
+          return field;
+        }
+
         function createCustomerTextMessage(record) {
           const formattedDate = new Intl.DateTimeFormat(undefined, {
             month: "long",
@@ -1661,6 +2159,15 @@
             year: "numeric",
           }).format(new Date(record.createdAt));
           return `J V Cabiao Electronics Repair Shop\n\nHello ${record.name},\n\nWe received your ${record.item || "item"} on ${formattedDate}. Your check-up is free, and we’ll message you with the results once it’s done.\n\nStorage: Free for up to 7 days from drop-off, including repair time. Time spent waiting for spare parts to arrive is not counted. After that, storage fees may apply, and unclaimed items may be recycled or sold.\n\nPlease reply “OK” to confirm and agree to these terms.\n\nThank you, and God bless!`;
+        }
+
+        function createReadyForPickupTextMessage(record, readyAt) {
+          const formattedDate = new Intl.DateTimeFormat("en-PH", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          }).format(new Date(readyAt));
+          return `J V Cabiao Electronics Repair Shop\n\nGood day po, ${record.name}!\n\nAng inyong ${record.item || "item"} ay maaari nang kunin simula ${formattedDate}.\n\nPaki-claim po ang inyong item sa loob ng 7 araw mula sa araw ng abisong ito. Ang mga item na hindi makukuha sa loob ng nasabing panahon ay maaaring sumailalim sa aming storage policy.\n\nPakiabisuhan din po kami kung kailan ninyo planong kunin ang inyong item.\n\nOras ng Operasyon:\nLunes–Sabado: 8:00 AM–5:00 PM\n\nSalamat po\nGod bless`;
         }
 
         async function renderRecords() {
@@ -1733,43 +2240,152 @@
 
             for (const record of groupedRecords) {
               const row = document.createElement("article");
-              row.className = "record";
+              row.className = record.claimed
+                ? "record claimed"
+                : record.waitingForParts
+                  ? "record waiting-for-parts"
+                : record.readyForPickup
+                  ? "record ready-for-pickup"
+                  : "record";
+              const daysWithUs = getDaysWithUs(record);
+              const duration = `${daysWithUs} ${daysWithUs === 1 ? "day" : "days"}`;
               const details = document.createElement("div");
-              const customer = document.createElement("div");
-              customer.className = "record-name";
-              customer.textContent = record.name;
-              const phone = document.createElement("div");
-              phone.className = "record-phone";
-              phone.textContent = record.phone;
-              const item = document.createElement("div");
-              item.className = "record-item";
-              item.textContent = `Appliance / item: ${record.item || "Not specified"}`;
+              details.className = "record-details";
+              if (record.claimed) {
+                const claimedDetailsToggle = document.createElement("button");
+                claimedDetailsToggle.className = "claimed-details-toggle";
+                claimedDetailsToggle.type = "button";
+                const summary = `${record.name} — ${record.item || "Item"} · Claimed`;
+                claimedDetailsToggle.textContent = `${summary} · Show details`;
+                claimedDetailsToggle.setAttribute(
+                "aria-expanded",
+                "false",
+                );
+                claimedDetailsToggle.addEventListener("click", () => {
+                const expanded = row.classList.toggle("claimed-expanded");
+                claimedDetailsToggle.textContent = expanded
+                  ? `${summary} · Hide details`
+                  : `${summary} · Show details`;
+                claimedDetailsToggle.setAttribute(
+                  "aria-expanded",
+                  String(expanded),
+                );
+                });
+                details.append(claimedDetailsToggle);
+              }
+              const customer = createRecordField(
+                "Customer",
+                record.name,
+                "record-name",
+              );
+              const phone = createRecordField(
+                "Phone",
+                record.phone,
+                "record-phone",
+              );
+              const item = createRecordField(
+                "Item",
+                record.item || "Not specified",
+                "record-item",
+              );
+              const days = document.createElement("div");
+              days.className = "record-days";
+              const dayCountNumber = document.createElement("span");
+              dayCountNumber.className = "day-count-number";
+              dayCountNumber.textContent = String(daysWithUs).padStart(2, "0");
+              const dayCountLabel = document.createElement("span");
+              dayCountLabel.className = "day-count-label";
+              dayCountLabel.textContent = "DAYS";
+              days.append(dayCountNumber, dayCountLabel);
+              days.title = record.claimed
+                ? `Time at shop: ${duration}`
+                : `With us: ${duration}`;
+              days.setAttribute("aria-label", days.title);
               let photo;
+              let photoField;
               if (record.photo instanceof Blob) {
                 photo = document.createElement("img");
                 photo.className = "record-photo";
                 photo.alt = `Photo of ${record.item || "the item"}`;
+                photo.role = "button";
+                photo.tabIndex = 0;
                 const photoUrl = URL.createObjectURL(record.photo);
                 recordPhotoUrls.add(photoUrl);
                 photo.src = photoUrl;
+                photo.addEventListener("click", () =>
+                  openPhotoZoom(
+                    photo,
+                    `Photo of ${record.item || "the item"}`,
+                  ),
+                );
+                photo.addEventListener("keydown", (event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openPhotoZoom(
+                      photo,
+                      `Photo of ${record.item || "the item"}`,
+                    );
+                  }
+                });
+                photoField = createRecordField("Photo", "", "record-photo-field");
+                photoField
+                  .querySelector(".record-field-value")
+                  .append(photo);
               }
-              const issue = document.createElement("div");
-              issue.className = "record-issue";
-              issue.textContent = `Issue: ${record.issue || "Not provided"}`;
-              const agreement = document.createElement("div");
-              agreement.className = "record-agreement";
-              agreement.textContent = record.storageAgreement
-                ? "Storage agreement accepted: free for up to 7 days"
-                : "Storage agreement: Not recorded";
-              const date = document.createElement("div");
-              date.className = "record-date";
-              date.textContent = formatDate(new Date(record.createdAt));
-              const syncStatus = document.createElement("div");
-              syncStatus.className = "record-sync-status";
+              const issue = createRecordField(
+                "Issue",
+                record.issue || "Not provided",
+                "record-issue",
+              );
+              const agreement = createRecordField(
+                "Storage agreement",
+                record.storageAgreement
+                  ? "Accepted: free for up to 7 days"
+                  : "Not recorded",
+                "record-agreement",
+              );
+              const status = document.createElement("div");
+              status.className = "record-status";
+              if (record.readyForPickup) {
+                const readyBadge = document.createElement("span");
+                readyBadge.className = "status-badge";
+                readyBadge.textContent = record.readyAt
+                  ? `Ready for pickup - ${formatDate(new Date(record.readyAt))}`
+                  : "Ready for pickup";
+                status.append(readyBadge);
+              }
+              if (record.claimed) {
+                const claimedBadge = document.createElement("span");
+                claimedBadge.className = "status-badge claimed";
+                claimedBadge.textContent = record.claimedAt
+                  ? `Claimed - ${formatDate(new Date(record.claimedAt))}`
+                  : "Claimed by customer";
+                status.append(claimedBadge);
+              }
+              if (record.waitingForParts) {
+                const partsBadge = document.createElement("span");
+                partsBadge.className = "status-badge parts";
+                partsBadge.textContent = `Waiting for spare parts: ${record.partsNeeded || "Part not specified"}`;
+                status.append(partsBadge);
+              }
+              const statusField = createRecordField("Status", "", "record-status-field");
+              statusField
+                .querySelector(".record-field-value")
+                .append(status);
+              statusField.hidden = !status.childElementCount;
+              const date = createRecordField(
+                "Received",
+                formatDate(new Date(record.createdAt)),
+                "record-date",
+              );
+              const syncStatus = createRecordField("Sync", "", "record-sync-status");
+              const syncStatusValue = syncStatus.querySelector(
+                ".record-field-value",
+              );
               syncStatus.hidden =
                 !record.syncState || record.syncState === "synced";
               if (record.syncState && record.syncState !== "synced") {
-                syncStatus.textContent =
+                syncStatusValue.textContent =
                   record.syncState === "syncing"
                     ? "Syncing to shared storage..."
                     : "Waiting to sync with shared storage";
@@ -1802,8 +2418,13 @@
                     `Customer: ${record.name}`,
                     `Cellphone: ${record.phone}`,
                     `Item: ${record.item || "Not specified"}`,
+                    `${record.claimed ? "Time at shop" : "Days with us"}: ${duration}`,
                     `Issue: ${record.issue || "Not provided"}`,
                     `Storage agreement: ${record.storageAgreement ? "Accepted (free storage up to 7 days)" : "Not recorded"}`,
+                    `Pickup status: ${record.claimed ? "Claimed by customer" : record.readyForPickup ? "Ready for pickup" : "Not ready"}`,
+                    ...(record.waitingForParts
+                      ? [`Waiting for spare parts: ${record.partsNeeded || "Part not specified"}`]
+                      : []),
                     `Received: ${formatDate(new Date(record.createdAt))}`,
                   ].join("\n");
                   await navigator.clipboard.writeText(copiedRecord);
@@ -1818,19 +2439,206 @@
                   );
                 }
               });
+              const editButton = document.createElement("button");
+              editButton.className = "button edit-button";
+              editButton.type = "button";
+              editButton.textContent = "Edit";
+              editButton.setAttribute(
+                "aria-label",
+                `Edit record for ${record.name}`,
+              );
+              editButton.addEventListener("click", () => beginEditRecord(record));
+              const readyButton = document.createElement("button");
+              readyButton.className = "button";
+              readyButton.type = "button";
+              readyButton.textContent = record.readyForPickup
+                ? "Ready for pickup ✓"
+                : "Ready for pickup";
+              readyButton.addEventListener("click", async () => {
+                try {
+                  const now = Date.now();
+                  const markingReady = !record.readyForPickup;
+                  await updateRecordStatus(record, {
+                    readyForPickup: markingReady,
+                    readyAt: markingReady ? now : null,
+                    ...(markingReady
+                      ? {
+                          waitingForParts: false,
+                          partsNeeded: "",
+                          partsRequestedAt: null,
+                        }
+                      : {}),
+                    ...(record.readyForPickup && record.claimed
+                      ? { claimed: false, claimedAt: null }
+                      : {}),
+                  });
+                  if (markingReady) {
+                    const recipient = record.phone.replace(/[^\d+]/g, "");
+                    const body = createReadyForPickupTextMessage(record, now);
+                    window.location.href = `sms:${recipient}?body=${encodeURIComponent(body)}`;
+                  } else {
+                    setMessage(
+                      `${record.name}'s record is no longer marked ready for pickup.`,
+                      "success",
+                    );
+                  }
+                } catch (error) {
+                  setMessage(
+                    `Could not update pickup status: ${error.message}`,
+                    "error",
+                  );
+                }
+              });
+              const claimedButton = document.createElement("button");
+              claimedButton.className = "button";
+              claimedButton.type = "button";
+              claimedButton.textContent = record.claimed
+                ? "Claimed ✓"
+                : "Claimed";
+              claimedButton.addEventListener("click", async () => {
+                try {
+                  const now = Date.now();
+                  await updateRecordStatus(record, {
+                    claimed: !record.claimed,
+                    claimedAt: record.claimed ? null : now,
+                    ...(record.claimed
+                      ? {}
+                      : {
+                          readyForPickup: true,
+                          readyAt: record.readyAt || now,
+                          waitingForParts: false,
+                          partsNeeded: "",
+                          partsRequestedAt: null,
+                        }),
+                  });
+                  setMessage(
+                    record.claimed
+                      ? `${record.name}'s item is no longer marked claimed.`
+                      : `${record.name}'s item is marked claimed by customer.`,
+                    "success",
+                  );
+                } catch (error) {
+                  setMessage(
+                    `Could not update claim status: ${error.message}`,
+                    "error",
+                  );
+                }
+              });
+              const partsButton = document.createElement("button");
+              partsButton.className = "button";
+              partsButton.type = "button";
+              partsButton.textContent = record.waitingForParts
+                ? "Waiting for spare parts ✓"
+                : "Waiting for spare parts";
+              const partsForm = document.createElement("form");
+              partsForm.className = "record-parts-form";
+              partsForm.hidden = true;
+              const partsInput = document.createElement("textarea");
+              partsInput.id = `parts-needed-${record.cloudId || record.localId || record.id}`;
+              partsInput.maxLength = 300;
+              partsInput.required = true;
+              partsInput.placeholder = "e.g. washing machine drain pump";
+              partsInput.value = record.partsNeeded || "";
+              const partsLabel = document.createElement("label");
+              partsLabel.htmlFor = partsInput.id;
+              partsLabel.textContent = "What part is needed?";
+              const partsActions = document.createElement("div");
+              partsActions.className = "record-actions";
+              const savePartsButton = document.createElement("button");
+              savePartsButton.className = "button primary";
+              savePartsButton.type = "submit";
+              savePartsButton.textContent = "Save parts needed";
+              const cancelPartsButton = document.createElement("button");
+              cancelPartsButton.className = "button";
+              cancelPartsButton.type = "button";
+              cancelPartsButton.textContent = "Cancel";
+              partsActions.append(savePartsButton, cancelPartsButton);
+              if (record.waitingForParts) {
+                const clearPartsButton = document.createElement("button");
+                clearPartsButton.className = "button";
+                clearPartsButton.type = "button";
+                clearPartsButton.textContent = "No longer waiting";
+                clearPartsButton.addEventListener("click", async () => {
+                  try {
+                    await updateRecordStatus(record, {
+                      waitingForParts: false,
+                      partsNeeded: "",
+                      partsRequestedAt: null,
+                    });
+                    setMessage(
+                      `${record.name}'s record is no longer waiting for spare parts.`,
+                      "success",
+                    );
+                  } catch (error) {
+                    setMessage(
+                      `Could not update spare-parts status: ${error.message}`,
+                      "error",
+                    );
+                  }
+                });
+                partsActions.append(clearPartsButton);
+              }
+              partsForm.append(partsLabel, partsInput, partsActions);
+              partsButton.addEventListener("click", () => {
+                partsForm.hidden = false;
+                partsInput.focus();
+              });
+              partsForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                const partsNeeded = partsInput.value.trim();
+                if (!partsNeeded) {
+                  partsInput.setCustomValidity("Enter the part or parts needed.");
+                  partsInput.reportValidity();
+                  return;
+                }
+                partsInput.setCustomValidity("");
+                try {
+                  const now = Date.now();
+                  await updateRecordStatus(record, {
+                    waitingForParts: true,
+                    partsNeeded,
+                    partsRequestedAt: record.partsRequestedAt || now,
+                    readyForPickup: false,
+                    readyAt: null,
+                    claimed: false,
+                    claimedAt: null,
+                  });
+                  setMessage(
+                    `${record.name}'s record is waiting for ${partsNeeded}.`,
+                    "success",
+                  );
+                } catch (error) {
+                  setMessage(
+                    `Could not save needed parts: ${error.message}`,
+                    "error",
+                  );
+                }
+              });
+              partsInput.addEventListener("input", () =>
+                partsInput.setCustomValidity(""),
+              );
+              cancelPartsButton.addEventListener("click", () => {
+                partsForm.hidden = true;
+              });
               const actions = document.createElement("div");
               actions.className = "record-actions";
-              actions.append(copyButton, textLink);
+              actions.append(
+                partsButton,
+                readyButton,
+                claimedButton,
+                editButton,
+                copyButton,
+                textLink,
+              );
               details.append(
                 customer,
                 phone,
                 item,
-                ...(photo ? [photo] : []),
                 issue,
                 agreement,
+                statusField,
                 date,
                 syncStatus,
-                actions,
               );
               const remove = document.createElement("button");
               remove.className = "delete-button";
@@ -1866,7 +2674,14 @@
                   );
                 }
               });
-              row.append(details, remove);
+              row.append(
+                details,
+                days,
+                remove,
+                ...(photoField ? [photoField] : []),
+                partsForm,
+                actions,
+              );
               dateGroup.append(row);
             }
             recordList.append(dateGroup);
@@ -2007,31 +2822,78 @@
           saveButton.disabled = true;
           setMessage("");
           try {
-            const record = {
-              name,
-              phone,
-              item,
-              issue: issueInput.value.trim(),
-              ...(itemPhoto ? { photo: itemPhoto } : {}),
-              storageAgreement: agreementInput.checked,
-              createdAt: Date.now(),
-              cloudId: createCloudId(),
-              synced: false,
-              syncState: currentStaffUser ? "syncing" : "waiting",
-            };
-            const recordId = await transaction("readwrite", (store) =>
-              store.add(record),
-            );
-            record.id = recordId;
-            await transaction("readwrite", (store) => store.put(record));
-            if (currentStaffUser) queueCloudSync(record);
-            const recipient = record.phone.replace(/[^\d+]/g, "");
-            successDialogSendSmsLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
-            form.reset();
-            clearItemPhoto();
-            updateAgreementPrompt();
-            successDialogMessage.textContent = `Thank you, ${name}! Your item record is saved on this device. Shared records sync while staff is signed in and will catch up when the device reconnects. Use the button below to prepare a text for this customer.`;
-            successDialog.showModal();
+            if (editingRecord) {
+              const updatedRecord = {
+                name,
+                phone,
+                item,
+                issue: issueInput.value.trim(),
+                ...(itemPhoto ? { photo: itemPhoto } : {}),
+                storageAgreement: agreementInput.checked,
+                createdAt: editingRecord.createdAt || Date.now(),
+                cloudId: editingRecord.cloudId || createCloudId(),
+                readyForPickup: Boolean(editingRecord.readyForPickup),
+                readyAt: editingRecord.readyAt || null,
+                claimed: Boolean(editingRecord.claimed),
+                claimedAt: editingRecord.claimedAt || null,
+                waitingForParts: Boolean(editingRecord.waitingForParts),
+                partsNeeded: editingRecord.partsNeeded || "",
+                partsRequestedAt: editingRecord.partsRequestedAt || null,
+                synced: false,
+                syncState: currentStaffUser ? "syncing" : "waiting",
+              };
+              if (editingRecord.localId !== undefined) {
+                updatedRecord.id = editingRecord.localId;
+                await transaction("readwrite", (store) =>
+                  store.put(updatedRecord),
+                );
+              } else {
+                const recordId = await transaction("readwrite", (store) =>
+                  store.add(updatedRecord),
+                );
+                updatedRecord.id = recordId;
+              }
+              if (currentStaffUser) queueCloudSync(updatedRecord);
+              resetEditMode();
+              const successMessage = `${name}'s record was updated${currentStaffUser ? " and sent to shared storage" : " on this device"}.`;
+              if (currentStaffUser) {
+                await openStaffRecords();
+              }
+              setMessage(successMessage, "success");
+            } else {
+              const record = {
+                name,
+                phone,
+                item,
+                issue: issueInput.value.trim(),
+                ...(itemPhoto ? { photo: itemPhoto } : {}),
+                storageAgreement: agreementInput.checked,
+                createdAt: Date.now(),
+                cloudId: createCloudId(),
+                readyForPickup: false,
+                readyAt: null,
+                claimed: false,
+                claimedAt: null,
+                waitingForParts: false,
+                partsNeeded: "",
+                partsRequestedAt: null,
+                synced: false,
+                syncState: currentStaffUser ? "syncing" : "waiting",
+              };
+              const recordId = await transaction("readwrite", (store) =>
+                store.add(record),
+              );
+              record.id = recordId;
+              await transaction("readwrite", (store) => store.put(record));
+              if (currentStaffUser) queueCloudSync(record);
+              const recipient = record.phone.replace(/[^\d+]/g, "");
+              successDialogSendSmsLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
+              form.reset();
+              clearItemPhoto();
+              updateAgreementPrompt();
+              successDialogMessage.textContent = `Thank you, ${name}! Your item record is saved on this device. Shared records sync while staff is signed in and will catch up when the device reconnects. Use the button below to prepare a text for this customer.`;
+              successDialog.showModal();
+            }
           } catch (error) {
             setMessage(`Could not save this record: ${error.message}`, "error");
           } finally {
@@ -2042,6 +2904,16 @@
         agreementInput.addEventListener("change", () => {
           updateSaveButton();
           updateAgreementPrompt();
+        });
+        cancelEditButton.addEventListener("click", () => {
+          resetEditMode();
+          if (currentStaffUser) {
+            openStaffRecords().catch((error) =>
+              setMessage(`Could not reopen staff records: ${error.message}`, "error"),
+            );
+          } else {
+            setMessage("Editing canceled.", "success");
+          }
         });
         function setPhotoProcessing(processing) {
           photoProcessing = processing;

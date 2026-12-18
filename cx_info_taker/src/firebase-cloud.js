@@ -66,6 +66,13 @@ export function getFirebaseClient() {
         issue: record.issue,
         storageAgreement: record.storageAgreement,
         createdAt: record.createdAt,
+        readyForPickup: Boolean(record.readyForPickup),
+        readyAt: record.readyAt || null,
+        claimed: Boolean(record.claimed),
+        claimedAt: record.claimedAt || null,
+        waitingForParts: Boolean(record.waitingForParts),
+        partsNeeded: record.partsNeeded || "",
+        partsRequestedAt: record.partsRequestedAt || null,
       }),
     deleteRecord: (id) => deleteDoc(doc(database, "records", id)),
   };
