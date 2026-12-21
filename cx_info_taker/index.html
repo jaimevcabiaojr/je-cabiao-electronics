@@ -6,23 +6,114 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0b1524" />
+    <meta name="theme-color" content="#081221" />
     <title>JV Cabiao Electronics Shop | Item Intake</title>
     <style>
       :root {
         color-scheme: dark;
-        --text: #e8f0fa;
-        --muted: #9aacc2;
-        --border: #2b3d55;
-        --surface: #122137;
-        --bg: #08111f;
-        --header: #0b1524;
-        --accent: #38bdf8;
-        --accent-hover: #7dd3fc;
-        --soft-accent: #12364d;
+        --text: #e9eef6;
+        --muted: #9aa8bd;
+        --border: #263850;
+        --surface: #0d1b2e;
+        --bg: #060e1a;
+        --header: #081221;
+        --accent: #f0b651;
+        --accent-hover: #ffd27a;
+        --soft-accent: #3b2c10;
         --red: #fb7185;
         --brand-navy: #0f2a4a;
         --brand-amber: #ffd166;
+
+        /* ── Surfaces: elevation by lightness, darkest → lightest ── */
+        --surface-sunken: #0a1626; /* inputs, selects, dark wells */
+        --surface-raised: #152a44; /* flat cards, dialog tops */
+        --surface-hover: #1d3758; /* hover of a raised surface */
+        --surface-hi: rgb(255 255 255 / 4%); /* heading strip tint */
+        --surface-hi-strong: rgb(255 255 255 / 9%); /* count badge fill */
+        --well-soft: rgb(4 10 20 / 40%); /* faint recessed fill */
+        --well: rgb(4 10 20 / 62%); /* recessed fill */
+        --well-strong: rgb(4 10 20 / 88%); /* overlay control on media */
+
+        /* ── Text & ink ── */
+        --text-strong: #fbfdff; /* brand name, big numbers */
+        --on-accent: #211603; /* text on an accent fill */
+
+        /* ── Borders ── */
+        --border-faint: rgb(154 168 189 / 14%); /* hairlines, dividers */
+        --border-soft: rgb(154 168 189 / 20%); /* soft card edge */
+        --border-strong: #3a4f6d; /* buttons, dialogs */
+        --border-hover: #4a6487; /* hover of a strong edge */
+        --field-edge: #62789a; /* input & control edge: 3.85:1 on --surface */
+
+        /* ── Shadows & scrims ── */
+        --shadow-soft: rgb(0 0 0 / 30%);
+        --shadow-deep: rgb(0 0 0 / 55%);
+        --scrim: rgb(0 0 0 / 82%);
+        --backdrop: rgb(3 8 18 / 76%);
+
+        /* ── Accent tints (one ladder: 4 8 12 18 24 30 60) ── */
+        --accent-04: rgb(240 182 81 / 4%);
+        --accent-08: rgb(240 182 81 / 8%);
+        --accent-12: rgb(240 182 81 / 12%);
+        --accent-18: rgb(240 182 81 / 18%);
+        --accent-24: rgb(240 182 81 / 24%);
+        --accent-30: rgb(240 182 81 / 30%);
+        --accent-60: rgb(240 182 81 / 60%);
+
+        /* ── Status: done (green) ── */
+        --green: #4ade80;
+        --green-text: #86efac;
+        --green-08: rgb(74 222 128 / 8%);
+        --green-12: rgb(74 222 128 / 12%);
+        --green-16: rgb(74 222 128 / 16%);
+        --green-24: rgb(74 222 128 / 24%);
+        --green-28: rgb(74 222 128 / 28%);
+        --green-48: rgb(74 222 128 / 48%);
+
+        /* ── Status: waiting on parts (violet) ── */
+        --violet-18: rgb(167 139 250 / 18%);
+        --violet-52: rgb(167 139 250 / 55%);
+        --violet-text: #c9b8ff;
+
+        /* ── Status: attention (amber) ── */
+        --amber-text: #ffe09a;
+        --amber-10: rgb(255 209 102 / 10%);
+        --amber-16: rgb(255 209 102 / 16%);
+        --amber-24: rgb(255 209 102 / 24%);
+        --amber-30: rgb(255 209 102 / 30%);
+        --amber-48: rgb(255 209 102 / 48%);
+
+        /* ── Status: danger (red) ── */
+        --danger-surface: #3b1f24;
+        --red-08: rgb(251 113 133 / 8%);
+        --red-36: rgb(251 113 133 / 36%);
+
+        /* Spacing — 4px scale. Every margin, padding and gap uses one of these. */
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 20px;
+        --space-6: 24px;
+        --space-7: 28px;
+        --space-8: 32px;
+        --space-10: 40px;
+        --space-12: 48px;
+
+        /* Radius — one per role. Pills are for controls only. */
+        --radius-sm: 8px; /* chips, tags, small controls */
+        --radius-md: 12px; /* inputs, buttons, cards */
+        --radius-lg: 18px; /* panels, dialogs */
+        --radius-pill: 999px; /* segmented controls, status pills */
+
+        /* Type — one step per role. Nothing in between. */
+        --text-xs: 12px; /* hints, captions, meta */
+        --text-sm: 14px; /* labels, table cells */
+        --text-md: 16px; /* body, input text */
+        --text-lg: 20px; /* section headings */
+        --text-xl: 28px; /* large numbers, dialogs */
+        --text-2xl: 36px; /* page title, brand */
+
         font-family:
           Inter,
           ui-sans-serif,
@@ -37,370 +128,263 @@
         box-sizing: border-box;
       }
 
+      html {
+        min-width: 0;
+      }
+
       body {
         margin: 0;
+        min-width: 0;
+        min-height: 100vh;
         overflow-x: clip;
         background:
           radial-gradient(
             ellipse at 50% -230px,
-            rgb(56 189 248 / 12%),
+            var(--accent-12),
             transparent 68%
           ),
           var(--bg);
         color: var(--text);
-        line-height: 1.6;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
       }
 
       button,
       input,
+      select,
       textarea {
         font: inherit;
+        color: inherit;
       }
+
       button {
         cursor: pointer;
       }
+
+      form {
+        margin: 0;
+      }
+
       [hidden] {
         display: none !important;
       }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
       button:focus-visible,
-      a:focus-visible {
-        outline: 2px solid var(--accent-hover);
-        outline-offset: 3px;
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
 
-      .page {
-        width: min(100% - 40px, 1040px);
-        margin: 0 auto;
-        padding: 0 0 48px;
-      }
-
+      /* ── Top bar ─────────────────────────────────────────── */
       header {
         width: 100%;
-        border-bottom: 1px solid rgb(148 163 184 / 12%);
-        background: linear-gradient(110deg, #0d192a, #101c2c 55%, #0b1524);
-        box-shadow: 0 8px 26px rgb(0 0 0 / 22%);
+        padding-top: env(safe-area-inset-top, 0px);
+        border-bottom: 1px solid var(--border-faint);
+        background: var(--header);
       }
 
       .header-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
-        min-height: 134px;
-        width: min(100% - 40px, 1040px);
+        gap: var(--space-3);
+        width: min(100%, 502px);
+        min-height: 56px;
         margin: 0 auto;
+        padding: var(--space-2) var(--space-4);
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: var(--space-2);
+        min-width: 0;
       }
 
       .brand-mark {
         display: block;
-        width: 84px;
-        height: 84px;
-        flex: 0 0 auto;
-        filter: drop-shadow(0 3px 8px rgb(255 209 102 / 22%));
+        width: 40px;
+        height: 40px;
+        flex: none;
       }
 
       .brand-name {
-        color: #f8fbff;
-        font-size: 36px;
-        font-weight: 750;
-        letter-spacing: 0.06em;
-        line-height: 1.15;
+        color: var(--text-strong);
+        font-size: var(--text-md);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
         white-space: nowrap;
       }
+
       .brand-name span {
         color: var(--brand-amber);
         font-family: Georgia, serif;
         font-weight: 900;
       }
+
       .brand-caption {
-        margin-top: 5px;
         color: var(--muted);
-        font-size: 15px;
+        font-size: var(--text-xs);
         font-weight: 600;
-        letter-spacing: 0.22em;
-        line-height: 1.2;
+        letter-spacing: 0.12em;
+        line-height: 1.25;
+        white-space: nowrap;
       }
+
       .local-note {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 11px;
-        padding: 9px 12px;
-        border: 1px solid rgb(148 163 184 / 18%);
-        border-radius: 12px;
-        background: rgb(255 255 255 / 3%);
+        gap: var(--space-2);
+        flex: none;
+        padding: var(--space-1) var(--space-2);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-pill);
+        background: var(--surface-hi);
+        color: var(--muted);
+        font-size: var(--text-xs);
+        line-height: 1.5;
+        white-space: nowrap;
       }
 
       .local-note-indicator {
-        width: 8px;
-        height: 8px;
-        flex: 0 0 auto;
+        width: var(--space-2);
+        height: var(--space-2);
+        flex: none;
         border-radius: 50%;
-        background: #4ade80;
-        box-shadow: 0 0 0 4px rgb(74 222 128 / 12%);
+        background: var(--green);
+        box-shadow: 0 0 0 var(--space-1) var(--green-12);
       }
 
-      .local-note-text {
-        color: var(--muted);
-        font-size: 11px;
-        line-height: 1.35;
+      .local-note.offline .local-note-indicator {
+        background: var(--brand-amber);
+        box-shadow: 0 0 0 var(--space-1) var(--amber-16);
+      }
+
+      /* ── Page ────────────────────────────────────────────── */
+      .page {
+        width: min(100%, 502px);
+        margin: 0 auto;
+        padding: var(--space-6) var(--space-4) var(--space-8);
       }
 
       .intro {
-        max-width: 720px;
-        margin: 28px auto 20px;
-        padding: 12px 0 4px;
+        margin: 0 0 var(--space-5);
+      }
+
+      .page-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--space-3);
       }
 
       h1 {
         margin: 0;
-        font-size: clamp(29px, 4vw, 36px);
-        letter-spacing: -0.05em;
-        line-height: 1.12;
+        color: var(--text-strong);
+        font-size: var(--text-xl);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+        text-wrap: balance;
       }
+
       .intro p {
-        max-width: 560px;
-        margin: 11px 0 0;
+        max-width: 38ch;
+        margin: var(--space-2) 0 0;
         color: var(--muted);
-        font-size: 14px;
+        font-size: var(--text-sm);
         line-height: 1.55;
       }
 
-      .page-tools {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        max-width: 720px;
-        margin: 24px auto 16px;
+      .back-customer-button {
+        flex: none;
+        min-height: 44px;
+        padding: 0 var(--space-3);
+        font-size: var(--text-sm);
       }
 
-      .page-tools[hidden] {
-        display: none;
-      }
-
-      .mode-switch-label {
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .mode-switch {
-        display: inline-flex;
-        gap: 5px;
-        padding: 5px;
-        border: 1px solid #334155;
-        border-radius: 14px;
-        background: #111c30;
-        box-shadow: 0 5px 16px rgb(0 0 0 / 18%);
-      }
-
-      .mode-switch button {
-        min-width: 112px;
-        min-height: 40px;
-        padding: 0 16px;
-        border: 0;
-        border-radius: 10px;
-        background: transparent;
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 650;
-        transition:
-          background 0.15s,
-          color 0.15s,
-          box-shadow 0.15s;
-      }
-
-      .mode-switch button[aria-pressed="true"] {
-        background: linear-gradient(135deg, var(--accent), #0ea5e9);
-        color: #082f49;
-        box-shadow: 0 2px 7px rgb(56 189 248 / 28%);
-      }
-
-      .mode-switch button:not(:disabled):not([aria-pressed="true"]):hover {
-        background: rgb(148 163 184 / 10%);
-        color: var(--text);
-      }
-
-      .mode-switch button:disabled {
-        cursor: not-allowed;
-        opacity: 0.45;
-      }
-      .mode-switch button:focus-visible {
-        outline: 2px solid var(--accent-hover);
-        outline-offset: 2px;
+      .back-customer-button svg {
+        width: var(--space-4);
+        height: var(--space-4);
+        flex: none;
+        color: var(--accent);
       }
 
       .layout {
-        max-width: 720px;
-        margin: 0 auto;
-      }
-
-      .panel {
-        overflow: hidden;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        background: linear-gradient(
-          145deg,
-          rgb(20 37 59 / 98%),
-          rgb(15 29 47 / 98%)
-        );
-        box-shadow:
-          0 16px 42px rgb(0 0 0 / 25%),
-          inset 0 1px 0 rgb(255 255 255 / 3%);
-      }
-
-      .panel-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 19px 24px;
-        border-bottom: 1px solid rgb(148 163 184 / 12%);
-        background: rgb(255 255 255 / 2%);
-      }
-
-      .panel-heading h2 {
         margin: 0;
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: -0.015em;
       }
-      .step {
+
+      /* ── Cards & form fields ─────────────────────────────── */
+      .card {
+        margin: 0 0 var(--space-4);
+        padding: var(--space-5);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+      }
+
+      .card-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-3);
+        margin: 0 0 var(--space-4);
+        color: var(--text-strong);
+        font-size: var(--text-md);
+        font-weight: 600;
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+
+      .card-count {
         color: var(--muted);
-        font-size: 11px;
+        font-size: var(--text-xs);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
       }
-      form {
-        padding: 24px;
-      }
+
       .field {
-        margin-bottom: 21px;
+        margin: 0 0 var(--space-5);
       }
-      label,
-      .field-label {
+
+      .field:last-child {
+        margin-bottom: 0;
+      }
+
+      .field > label:not(.agreement),
+      .field > .field-label {
         display: block;
-        margin-bottom: 8px;
-        color: #d9e5f3;
-        font-size: 12px;
-        font-weight: 650;
-        letter-spacing: 0.005em;
+        margin-bottom: var(--space-2);
+        color: var(--text);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1.4;
       }
+
       .required {
         color: var(--accent);
       }
-      .agreement {
-        display: flex;
-        align-items: flex-start;
-        gap: 11px;
-        margin: 0;
-        padding: 15px;
-        border: 1px solid #30445e;
-        border-radius: 12px;
-        background: rgb(8 17 31 / 48%);
-        cursor: pointer;
-        transition:
-          border-color 0.15s,
-          background 0.15s;
-      }
 
-      .agreement:hover {
-        border-color: #3c617f;
-        background: rgb(56 189 248 / 4%);
-      }
-      .agreement.attention {
-        border-color: var(--brand-amber);
-        background: rgb(255 209 102 / 9%);
-        box-shadow:
-          0 0 0 3px rgb(255 209 102 / 15%),
-          0 0 18px rgb(255 209 102 / 16%);
-        animation: agreement-attention-pulse 1.6s ease-in-out 2;
-      }
-      .agreement-prompt {
-        display: block;
-        margin-top: 10px;
-        padding: 8px 10px;
-        border: 1px solid rgb(255 209 102 / 30%);
-        border-radius: 8px;
-        background: rgb(255 209 102 / 10%);
-        color: #ffe09a;
-        font-size: 12px;
-        font-weight: 750;
-      }
-      @keyframes agreement-attention-pulse {
-        50% {
-          box-shadow:
-            0 0 0 6px rgb(255 209 102 / 24%),
-            0 0 28px rgb(255 209 102 / 25%);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .agreement.attention {
-          animation: none;
-        }
-      }
-      .agreement input {
-        width: 18px;
-        height: 18px;
-        flex: 0 0 auto;
-        margin: 2px 0 0;
-        accent-color: var(--accent);
-      }
-
-      .agreement strong {
-        display: block;
-        margin-bottom: 4px;
-        color: var(--text);
-        font-size: 12px;
-      }
-      .agreement-copy {
-        display: block;
+      .optional {
+        margin-left: var(--space-1);
         color: var(--muted);
-        font-size: 12px;
+        font-size: var(--text-xs);
         font-weight: 400;
-        line-height: 1.5;
-      }
-      .remember-session {
-        display: flex;
-        align-items: flex-start;
-        gap: 9px;
-        margin: 4px 0 14px;
-        color: var(--muted);
-        font-size: 12px;
-        cursor: pointer;
-      }
-      .remember-session input {
-        width: 17px;
-        height: 17px;
-        flex: 0 0 auto;
-        margin: 1px 0 0;
-        accent-color: var(--accent);
-      }
-      .remember-session-copy {
-        display: grid;
-        gap: 3px;
-      }
-      .remember-session-copy strong {
-        color: var(--text);
-        font-size: 12px;
-      }
-      .storage-duration {
-        display: inline-block;
-        margin: 0 2px;
-        padding: 1px 7px;
-        border: 1px solid rgb(56 189 248 / 28%);
-        border-radius: 999px;
-        background: rgb(56 189 248 / 12%);
-        color: #7dd3fc;
-        font-weight: 750;
-        line-height: 1.4;
-        white-space: nowrap;
       }
 
       input[type="text"],
@@ -408,787 +392,1540 @@
       input[type="email"],
       input[type="password"],
       input[type="search"],
+      input[type="number"],
       textarea {
+        display: block;
         width: 100%;
-        padding: 0 14px;
-        border: 1px solid #30445e;
-        border-radius: 11px;
+        min-height: 48px;
+        padding: var(--space-3) var(--space-4);
+        border: 1px solid var(--field-edge);
+        border-radius: var(--radius-md);
         outline: none;
-        background: rgb(7 16 29 / 72%);
-        color: var(--text);
+        background: var(--bg);
+        color: var(--text-strong);
+        font-size: var(--text-md);
+        line-height: 1.4;
         transition:
-          border-color 0.16s,
-          box-shadow 0.16s,
-          background 0.16s;
+          border-color 0.12s ease,
+          background 0.12s ease;
       }
 
-      input[type="text"],
-      input[type="tel"],
-      input[type="email"],
-      input[type="password"],
-      input[type="search"] {
-        height: 48px;
-      }
       textarea {
-        min-height: 104px;
-        padding-top: 11px;
-        padding-bottom: 11px;
+        min-height: 96px;
         resize: vertical;
       }
-      input:hover,
-      textarea:hover {
-        border-color: #47627f;
-      }
-      input:focus,
-      textarea:focus {
-        border-color: var(--accent);
-        background: #0a192a;
-        box-shadow: 0 0 0 4px rgb(56 189 248 / 12%);
-      }
+
       input::placeholder,
       textarea::placeholder {
-        color: #71839b;
-      }
-      .help {
-        margin: 7px 0 0;
         color: var(--muted);
-        font-size: 11px;
-        line-height: 1.5;
-      }
-      .item-photo-input {
-        width: 100%;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .item-photo-preview {
-        display: block;
-        width: min(100%, 320px);
-        max-height: 240px;
-        margin-top: 12px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        object-fit: cover;
-      }
-      .record-photo {
-        display: block;
-        width: min(100%, 240px);
-        max-height: 180px;
-        margin: 0;
-        border-radius: 10px;
-        object-fit: cover;
-        cursor: zoom-in;
-      }
-      .record-photo:focus-visible,
-      .item-photo-preview:focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 3px;
-      }
-      .item-photo-preview {
-        cursor: zoom-in;
-      }
-      .staff-search {
-        margin: 18px 20px 0;
+        opacity: 1;
       }
 
-      .button {
-        display: inline-flex;
-        min-height: 40px;
+      input:hover,
+      textarea:hover {
+        border-color: var(--accent);
+      }
+
+      input:focus-visible,
+      textarea:focus-visible {
+        border-color: var(--accent);
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      input:disabled,
+      textarea:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+
+      .help {
+        margin: var(--space-2) 0 0;
+        color: var(--muted);
+        font-size: var(--text-xs);
+        line-height: 1.5;
+      }
+
+      /* ── Photo ───────────────────────────────────────────── */
+      .photo-grid {
+        display: flex;
+        gap: var(--space-2);
+      }
+
+      .photo-tile {
+        display: flex;
+        flex: 1;
+        min-height: 76px;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 0 15px;
-        border: 1px solid #3a506b;
-        border-radius: 10px;
-        background: #1a2c43;
+        gap: var(--space-1);
+        padding: var(--space-3);
+        border: 1px solid var(--field-edge);
+        border-radius: var(--radius-md);
+        background: var(--bg);
         color: var(--text);
-        font-size: 12px;
-        font-weight: 650;
-        text-decoration: none;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1.3;
+        cursor: pointer;
         transition:
-          transform 0.15s,
-          border-color 0.15s,
-          background 0.15s,
-          box-shadow 0.15s;
+          border-color 0.12s ease,
+          background 0.12s ease,
+          color 0.12s ease;
+      }
+
+      .photo-tile svg {
+        color: var(--muted);
+        transition: color 0.12s ease;
+      }
+
+      .photo-tile:hover {
+        border-color: var(--accent);
+        background: var(--surface-sunken);
+      }
+
+      .photo-tile:hover svg {
+        color: var(--accent);
+      }
+
+      .photo-tile:active {
+        background: var(--surface);
+        transform: translateY(1px);
+      }
+
+      .photo-tile:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .photo-tile:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+      }
+
+      .item-photo-preview {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        max-height: 220px;
+        margin-top: var(--space-3);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        object-fit: cover;
+        cursor: zoom-in;
+      }
+
+      .item-photo-preview:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .photo-remove-button {
+        margin-top: var(--space-2);
+      }
+
+      /* ── Storage agreement ───────────────────────────────── */
+      .agreement {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+        margin: 0;
+        padding: var(--space-4);
+        border: 1px solid var(--field-edge);
+        border-radius: var(--radius-md);
+        background: var(--well-soft);
+        cursor: pointer;
+        transition:
+          border-color 0.15s ease,
+          background 0.15s ease;
+      }
+
+      .agreement:hover {
+        border-color: var(--accent);
+        background: var(--accent-04);
+      }
+
+      .agreement input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .agree-box {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        flex: none;
+        place-items: center;
+        border: 1px solid var(--field-edge);
+        border-radius: var(--radius-sm);
+        background: var(--bg);
+        color: transparent;
+        transition:
+          border-color 0.12s ease,
+          background 0.12s ease,
+          color 0.12s ease;
+      }
+
+      .agreement:hover .agree-box {
+        border-color: var(--accent);
+      }
+
+      .agreement input:checked + .agree-box {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+
+      .agreement input:focus-visible + .agree-box {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .agreement.attention {
+        border-color: var(--brand-amber);
+        background: var(--amber-10);
+        box-shadow: 0 0 0 var(--space-1) var(--amber-16);
+        animation: agreement-attention-pulse 1.6s ease-in-out 2;
+      }
+
+      .agreement.attention .agree-box {
+        border-color: var(--brand-amber);
+      }
+
+      @keyframes agreement-attention-pulse {
+        50% {
+          box-shadow:
+            0 0 0 var(--space-2) var(--amber-24),
+            0 0 var(--space-7) var(--amber-24);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .agreement.attention {
+          animation: none;
+        }
+      }
+
+      .agreement-text {
+        min-width: 0;
+      }
+
+      .agreement strong {
+        display: block;
+        color: var(--text-strong);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .agreement-short {
+        display: block;
+        margin-top: var(--space-1);
+        color: var(--muted);
+        font-size: var(--text-sm);
+        line-height: 1.45;
+      }
+
+      .storage-duration {
+        display: inline-block;
+        padding: 0 var(--space-2);
+        border: 1px solid var(--accent-30);
+        border-radius: var(--radius-pill);
+        background: var(--accent-12);
+        color: var(--accent-hover);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        line-height: 1.5;
+        white-space: nowrap;
+      }
+
+      .agreement-prompt {
+        display: block;
+        margin-top: var(--space-3);
+        padding: var(--space-2) var(--space-3);
+        border: 1px solid var(--amber-30);
+        border-radius: var(--radius-sm);
+        background: var(--amber-10);
+        color: var(--amber-text);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      .agreement-details {
+        margin-top: var(--space-3);
+      }
+
+      .agreement-details summary {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: var(--space-1);
+        border-radius: var(--radius-sm);
+        color: var(--accent-hover);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .agreement-details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .agreement-details summary svg {
+        flex: none;
+        transition: transform 0.15s ease;
+      }
+
+      .agreement-details summary:hover {
+        text-decoration: underline;
+      }
+
+      .agreement-details summary:active {
+        color: var(--accent);
+      }
+
+      .agreement-details summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .agreement-details[open] summary svg {
+        transform: rotate(90deg);
+      }
+
+      .agreement-details p {
+        margin: var(--space-2) 0 0;
+        color: var(--muted);
+        font-size: var(--text-xs);
+        line-height: 1.6;
+      }
+
+      /* ── Checkbox row (staff sign-in) ────────────────────── */
+      .remember-session {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+        margin: 0 0 var(--space-4);
+        color: var(--muted);
+        font-size: var(--text-xs);
+        cursor: pointer;
+      }
+
+      .remember-session input {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+
+      .remember-session input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .remember-session-copy {
+        display: grid;
+        gap: var(--space-1);
+      }
+
+      .remember-session-copy strong {
+        color: var(--text);
+        font-size: var(--text-xs);
+        font-weight: 600;
+      }
+
+      /* ── Buttons ─────────────────────────────────────────── */
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        padding: 0 var(--space-4);
+        border: 1px solid var(--field-edge);
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--text);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease,
+          transform 0.1s ease;
       }
 
       .button:hover {
-        transform: translateY(-1px);
-        border-color: #5b7695;
-        background: #213953;
-      }
-      .back-customer-button {
-        border-color: rgb(56 189 248 / 32%);
-        background: linear-gradient(
-          135deg,
-          rgb(56 189 248 / 13%),
-          rgb(14 165 233 / 9%)
-        );
-        color: #bae6fd;
-        font-weight: 700;
-      }
-      .back-customer-button:hover {
-        border-color: rgb(56 189 248 / 60%);
-        background: linear-gradient(
-          135deg,
-          rgb(56 189 248 / 22%),
-          rgb(14 165 233 / 16%)
-        );
-        box-shadow: 0 4px 14px rgb(14 165 233 / 14%);
-      }
-      .back-customer-button:focus-visible {
-        outline: 2px solid var(--accent-hover);
-        outline-offset: 2px;
-      }
-      .back-customer-button svg {
-        width: 16px;
-        height: 16px;
-        flex: 0 0 auto;
-      }
-      .primary {
-        border-color: transparent;
-        background: linear-gradient(135deg, #55caf8, #0ea5e9);
-        color: #06243a;
-        box-shadow: 0 5px 14px rgb(14 165 233 / 16%);
+        background: var(--surface-hover);
       }
 
-      .primary:hover {
-        border-color: transparent;
-        background: linear-gradient(135deg, #7dd3fc, #38bdf8);
-        box-shadow: 0 7px 18px rgb(14 165 233 / 24%);
+      .button:active {
+        background: var(--surface);
+        transform: translateY(1px);
       }
-      .save-button {
-        width: 100%;
-        min-height: 49px;
-        margin-top: 2px;
-        border-radius: 12px;
-        font-size: 13px;
+
+      .button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
+
       .button:disabled {
         cursor: not-allowed;
         opacity: 0.55;
         transform: none;
-        box-shadow: none;
       }
 
-      .message {
-        min-height: 18px;
-        margin: 11px 0 0;
-        font-size: 12px;
-        line-height: 1.45;
+      .button svg {
+        flex: none;
       }
+
+      .primary {
+        border-color: transparent;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 700;
+      }
+
+      .primary:hover {
+        border-color: transparent;
+        background: var(--accent-hover);
+      }
+
+      .primary:active {
+        border-color: transparent;
+        background: var(--accent);
+        transform: translateY(1px);
+      }
+
+      .primary:focus-visible {
+        outline: 2px solid var(--accent-hover);
+        outline-offset: 2px;
+      }
+
+      .save-button {
+        width: 100%;
+        min-height: 52px;
+        padding: var(--space-3) var(--space-5);
+        font-size: var(--text-md);
+      }
+
+      .save-note {
+        margin: var(--space-3) 0 0;
+        color: var(--muted);
+        font-size: var(--text-xs);
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .cancel-edit-button {
+        width: 100%;
+        margin-top: var(--space-3);
+      }
+
+      /* ── Messages ────────────────────────────────────────── */
+      .message {
+        margin: var(--space-3) 0 0;
+        font-size: var(--text-xs);
+        line-height: 1.5;
+      }
+
       .message:empty {
         display: none;
       }
+
+      #form-message {
+        margin: 0 0 var(--space-4);
+      }
+
+      .message.error,
+      .message.success {
+        padding: var(--space-3) var(--space-4);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+      }
+
       .message.error {
+        border-color: var(--red-36);
+        background: var(--red-08);
         color: var(--red);
       }
+
       .message.success {
-        color: var(--accent);
+        border-color: var(--green-24);
+        background: var(--green-08);
+        color: var(--green-text);
       }
-      #form-message:not(:empty) {
-        max-width: 720px;
-        margin: 0 auto 16px;
-        padding: 11px 14px;
+
+      /* ── Staff sign-in & account ─────────────────────────── */
+      .staff-access {
+        margin: 0 0 var(--space-4);
+        padding: var(--space-4);
         border: 1px solid var(--border);
-        border-radius: 11px;
+        border-radius: var(--radius-lg);
         background: var(--surface);
       }
-      #form-message.error {
-        border-color: rgb(251 113 133 / 35%);
-        background: rgb(251 113 133 / 7%);
-      }
-      #form-message.success {
-        border-color: rgb(56 189 248 / 30%);
-        background: rgb(56 189 248 / 6%);
-      }
 
-      #success-dialog {
-        width: min(390px, calc(100% - 32px));
-        max-width: 390px;
-        max-height: calc(100% - 32px);
-        padding: 0;
-        overflow: auto;
-        border: 1px solid #3b5068;
-        border-radius: 18px;
-        background: linear-gradient(145deg, #172b43, #0f1d30);
-        color: var(--text);
-        box-shadow: 0 24px 70px rgb(0 0 0 / 48%);
-      }
-
-      #success-dialog::backdrop {
-        background: rgb(2 8 23 / 72%);
-        backdrop-filter: blur(3px);
-      }
-      #photo-zoom-dialog {
-        width: min(920px, calc(100% - 24px));
-        max-width: 920px;
-        max-height: calc(100% - 24px);
-        padding: 10px;
-        overflow: hidden;
-        border: 1px solid #3b5068;
-        border-radius: 14px;
-        background: #07101d;
-        box-shadow: 0 24px 70px rgb(0 0 0 / 70%);
-      }
-      #photo-zoom-dialog::backdrop {
-        background: rgb(0 0 0 / 82%);
-        backdrop-filter: blur(4px);
-      }
-      .photo-zoom-content {
-        position: relative;
-      }
-      #photo-zoom-image {
-        display: block;
-        width: 100%;
-        max-height: calc(100vh - 44px);
-        object-fit: contain;
-        border-radius: 8px;
-      }
-      #close-photo-zoom {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        z-index: 1;
-        width: 38px;
-        min-height: 38px;
-        padding: 0;
-        border: 1px solid rgb(255 255 255 / 20%);
-        background: rgb(7 16 29 / 88%);
-        color: white;
-        font-size: 22px;
-      }
-      .success-dialog-content {
-        padding: 25px;
-        text-align: center;
-      }
-      .success-dialog-check {
-        display: grid;
-        width: 44px;
-        height: 44px;
-        place-items: center;
-        margin: 0 auto 13px;
-        border: 1px solid rgb(74 222 128 / 28%);
-        border-radius: 14px;
-        background: rgb(74 222 128 / 10%);
-        color: #4ade80;
-        font-size: 23px;
-        font-weight: 700;
-      }
-
-      .success-dialog-content h2 {
-        margin: 0;
-        font-size: 20px;
-        letter-spacing: -0.025em;
-      }
-      .success-dialog-content p {
-        margin: 9px 0 20px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.6;
-      }
-      .success-dialog-content .button {
-        width: 100%;
-        min-height: 45px;
-      }
-
-      .staff-access {
-        padding: 24px;
-      }
       .staff-access h3 {
         margin: 0;
-        font-size: 15px;
+        color: var(--text-strong);
+        font-size: var(--text-md);
+        font-weight: 600;
+        line-height: 1.3;
+        text-wrap: balance;
       }
-      .staff-access p {
-        margin: 7px 0 19px;
+
+      .staff-access form > p:not(.message) {
+        margin: var(--space-2) 0 var(--space-5);
         color: var(--muted);
-        font-size: 12px;
-        line-height: 1.55;
+        font-size: var(--text-sm);
+        line-height: 1.5;
       }
-      .staff-access .field {
-        max-width: 360px;
-      }
-      .record-list {
-        padding: 12px 20px 20px;
-      }
-      .empty-state {
-        padding: 38px 16px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.7;
-        text-align: center;
-      }
-      .record-date-group {
-        margin-bottom: 14px;
-        overflow: hidden;
-        border: 1px solid rgb(148 163 184 / 14%);
-        border-radius: 13px;
-        background: rgb(255 255 255 / 2%);
-      }
-      .record-date-group summary {
-        padding: 13px 15px;
-        color: var(--text);
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .record-date-group[open] > summary {
-        border-bottom: 1px solid rgb(148 163 184 / 12%);
-      }
-      .record-date-group > .record {
-        margin: 10px 12px;
-      }
-      .record-date-group > .record:last-child {
-        margin-bottom: 12px;
-      }
-      .record {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto 32px;
+
+      #staff-signed-in {
+        display: flex;
         align-items: center;
-        gap: 12px;
-        margin: 8px 0;
-        padding: 16px;
-        border: 1px solid rgb(148 163 184 / 14%);
-        border-radius: 13px;
-        background: rgb(7 16 29 / 38%);
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--space-3);
       }
-      .record.ready-for-pickup {
-        border-color: rgb(250 204 21 / 48%);
-        background: rgb(250 204 21 / 14%);
-      }
-      .record.claimed {
-        border-color: rgb(74 222 128 / 48%);
-        background: rgb(34 197 94 / 16%);
-        gap: 8px;
-        padding: 10px;
-      }
-      .record.claimed .record-photo {
-        width: min(100%, 140px);
-        max-height: 90px;
-        margin-top: 6px;
-      }
-      .record.claimed .record-details {
-        gap: 4px;
-      }
-      .record.claimed .record-days {
+
+      #staff-account-label {
+        min-width: 0;
         margin: 0;
-        width: 56px;
-        min-height: 56px;
+        color: var(--muted);
+        font-size: var(--text-sm);
+        overflow-wrap: anywhere;
       }
-      .record.claimed .record-actions {
-        gap: 6px;
-        margin-top: 7px;
+
+      #staff-sign-out {
+        flex: none;
       }
-      .record.claimed .record-actions .button {
-        min-height: 32px;
-        padding: 0 10px;
-        font-size: 11px;
+
+      /* ── Staff records: search, filters, sort ────────────── */
+      .staff-search {
+        position: relative;
+        margin: 0 0 var(--space-3);
       }
-      .record.claimed .delete-button {
-        width: 28px;
-        height: 28px;
+
+      .staff-search > svg {
+        position: absolute;
+        left: var(--space-3);
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
       }
-      .record.claimed:not(.claimed-expanded) {
+
+      .staff-search input {
+        padding-left: var(--space-10);
+      }
+
+      .record-controls {
+        margin: 0;
+      }
+
+      .record-sticky {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 10;
+        margin: 0 calc(var(--space-4) * -1) var(--space-3);
+        padding: var(--space-2) var(--space-4) 0;
+        border-bottom: 1px solid var(--border-faint);
+        background: var(--bg);
+      }
+
+      .record-filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-bottom: var(--space-3);
+      }
+
+      .record-filter {
+        display: inline-flex;
+        min-height: 44px;
         align-items: center;
-        padding: 8px 10px;
-      }
-      .record.claimed:not(.claimed-expanded) > div > :not(.claimed-details-toggle) {
-        display: none;
-      }
-      .record.claimed:not(.claimed-expanded) > .record-actions {
-        display: none;
-      }
-      .record.claimed:not(.claimed-expanded) > .record-photo-field,
-      .record.claimed:not(.claimed-expanded) > .record-parts-form {
-        display: none;
-      }
-      .claimed-details-toggle {
-        display: block;
-        width: 100%;
-        min-height: 28px;
-        padding: 2px 4px;
-        overflow: hidden;
-        border: 0;
+        justify-content: center;
+        gap: var(--space-1);
+        padding: 0 var(--space-2);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-pill);
         background: transparent;
-        color: #bbf7d0;
-        font-size: 12px;
-        font-weight: 650;
-        text-align: left;
+        color: var(--muted);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .record-filter:hover {
+        border-color: var(--field-edge);
+        background: var(--surface-hi);
+        color: var(--text);
+      }
+
+      .record-filter:active {
+        background: var(--surface-hi-strong);
+      }
+
+      .record-filter:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .record-filter[aria-pressed="true"] {
+        border-color: var(--accent-30);
+        background: var(--accent-12);
+        color: var(--accent-hover);
+      }
+
+      .record-filter[aria-pressed="true"]:active {
+        background: var(--accent-18);
+      }
+
+      .record-filter-count {
+        display: inline-flex;
+        min-width: 20px;
+        min-height: 20px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 var(--space-1);
+        border-radius: var(--radius-pill);
+        background: var(--surface-hi-strong);
+        color: var(--text);
+        font-size: var(--text-xs);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .record-filter[aria-pressed="true"] .record-filter-count {
+        background: var(--accent-24);
+        color: var(--text-strong);
+      }
+
+      .record-list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding-bottom: var(--space-2);
+      }
+
+      .record-search-note {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        color: var(--muted);
+        font-size: var(--text-xs);
+        line-height: 1.4;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
-      .claimed-details-toggle:hover {
-        color: white;
+
+      .record-sort {
+        position: relative;
+        display: flex;
+        flex: none;
+        align-items: center;
       }
-      .record.waiting-for-parts {
-        border-color: rgb(167 139 250 / 52%);
-        background: rgb(139 92 246 / 18%);
+
+      .record-sort select {
+        appearance: none;
+        min-height: 44px;
+        padding: 0 var(--space-8) 0 var(--space-3);
+        border: 1px solid var(--field-edge);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--text);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.12s ease,
+          background 0.12s ease;
+      }
+
+      .record-sort select:hover {
+        border-color: var(--accent);
+      }
+
+      .record-sort select:active {
+        background: var(--surface-sunken);
+      }
+
+      .record-sort select:focus-visible {
+        border-color: var(--accent);
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .record-sort svg {
+        position: absolute;
+        right: var(--space-2);
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      /* ── Claimed totals ──────────────────────────────────── */
+      .claim-totals {
+        margin: 0 0 var(--space-4);
+        padding: var(--space-4);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+      }
+
+      .claim-totals-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2) var(--space-3);
+        margin-bottom: var(--space-3);
+        color: var(--text-strong);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .claim-totals-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--text);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .claim-totals-toggle input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+
+      .claim-totals-toggle input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .claim-totals-note {
+        flex-basis: 100%;
+        color: var(--muted);
+        font-size: var(--text-xs);
+        font-weight: 400;
+        line-height: 1.5;
+      }
+
+      .claim-totals-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-2);
+      }
+
+      .claim-total {
+        min-width: 0;
+        padding: var(--space-3);
+        border: 1px solid var(--border-faint);
+        border-radius: var(--radius-md);
+        background: var(--well-soft);
+      }
+
+      .claim-total-label {
+        display: block;
+        color: var(--muted);
+        font-size: var(--text-xs);
+      }
+
+      .claim-total-value {
+        display: block;
+        margin-top: var(--space-1);
+        color: var(--green-text);
+        font-size: var(--text-md);
+        font-weight: 700;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .claim-total-count {
+        display: block;
+        margin-top: var(--space-1);
+        color: var(--muted);
+        font-size: var(--text-xs);
+      }
+
+      /* ── Saved record cards ──────────────────────────────── */
+      .record-list {
+        padding: 0;
+      }
+
+      .empty-state {
+        padding: var(--space-8) var(--space-4);
+        border: 1px solid var(--border-faint);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: var(--text-sm);
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .record-date-group {
+        margin: 0 0 var(--space-4);
+      }
+
+      .record-date-group summary {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 0 var(--space-1);
+        border-radius: var(--radius-sm);
+        color: var(--muted);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        list-style: none;
+        text-transform: uppercase;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .record-date-group summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .record-date-group summary:hover {
+        color: var(--text);
+      }
+
+      .record-date-group summary:active {
+        color: var(--text-strong);
+      }
+
+      .record-date-group summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .group-caret {
+        flex: none;
+        color: var(--muted);
+        transition: transform 0.15s ease;
+      }
+
+      .record-date-group[open] .group-caret {
+        transform: rotate(90deg);
+      }
+
+      .group-count {
+        margin-left: auto;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+        white-space: nowrap;
+      }
+
+      .record {
+        margin: 0 0 var(--space-3);
+        padding: var(--space-4);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
       }
 
       .record:last-child {
         margin-bottom: 0;
       }
-      .record-details {
-        display: grid;
-        gap: 8px;
-        min-width: 0;
-      }
-      .record-field {
-        display: grid;
-        grid-template-columns: 74px minmax(0, 1fr);
-        align-items: start;
-        gap: 10px;
-        min-width: 0;
-      }
-      .record-field-label {
-        color: var(--muted);
-        font-size: 11px;
-        font-weight: 650;
-      }
-      .record-field-value {
-        min-width: 0;
-        overflow-wrap: anywhere;
-        font-size: 12px;
-      }
-      .record-name .record-field-value {
-        overflow: hidden;
-        font-size: 13px;
-        font-weight: 700;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .record-phone .record-field-value,
-      .record-date .record-field-value,
-      .record-agreement .record-field-value {
-        color: var(--muted);
-        font-size: 11px;
-      }
-      .record-item .record-field-value {
-        color: var(--accent);
-        font-weight: 650;
-      }
-      .record-days {
-        display: grid;
-        width: 68px;
-        min-height: 68px;
-        align-self: center;
-        place-content: center;
-        gap: 2px;
-        padding: 4px;
-        border: 2px solid var(--accent);
-        border-radius: 8px;
-        background: rgb(7 16 29 / 62%);
-        text-align: center;
-      }
-      .day-count-number {
-        color: #f8fafc;
-        font-family: Impact, "Arial Black", sans-serif;
-        font-size: 26px;
-        font-weight: 900;
-        line-height: 1;
-        letter-spacing: -0.03em;
-        -webkit-text-stroke: 1px var(--accent);
-      }
-      .day-count-label {
-        color: var(--accent);
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-      }
-      .record-issue .record-field-value {
-        color: #d9e5f3;
-        white-space: pre-wrap;
-      }
-      .record-sync-status .record-field-value {
-        color: var(--brand-amber);
-        font-size: 11px;
-      }
-      .record-status {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .record-photo-field .record-field-value {
-        display: block;
-      }
-      .status-badge {
-        padding: 4px 8px;
-        border: 1px solid rgb(74 222 128 / 24%);
-        border-radius: 999px;
-        background: rgb(74 222 128 / 8%);
-        color: #86efac;
-        font-size: 11px;
-        font-weight: 700;
-      }
-      .status-badge.claimed {
-        border-color: rgb(56 189 248 / 24%);
-        background: rgb(56 189 248 / 8%);
-        color: #7dd3fc;
-      }
-      .status-badge.parts {
-        border-color: rgb(251 191 36 / 30%);
-        background: rgb(251 191 36 / 10%);
-        color: #fcd34d;
-      }
-      .record-parts-form {
-        display: grid;
-        grid-template-columns: 74px minmax(0, 1fr);
-        gap: 8px;
-        margin: 0;
-        padding: 0;
-      }
-      .record-parts-form label {
-        grid-column: 1;
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 650;
-      }
-      .record-parts-form textarea {
-        grid-column: 2;
-        width: 100%;
-        min-height: 64px;
-        padding: 10px 12px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: rgb(7 16 29 / 62%);
-        color: var(--text);
-        font: inherit;
-        resize: vertical;
-      }
-      .record-parts-form .record-actions {
-        grid-column: 2;
-        margin-top: 0;
-      }
-      .record > .record-photo-field,
-      .record > .record-parts-form,
-      .record > .record-actions {
-        grid-column: 1 / -1;
-      }
-      .record-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 10px;
-      }
-      .edit-button {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      .delete-button {
-        display: grid;
-        width: 32px;
-        height: 32px;
-        place-items: center;
-        border: 0;
-        border-radius: 9px;
-        background: transparent;
-        color: var(--muted);
-        font-size: 17px;
-        transition:
-          background 0.15s,
-          color 0.15s;
+
+      .record-date-group > .record:last-child {
+        margin-bottom: 0;
       }
 
-      .delete-button:hover {
-        background: #3f2029;
+      .record.ready-for-pickup {
+        border-color: var(--green-48);
+      }
+
+      .record.waiting-for-parts {
+        border-color: var(--violet-52);
+      }
+
+      .record.claimed {
+        border-color: var(--border-strong);
+      }
+
+      .rec-top {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+      }
+
+      .record-days {
+        display: flex;
+        width: 48px;
+        min-height: 48px;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-1);
+        padding: var(--space-2) var(--space-1);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: var(--surface-sunken);
+        text-align: center;
+      }
+
+      .day-count-number {
+        display: block;
+        color: var(--text-strong);
+        font-size: var(--text-lg);
+        font-weight: 700;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .day-count-label {
+        display: block;
+        color: var(--muted);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.08em;
+      }
+
+      .who {
+        flex: 1;
+        min-width: 0;
+        padding-top: var(--space-1);
+      }
+
+      .name {
+        margin: 0;
+        color: var(--text-strong);
+        font-size: var(--text-md);
+        font-weight: 600;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+
+      .phone {
+        margin: 0;
+        color: var(--muted);
+        font-size: var(--text-sm);
+        line-height: 1.45;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .item-name {
+        margin: var(--space-3) 0 0;
+        color: var(--text);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      .issue {
+        margin: 0;
+        color: var(--muted);
+        font-size: var(--text-sm);
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+        margin-top: var(--space-3);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        max-width: 100%;
+        padding: var(--space-1) var(--space-2);
+        border: 1px solid transparent;
+        border-radius: var(--radius-pill);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        line-height: 1.35;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+
+      .badge.ready {
+        border-color: var(--green-24);
+        background: var(--green-12);
+        color: var(--green-text);
+      }
+
+      .badge.parts {
+        border-color: var(--violet-52);
+        background: var(--violet-18);
+        color: var(--violet-text);
+      }
+
+      .badge.claimed {
+        border-color: var(--border-hover);
+        background: var(--surface-hi-strong);
+        color: var(--muted);
+      }
+
+      .record-photo {
+        display: block;
+        width: 100%;
+        max-width: 240px;
+        max-height: 180px;
+        margin-top: var(--space-3);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        object-fit: cover;
+        cursor: zoom-in;
+      }
+
+      .record-photo:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .record-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-1) var(--space-3);
+        margin-top: var(--space-3);
+        color: var(--muted);
+        font-size: var(--text-xs);
+        line-height: 1.5;
+      }
+
+      .meta-item {
+        overflow-wrap: anywhere;
+      }
+
+      .meta-amount {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .meta-item.attention {
+        color: var(--brand-amber);
+      }
+
+      .record-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        margin-top: var(--space-3);
+      }
+
+      .record-actions .button {
+        min-height: 44px;
+        padding: 0 var(--space-3);
+      }
+
+      .record-actions > .primary {
+        flex: 1 1 auto;
+        padding: 0 var(--space-4);
+      }
+
+      .record-menu {
+        position: relative;
+        flex: none;
+      }
+
+      .record-menu > summary {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--field-edge);
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--muted);
+        list-style: none;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .record-menu > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .record-menu > summary:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+
+      .record-menu > summary:active {
+        background: var(--surface);
+      }
+
+      .record-menu > summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .record-menu[open] > summary {
+        border-color: var(--accent);
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+
+      .record-menu-panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + var(--space-1));
+        z-index: 20;
+        display: grid;
+        gap: var(--space-1);
+        min-width: 216px;
+        max-width: min(260px, calc(100vw - var(--space-8)));
+        padding: var(--space-2);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--surface-raised);
+        box-shadow: 0 16px 36px var(--shadow-deep);
+      }
+
+      .menu-item {
+        display: flex;
+        width: 100%;
+        min-height: 44px;
+        align-items: center;
+        padding: var(--space-2) var(--space-3);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--text);
+        font-size: var(--text-sm);
+        font-weight: 500;
+        line-height: 1.3;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.12s ease;
+      }
+
+      .menu-item:hover {
+        background: var(--surface-hover);
+      }
+
+      .menu-item:active {
+        background: var(--surface);
+      }
+
+      .menu-item:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+
+      .menu-item:disabled {
+        color: var(--muted);
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      .menu-item.danger {
         color: var(--red);
       }
 
+      .menu-item.danger:hover {
+        background: var(--danger-surface);
+      }
+
+      .menu-item.danger:active {
+        background: var(--danger-surface);
+      }
+
+      .record-parts-form {
+        margin: var(--space-3) 0 0;
+        padding: var(--space-3);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        background: var(--surface-sunken);
+      }
+
+      .record-parts-form label {
+        display: block;
+        margin-bottom: var(--space-2);
+        color: var(--text);
+        font-size: var(--text-xs);
+        font-weight: 600;
+      }
+
+      .record-parts-form textarea {
+        min-height: 76px;
+      }
+
+      .record-parts-form .record-actions {
+        flex-wrap: wrap;
+        margin-top: var(--space-3);
+      }
+
+      .record-parts-form .record-actions .button {
+        flex: 1 1 140px;
+      }
+
+      .load-more-records {
+        display: flex;
+        width: 100%;
+        margin: var(--space-2) 0 var(--space-4);
+      }
+
+      /* ── View switch (revealed by hidden tap gesture) ────── */
+      .page-tools {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-2);
+        margin: var(--space-6) auto 0;
+      }
+
+      .mode-switch-label {
+        color: var(--muted);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .mode-switch {
+        display: inline-flex;
+        gap: var(--space-1);
+        padding: var(--space-1);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-sunken);
+      }
+
+      .mode-switch button {
+        min-width: 112px;
+        min-height: 44px;
+        padding: 0 var(--space-4);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        transition:
+          background 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .mode-switch button:not(:disabled):not([aria-pressed="true"]):hover {
+        background: var(--surface-hi);
+        color: var(--text);
+      }
+
+      .mode-switch button:not(:disabled):not([aria-pressed="true"]):active {
+        background: var(--surface-hi-strong);
+      }
+
+      .mode-switch button[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+
+      .mode-switch button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .mode-switch button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ── Dialogs ─────────────────────────────────────────── */
+      #success-dialog {
+        width: min(390px, calc(100% - var(--space-8)));
+        max-width: 390px;
+        max-height: calc(100% - var(--space-8));
+        padding: 0;
+        overflow: auto;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        color: var(--text);
+        box-shadow: 0 24px 70px var(--shadow-deep);
+      }
+
+      #success-dialog::backdrop {
+        background: var(--backdrop);
+      }
+
+      #claim-amount-dialog,
+      #undo-claim-dialog {
+        width: min(420px, calc(100% - var(--space-8)));
+        max-width: 420px;
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        color: var(--text);
+        box-shadow: 0 24px 70px var(--shadow-deep);
+      }
+
+      #claim-amount-dialog::backdrop,
+      #undo-claim-dialog::backdrop {
+        background: var(--backdrop);
+      }
+
+      .claim-amount-content {
+        padding: var(--space-6);
+      }
+
+      .claim-amount-content h2 {
+        margin: 0;
+        color: var(--text-strong);
+        font-size: var(--text-lg);
+        font-weight: 700;
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+
+      .claim-amount-content > p {
+        margin: var(--space-2) 0 var(--space-5);
+        color: var(--muted);
+        font-size: var(--text-sm);
+        line-height: 1.5;
+      }
+
+      .claim-amount-content .field {
+        margin-bottom: var(--space-4);
+      }
+
+      .claim-amount-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+      }
+
+      .claim-amount-actions .button {
+        flex: 1 1 120px;
+        min-height: 44px;
+      }
+
+      #photo-zoom-dialog {
+        width: min(920px, calc(100% - var(--space-6)));
+        max-width: 920px;
+        max-height: calc(100% - var(--space-6));
+        padding: var(--space-3);
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--bg);
+        box-shadow: 0 24px 70px var(--shadow-deep);
+      }
+
+      #photo-zoom-dialog::backdrop {
+        background: var(--scrim);
+      }
+
+      .photo-zoom-content {
+        position: relative;
+      }
+
+      #photo-zoom-image {
+        display: block;
+        width: 100%;
+        max-height: calc(100vh - var(--space-12));
+        border-radius: var(--radius-sm);
+        object-fit: contain;
+      }
+
+      #close-photo-zoom {
+        position: absolute;
+        top: var(--space-2);
+        right: var(--space-2);
+        z-index: 1;
+        display: grid;
+        width: 44px;
+        min-height: 44px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        background: var(--well-strong);
+        color: var(--text-strong);
+        font-size: var(--text-lg);
+        line-height: 1;
+      }
+
+      #close-photo-zoom:hover {
+        background: var(--surface-hover);
+      }
+
+      #close-photo-zoom:active {
+        background: var(--surface);
+      }
+
+      .success-dialog-content {
+        padding: var(--space-6);
+        text-align: center;
+      }
+
+      .success-dialog-check {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        margin: 0 auto var(--space-3);
+        border: 1px solid var(--green-28);
+        border-radius: var(--radius-md);
+        background: var(--green-12);
+        color: var(--green);
+        font-size: var(--text-lg);
+        font-weight: 700;
+      }
+
+      .success-dialog-content h2 {
+        margin: 0;
+        color: var(--text-strong);
+        font-size: var(--text-lg);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+
+      .success-dialog-content p {
+        margin: var(--space-2) 0 var(--space-5);
+        color: var(--muted);
+        font-size: var(--text-sm);
+        line-height: 1.6;
+      }
+
+      .success-dialog-actions {
+        display: grid;
+        gap: var(--space-2);
+      }
+
+      .success-dialog-content .button {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      /* ── Responsive ──────────────────────────────────────── */
       @media (max-width: 720px) {
-        header {
-          padding-top: max(env(safe-area-inset-top, 0px), 24px);
-        }
-        .page {
-          width: min(100% - 28px, 520px);
-          padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
-        }
-        .header-inner {
-          flex-direction: column;
-          justify-content: center;
-          gap: 11px;
-          min-height: 0;
-          padding: 14px 10px 16px;
-        }
-        .local-note {
-          padding: 8px 11px;
-        }
-        .intro {
-          margin-top: 20px;
-          padding-top: 8px;
-        }
-        .panel {
-          border-radius: 14px;
-        }
-        .panel-heading {
-          padding: 16px 18px;
-        }
-        form {
-          padding: 20px;
-        }
-        .field {
-          margin-bottom: 18px;
-        }
-        .button {
-          min-height: 44px;
-        }
-        .record {
-          grid-template-columns: minmax(0, 1fr) 56px 30px;
-          gap: 8px;
-          padding: 12px;
-        }
-        .record-field {
-          grid-template-columns: 64px minmax(0, 1fr);
-          gap: 8px;
-        }
-        .record-days {
-          width: 56px;
-          min-height: 56px;
-        }
-        .day-count-number {
-          font-size: 22px;
-        }
-        .record-photo {
-          width: min(100%, 180px);
-          max-height: 140px;
-        }
-        .record-actions {
-          gap: 7px;
-        }
-        .record-actions .button {
-          flex: 1 1 130px;
-          min-height: 44px;
-        }
-        .record-date-group summary {
-          padding: 11px 13px;
-        }
-        .page-tools {
-          margin-top: 22px;
+        .claim-totals-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
-      @media (max-width: 390px) {
-        .page {
-          width: min(100% - 22px, 520px);
+      @media (max-width: 349px) {
+        .local-note {
+          padding: var(--space-1);
         }
-        .header-inner {
-          gap: 10px;
+
+        .local-note-text {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+          border: 0;
         }
-        .brand {
-          gap: 12px;
+
+        .card {
+          padding: var(--space-4);
         }
-        .brand-mark {
-          width: 68px;
-          height: 68px;
+
+        .record-actions {
+          flex-wrap: wrap;
         }
-        .brand-name {
-          font-size: 28px;
+
+        .record-actions > .primary {
+          flex: 1 0 100%;
         }
-        .brand-caption {
-          font-size: 12px;
-          letter-spacing: 0.18em;
-        }
-        .panel-heading {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 4px;
-          padding: 17px 18px;
-        }
-        form,
-        .staff-access {
-          padding: 16px;
-        }
-        .record-field,
-        .record-parts-form {
-          grid-template-columns: 52px minmax(0, 1fr);
-          gap: 6px;
-        }
-        .record-list {
-          padding: 9px 10px 14px;
-        }
-        .record {
-          grid-template-columns: minmax(0, 1fr) 48px 28px;
-          gap: 7px;
-          padding: 10px;
-        }
-        .record.claimed:not(.claimed-expanded) {
-          padding: 7px 8px;
-        }
-        .record-days {
-          width: 48px;
-          min-height: 48px;
-        }
-        .record.claimed .record-days {
-          width: 48px;
-          min-height: 48px;
-        }
-        .day-count-number {
-          font-size: 20px;
-        }
-        .record-field-label {
-          font-size: 10px;
-        }
-        .record-photo {
-          width: min(100%, 150px);
-          max-height: 120px;
-        }
-        .record-actions .button {
-          flex-basis: 118px;
-          padding-right: 9px;
-          padding-left: 9px;
-        }
-        .item-photo-preview {
-          max-height: 200px;
-        }
-        .staff-search {
-          margin: 14px 12px 0;
+
+        .record-actions .edit-button {
+          flex: 1 1 auto;
         }
       }
+
     </style>
   </head>
   <body>
     <header>
       <div class="header-inner">
         <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true">
-            <g fill="var(--brand-amber)">
-              <rect x="46" y="12" width="8" height="26" rx="3"></rect>
-              <rect x="46" y="122" width="8" height="26" rx="3"></rect>
-              <rect x="12" y="46" width="26" height="8" rx="3"></rect>
-              <rect x="122" y="46" width="26" height="8" rx="3"></rect>
-              <rect x="66" y="12" width="8" height="26" rx="3"></rect>
-              <rect x="66" y="122" width="8" height="26" rx="3"></rect>
-              <rect x="12" y="66" width="26" height="8" rx="3"></rect>
-              <rect x="122" y="66" width="26" height="8" rx="3"></rect>
-              <rect x="86" y="12" width="8" height="26" rx="3"></rect>
-              <rect x="86" y="122" width="8" height="26" rx="3"></rect>
-              <rect x="12" y="86" width="26" height="8" rx="3"></rect>
-              <rect x="122" y="86" width="26" height="8" rx="3"></rect>
-              <rect x="106" y="12" width="8" height="26" rx="3"></rect>
-              <rect x="106" y="122" width="8" height="26" rx="3"></rect>
-              <rect x="12" y="106" width="26" height="8" rx="3"></rect>
-              <rect x="122" y="106" width="26" height="8" rx="3"></rect>
-              <rect x="30" y="30" width="100" height="100" rx="14"></rect>
-            </g>
-            <text
-              x="80"
-              y="95"
-              text-anchor="middle"
-              font-family="Inter, Arial, sans-serif"
-              font-weight="700"
-              fill="var(--brand-navy)"
-              letter-spacing="4"
-            >
-              <tspan font-size="38">J</tspan>
-              <tspan
-                font-size="42"
-                font-family="Georgia, serif"
-                font-weight="900"
+            <svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true">
+              <g fill="var(--brand-amber)">
+                <rect x="46" y="12" width="8" height="26" rx="3"></rect>
+                <rect x="46" y="122" width="8" height="26" rx="3"></rect>
+                <rect x="12" y="46" width="26" height="8" rx="3"></rect>
+                <rect x="122" y="46" width="26" height="8" rx="3"></rect>
+                <rect x="66" y="12" width="8" height="26" rx="3"></rect>
+                <rect x="66" y="122" width="8" height="26" rx="3"></rect>
+                <rect x="12" y="66" width="26" height="8" rx="3"></rect>
+                <rect x="122" y="66" width="26" height="8" rx="3"></rect>
+                <rect x="86" y="12" width="8" height="26" rx="3"></rect>
+                <rect x="86" y="122" width="8" height="26" rx="3"></rect>
+                <rect x="12" y="86" width="26" height="8" rx="3"></rect>
+                <rect x="122" y="86" width="26" height="8" rx="3"></rect>
+                <rect x="106" y="12" width="8" height="26" rx="3"></rect>
+                <rect x="106" y="122" width="8" height="26" rx="3"></rect>
+                <rect x="12" y="106" width="26" height="8" rx="3"></rect>
+                <rect x="122" y="106" width="26" height="8" rx="3"></rect>
+                <rect x="30" y="30" width="100" height="100" rx="14"></rect>
+              </g>
+              <text
+                x="80"
+                y="95"
+                text-anchor="middle"
+                font-family="Inter, Arial, sans-serif"
+                font-weight="700"
+                fill="var(--brand-navy)"
+                letter-spacing="4"
               >
-                &amp;
-              </tspan>
-              <tspan font-size="38">E</tspan>
-            </text>
-            <circle cx="44" cy="44" r="4" fill="var(--brand-navy)"></circle>
-          </svg>
+                <tspan font-size="38">J</tspan>
+                <tspan
+                  font-size="42"
+                  font-family="Georgia, serif"
+                  font-weight="900"
+                >
+                  &amp;
+                </tspan>
+                <tspan font-size="38">E</tspan>
+              </text>
+              <circle cx="44" cy="44" r="4" fill="var(--brand-navy)"></circle>
+            </svg>
           <div>
             <div class="brand-name">J<span>&amp;</span>E CABIAO</div>
             <div class="brand-caption">ELECTRONICS SHOP</div>
@@ -1196,153 +1933,269 @@
         </div>
         <div class="local-note">
           <span class="local-note-indicator" aria-hidden="true"></span>
-          <span class="local-note-text" id="storage-status">
-            Saved on this device; staff sign-in syncs records
-          </span>
+          <span
+            class="local-note-text"
+            id="storage-status"
+            title="Saved on this device; staff sign-in syncs records."
+            >Saved on device</span
+          >
         </div>
       </div>
     </header>
     <main class="page">
       <section class="intro">
-        <h1 id="intro-title">Job Order Form</h1>
+        <div class="page-head">
+          <h1 id="intro-title">Job Order Form</h1>
+          <button
+            class="button back-customer-button"
+            id="close-staff-view"
+            type="button"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>New intake</span>
+          </button>
+        </div>
         <p id="intro-description">
-          Enter the appliance or item details, then the customer's contact
-          details.
+          Take in a repair. It saves to this phone first and syncs when staff
+          sign in.
         </p>
       </section>
 
       <p class="message" id="form-message" role="status"></p>
 
       <div class="layout">
-        <section class="panel" id="customer-panel">
-          <div class="panel-heading">
-            <h2 id="form-title">Item &amp; customer details</h2>
-            <span class="step">All fields required</span>
-          </div>
+        <section id="customer-panel" aria-labelledby="form-title">
+          <h2 class="sr-only" id="form-title">Item &amp; customer details</h2>
           <form id="intake-form">
-            <div class="field">
-              <label for="item-name"
-                >Appliance / item <span class="required">*</span></label
-              >
-              <input
-                id="item-name"
-                name="item"
-                type="text"
-                autocomplete="off"
-                placeholder="e.g. TV or refrigerator"
-                required
-                maxlength="100"
-              />
-            </div>
-            <div class="field">
-              <label for="item-issue">Item issue</label>
-              <textarea
-                id="item-issue"
-                name="issue"
-                placeholder="Describe the problem or symptoms"
-                maxlength="500"
-              ></textarea>
-              <p class="help">Optional. Up to 500 characters.</p>
-            </div>
-            <div class="field">
-              <span class="field-label">Item photo</span>
-              <div class="record-actions">
-                <button class="button primary" id="take-item-photo" type="button">
-                  Take a picture
-                </button>
-                <button class="button" id="choose-item-photo" type="button">
-                  Choose from device
+            <section class="card" aria-labelledby="item-section-title">
+              <h3 class="card-title" id="item-section-title">
+                Item <span class="card-count">01</span>
+              </h3>
+              <div class="field">
+                <label for="item-name"
+                  >Appliance / item <span class="required">*</span></label
+                >
+                <input
+                  id="item-name"
+                  name="item"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="e.g. TV or refrigerator"
+                  required
+                  maxlength="100"
+                />
+              </div>
+              <div class="field">
+                <label for="item-issue">Item issue</label>
+                <textarea
+                  id="item-issue"
+                  name="issue"
+                  placeholder="Describe the problem or symptoms"
+                  maxlength="500"
+                ></textarea>
+                <p class="help">Optional · up to 500 characters</p>
+              </div>
+              <div class="field">
+                <span class="field-label" id="item-photo-label"
+                  >Item photo <span class="optional">Optional</span></span
+                >
+                <div
+                  class="photo-grid"
+                  role="group"
+                  aria-labelledby="item-photo-label"
+                >
+                  <button class="photo-tile" id="take-item-photo" type="button">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 8a2 2 0 0 1 2-2h2l1.2-1.6A1 1 0 0 1 10 4h4a1 1 0 0 1 .8.4L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"
+                      ></path>
+                      <circle cx="12" cy="12.5" r="3.2"></circle>
+                    </svg>
+                    Take photo
+                  </button>
+                  <button
+                    class="photo-tile"
+                    id="choose-item-photo"
+                    type="button"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3.5" y="5" width="17" height="14" rx="2"></rect>
+                      <circle cx="8.5" cy="9.5" r="1.4"></circle>
+                      <path d="m4 17 5-4.5 3.5 3 2.5-2 5 4.5"></path>
+                    </svg>
+                    Choose
+                  </button>
+                </div>
+                <input
+                  class="item-photo-input"
+                  id="item-photo"
+                  name="photo"
+                  type="file"
+                  accept="image/*"
+                  hidden
+                />
+                <p class="help">
+                  Optional. Photos are resized and saved on this device only.
+                </p>
+                <img
+                  class="item-photo-preview"
+                  id="item-photo-preview"
+                  alt="Preview of the item photo"
+                  role="button"
+                  tabindex="0"
+                  hidden
+                />
+                <button
+                  class="button photo-remove-button"
+                  id="remove-item-photo"
+                  type="button"
+                  hidden
+                >
+                  Remove photo
                 </button>
               </div>
-              <input
-                class="item-photo-input"
-                id="item-photo"
-                name="photo"
-                type="file"
-                accept="image/*"
-                hidden
-              />
-              <p class="help">
-                Optional. Photos are resized and saved on this device only.
-              </p>
-              <img
-                class="item-photo-preview"
-                id="item-photo-preview"
-                alt="Preview of the item photo"
-                role="button"
-                tabindex="0"
-                hidden
-              />
-              <button
-                class="button"
-                id="remove-item-photo"
-                type="button"
-                hidden
-              >
-                Remove photo
-              </button>
-            </div>
-            <div class="field">
-              <label for="customer-name"
-                >Customer name <span class="required">*</span></label
-              >
-              <input
-                id="customer-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                placeholder="e.g. Alex Morgan"
-                required
-                maxlength="100"
-              />
-            </div>
-            <div class="field">
-              <label for="customer-phone"
-                >Cellphone number <span class="required">*</span></label
-              >
-              <input
-                id="customer-phone"
-                name="phone"
-                type="tel"
-                inputmode="numeric"
-                autocomplete="tel"
-                placeholder="0999-999-9999"
-                pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
-                required
-                maxlength="13"
-              />
-              <p class="help">Use the format 0999-999-9999.</p>
-            </div>
-            <div class="field">
-              <label class="agreement" for="storage-agreement">
+            </section>
+
+            <section class="card" aria-labelledby="customer-section-title">
+              <h3 class="card-title" id="customer-section-title">
+                Customer <span class="card-count">02</span>
+              </h3>
+              <div class="field">
+                <label for="customer-name"
+                  >Customer name <span class="required">*</span></label
+                >
                 <input
-                  id="storage-agreement"
-                  name="storageAgreement"
-                  type="checkbox"
+                  id="customer-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="e.g. Alex Morgan"
                   required
+                  maxlength="100"
                 />
-                <span>
-                  <strong
-                    >Storage Agreement <span class="required">*</span></strong
-                  >
-                  <span class="agreement-copy"
-                    >I agree to pick up my item within
+              </div>
+              <div class="field">
+                <label for="customer-phone"
+                  >Cellphone number <span class="required">*</span></label
+                >
+                <input
+                  id="customer-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  placeholder="0999-999-9999"
+                  pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
+                  required
+                  maxlength="13"
+                />
+                <p class="help">Use the format 0999-999-9999.</p>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="storage-section-title">
+              <h3 class="card-title" id="storage-section-title">
+                Storage agreement <span class="card-count">03</span>
+              </h3>
+              <div class="field">
+                <label class="agreement" for="storage-agreement">
+                  <input
+                    id="storage-agreement"
+                    name="storageAgreement"
+                    type="checkbox"
+                    required
+                  />
+                  <span class="agree-box" aria-hidden="true">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+                    </svg>
+                  </span>
+                  <span class="agreement-text">
+                    <strong
+                      >I agree to pick up within
+                      <span class="storage-duration">7 days</span>
+                      <span class="required">*</span></strong
+                    >
+                    <span class="agreement-short"
+                      >Free storage during that time.</span
+                    >
+                  </span>
+                </label>
+                <p
+                  class="agreement-prompt"
+                  id="agreement-prompt"
+                  role="status"
+                  hidden
+                >
+                  Last step: please review and accept the storage agreement.
+                </p>
+                <details class="agreement-details">
+                  <summary>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m9 6 6 6-6 6"></path>
+                    </svg>
+                    What happens after 7 days
+                  </summary>
+                  <p>
+                    I agree to pick up my item within
                     <span class="storage-duration">7 days</span> of drop-off,
                     including the repair period. Storage is free during this
                     time; after 7 days, fees may apply, and unclaimed items may
-                    be recycled or sold to recover costs.</span
-                  >
-                  <span
-                    class="agreement-prompt"
-                    id="agreement-prompt"
-                    role="status"
-                    hidden
-                    >Last step: please review and accept the storage
-                    agreement.</span
-                  >
-                </span>
-              </label>
-            </div>
+                    be recycled or sold to recover costs.
+                  </p>
+                </details>
+              </div>
+            </section>
+
             <button
               class="button primary save-button"
               id="save-button"
@@ -1351,8 +2204,11 @@
             >
               Save item record
             </button>
+            <p class="save-note">
+              Saved to this device · syncs after staff sign-in
+            </p>
             <button
-              class="button"
+              class="button cancel-edit-button"
               id="cancel-edit-button"
               type="button"
               hidden
@@ -1362,29 +2218,7 @@
           </form>
         </section>
 
-        <section class="panel" id="staff-panel" hidden>
-          <div class="panel-heading">
-            <h2 id="staff-panel-title">Staff records</h2>
-            <button
-              class="button back-customer-button"
-              id="close-staff-view"
-              type="button"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M19 12H5"></path>
-                <path d="m12 19-7-7 7-7"></path>
-              </svg>
-              <span>Back to customer view</span>
-            </button>
-          </div>
+        <section id="staff-panel" hidden>
           <div class="staff-access" id="staff-access">
             <form id="staff-login-form">
               <h3>Staff sign in</h3>
@@ -1414,8 +2248,14 @@
                   <span>Your password is not saved.</span>
                 </span>
               </label>
-              <button class="button primary" type="submit">Sign in</button>
-              <p class="message" id="staff-login-message" role="status"></p>
+              <button class="button primary save-button" type="submit">
+                Sign in
+              </button>
+              <p
+                class="message"
+                id="staff-login-message"
+                role="status"
+              ></p>
             </form>
             <div id="staff-signed-in" hidden>
               <p id="staff-account-label"></p>
@@ -1424,19 +2264,176 @@
               </button>
             </div>
           </div>
-          <div class="field staff-search" id="staff-search" hidden>
-            <label for="staff-record-search">Search records</label>
+
+          <div class="staff-search" id="staff-search" hidden>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <label class="sr-only" for="staff-record-search"
+              >Search all records</label
+            >
             <input
               id="staff-record-search"
               type="search"
               autocomplete="off"
-              placeholder="Customer, phone, item, or issue"
+              placeholder="Name, phone, item, or issue"
             />
           </div>
-          <p class="message" id="staff-message" role="status" hidden></p>
-          <div class="record-list" id="record-list" aria-live="polite" hidden>
-            <div class="empty-state">
-              No records yet.<br />Saved items will appear here.
+
+          <div class="record-controls" id="record-controls" hidden>
+            <div class="record-sticky">
+              <div
+                class="record-filter-tabs"
+                role="group"
+                aria-label="Filter customer records"
+              >
+                <button
+                  class="record-filter"
+                  type="button"
+                  data-record-filter="active"
+                  aria-pressed="true"
+                >
+                  <span>Active</span>
+                  <span class="record-filter-count" id="active-record-count"
+                    >0</span
+                  >
+                </button>
+                <button
+                  class="record-filter"
+                  type="button"
+                  data-record-filter="ready"
+                  aria-pressed="false"
+                >
+                  <span>Ready</span>
+                  <span class="record-filter-count" id="ready-record-count"
+                    >0</span
+                  >
+                </button>
+                <button
+                  class="record-filter"
+                  type="button"
+                  data-record-filter="parts"
+                  aria-pressed="false"
+                >
+                  <span aria-hidden="true">Parts</span>
+                  <span class="sr-only">Waiting for parts</span>
+                  <span class="record-filter-count" id="parts-record-count"
+                    >0</span
+                  >
+                </button>
+                <button
+                  class="record-filter"
+                  type="button"
+                  data-record-filter="history"
+                  aria-pressed="false"
+                >
+                  <span>Claimed</span>
+                  <span class="record-filter-count" id="history-record-count"
+                    >0</span
+                  >
+                </button>
+              </div>
+              <div class="record-list-toolbar">
+                <span
+                  class="record-search-note"
+                  id="record-results-label"
+                  aria-live="polite"
+                  >Showing active items</span
+                >
+                <label class="record-sort" for="record-sort">
+                  <span class="sr-only">Sort</span>
+                  <select id="record-sort">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="name">Customer name</option>
+                  </select>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </label>
+              </div>
+            </div>
+            <section
+              class="claim-totals"
+              id="claim-totals"
+              aria-label="Claimed totals in Manila time"
+              hidden
+            >
+              <div class="claim-totals-heading">
+                <span>Claimed totals</span>
+                <label class="claim-totals-toggle" for="show-claim-totals">
+                  <input id="show-claim-totals" type="checkbox" />
+                  Show totals
+                </label>
+                <span class="claim-totals-note"
+                  >Current periods · Manila time · week starts Monday. Claims
+                  without an amount are excluded.</span
+                >
+              </div>
+              <div class="claim-totals-grid">
+                <div class="claim-total">
+                  <span class="claim-total-label">Today</span>
+                  <strong class="claim-total-value" id="today-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="today-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+                <div class="claim-total">
+                  <span class="claim-total-label">This week</span>
+                  <strong class="claim-total-value" id="week-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="week-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+                <div class="claim-total">
+                  <span class="claim-total-label">This month</span>
+                  <strong class="claim-total-value" id="month-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="month-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+                <div class="claim-total">
+                  <span class="claim-total-label">This year</span>
+                  <strong class="claim-total-value" id="year-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="year-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+              </div>
+            </section>
+            <p class="message" id="staff-message" role="status" hidden></p>
+            <div class="record-list" id="record-list" aria-live="polite" hidden>
+              <div class="empty-state">
+                No records yet.<br />Saved items will appear here.
+              </div>
             </div>
           </div>
         </section>
@@ -1463,10 +2460,15 @@
       <div class="success-dialog-content">
         <div class="success-dialog-check" aria-hidden="true">✓</div>
         <h2 id="success-dialog-title">Thank you!</h2>
-        <p id="success-dialog-message"></p>
-        <a class="button primary" id="success-dialog-send-sms" href="#"
-          >Send text to customer</a
-        >
+        <p id="success-dialog-message" role="status" aria-live="polite"></p>
+        <div class="success-dialog-actions">
+          <a class="button primary" id="success-dialog-send-sms" href="#"
+            >Send text to customer</a
+          >
+          <button class="button" id="success-dialog-done" type="button">
+            Done
+          </button>
+        </div>
       </div>
     </dialog>
 
@@ -1482,6 +2484,67 @@
         </button>
         <img id="photo-zoom-image" alt="Zoomed item photo" />
       </div>
+    </dialog>
+
+    <dialog
+      id="claim-amount-dialog"
+      aria-labelledby="claim-amount-title"
+      aria-describedby="claim-amount-description"
+    >
+      <form class="claim-amount-content" id="claim-amount-form">
+        <h2 id="claim-amount-title">Confirm item pickup</h2>
+        <p id="claim-amount-description">
+          Enter the total amount collected from the customer.
+        </p>
+        <div class="field">
+          <label for="claim-amount-input">Total collected (PHP)</label>
+          <input
+            id="claim-amount-input"
+            type="number"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
+            placeholder="0.00"
+            required
+          />
+          <p class="help">Enter 0.00 if no payment was collected.</p>
+        </div>
+        <p
+          class="message"
+          id="claim-amount-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="claim-amount-actions">
+          <button class="button" id="cancel-claim-button" type="button">
+            Cancel
+          </button>
+          <button class="button primary" type="submit">Save and claim</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="undo-claim-dialog"
+      aria-labelledby="undo-claim-title"
+      aria-describedby="undo-claim-description"
+    >
+      <form class="claim-amount-content" id="undo-claim-form">
+        <h2 id="undo-claim-title">Undo this claim?</h2>
+        <p id="undo-claim-description"></p>
+        <p
+          class="message"
+          id="undo-claim-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="claim-amount-actions">
+          <button class="button" id="cancel-undo-claim-button" type="button">
+            Keep claimed
+          </button>
+          <button class="button" type="submit">Undo claim</button>
+        </div>
+      </form>
     </dialog>
 
     <script src="./item-camera.js"></script>
@@ -1512,8 +2575,45 @@
         const successDialogSendSmsLink = document.getElementById(
           "success-dialog-send-sms",
         );
+        const successDialogDoneButton = document.getElementById(
+          "success-dialog-done",
+        );
         const photoZoomDialog = document.getElementById("photo-zoom-dialog");
         const photoZoomImage = document.getElementById("photo-zoom-image");
+        const claimAmountDialog = document.getElementById("claim-amount-dialog");
+        const claimAmountForm = document.getElementById("claim-amount-form");
+        const claimAmountInput = document.getElementById("claim-amount-input");
+        const claimAmountMessage = document.getElementById(
+          "claim-amount-message",
+        );
+        const cancelClaimButton = document.getElementById(
+          "cancel-claim-button",
+        );
+        const undoClaimDialog = document.getElementById("undo-claim-dialog");
+        const undoClaimForm = document.getElementById("undo-claim-form");
+        const undoClaimDescription = document.getElementById(
+          "undo-claim-description",
+        );
+        const undoClaimMessage = document.getElementById("undo-claim-message");
+        const cancelUndoClaimButton = document.getElementById(
+          "cancel-undo-claim-button",
+        );
+        const claimTotals = document.getElementById("claim-totals");
+        const showClaimTotalsCheckbox = document.getElementById(
+          "show-claim-totals",
+        );
+        const claimTotalValues = {
+          today: document.getElementById("today-claim-total"),
+          week: document.getElementById("week-claim-total"),
+          month: document.getElementById("month-claim-total"),
+          year: document.getElementById("year-claim-total"),
+        };
+        const claimTotalCounts = {
+          today: document.getElementById("today-claim-count"),
+          week: document.getElementById("week-claim-count"),
+          month: document.getElementById("month-claim-count"),
+          year: document.getElementById("year-claim-count"),
+        };
         const closePhotoZoomButton =
           document.getElementById("close-photo-zoom");
         const customerPanel = document.getElementById("customer-panel");
@@ -1547,10 +2647,36 @@
         const staffRecordSearch = document.getElementById(
           "staff-record-search",
         );
+        const recordControls = document.getElementById("record-controls");
+        const recordFilterButtons = [
+          ...recordControls.querySelectorAll("[data-record-filter]"),
+        ];
+        const recordResultsLabel = document.getElementById(
+          "record-results-label",
+        );
+        const recordSortSelect = document.getElementById("record-sort");
+        const recordCountElements = {
+          active: document.getElementById("active-record-count"),
+          ready: document.getElementById("ready-record-count"),
+          parts: document.getElementById("parts-record-count"),
+          history: document.getElementById("history-record-count"),
+        };
         const cancelEditButton = document.getElementById("cancel-edit-button");
         const formTitle = document.getElementById("form-title");
         const deviceIdStorageKey = `${databaseName}-device-id`;
         const syncingRecordIds = new Set();
+        const phpCurrencyFormatter = new Intl.NumberFormat("en-PH", {
+          style: "currency",
+          currency: "PHP",
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        const manilaDateFormatter = new Intl.DateTimeFormat("en-PH", {
+          timeZone: "Asia/Manila",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        });
         let database;
         let databaseReady = false;
         let firebaseClient;
@@ -1563,6 +2689,17 @@
         let photoPreviewUrl = null;
         let photoProcessing = false;
         let editingRecord = null;
+        let recordStatusFilter = "active";
+        let recordPageLimit = 20;
+        const recordPageSize = 20;
+        let claimAmountRecord = null;
+        let undoClaimRecord = null;
+        let claimTotalsAmounts = {
+          today: 0,
+          week: 0,
+          month: 0,
+          year: 0,
+        };
         const recordPhotoUrls = new Set();
 
         function setMessage(text, kind = "") {
@@ -1616,7 +2753,7 @@
           formTitle.textContent = "Item & customer details";
           introTitle.textContent = "Job Order Form";
           introDescription.textContent =
-            "Enter the appliance or item details, then the customer's contact details.";
+            "Take in a repair. It saves to this phone first and syncs when staff sign in.";
           updateAgreementPrompt();
           updateSaveButton();
         }
@@ -1646,14 +2783,15 @@
           recordList.hidden = true;
           staffPanel.hidden = true;
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           customerPanel.hidden = false;
           saveButton.textContent = "Update item record";
           cancelEditButton.hidden = false;
           formTitle.textContent = "Edit item & customer details";
+          updateModeSwitch("customer");
           introTitle.textContent = "Edit saved record";
           introDescription.textContent =
             "Update the item or customer's details, then save the changes.";
-          updateModeSwitch("customer");
           updateAgreementPrompt();
           updateSaveButton();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1708,7 +2846,12 @@
           if (shouldShow && wasHidden) scrollToStorageAgreement();
         }
 
-        successDialogSendSmsLink.addEventListener("click", () =>
+        successDialogSendSmsLink.addEventListener("click", () => {
+          successDialogSendSmsLink.textContent = "Resend text";
+          successDialogMessage.textContent =
+            "Need to try again? Tap Resend text to reopen the message. Your messaging app handles sending, so this app cannot confirm delivery.";
+        });
+        successDialogDoneButton.addEventListener("click", () =>
           successDialog.close(),
         );
         successDialog.addEventListener("close", () =>
@@ -1719,12 +2862,11 @@
           const staffMode = mode === "staff";
           customerModeButton.setAttribute("aria-pressed", String(!staffMode));
           staffModeButton.setAttribute("aria-pressed", String(staffMode));
-          introTitle.textContent = staffMode
-            ? "Saved item records"
-            : "Job Order Form";
+          closeStaffViewButton.hidden = !staffMode;
+          introTitle.textContent = staffMode ? "Saved records" : "Job Order Form";
           introDescription.textContent = staffMode
-            ? "View records shared by signed-in staff devices."
-            : "Enter the appliance or item details, then the customer's contact details.";
+            ? "Search, update, and text customers about saved items."
+            : "Take in a repair. It saves to this phone first and syncs when staff sign in.";
         }
 
         function hideStaffPageTools() {
@@ -1746,13 +2888,31 @@
           staffPanel.hidden = true;
           customerPanel.hidden = false;
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           staffRecordSearch.value = "";
+          recordStatusFilter = "active";
+          recordPageLimit = recordPageSize;
+          recordSortSelect.value = "newest";
           unsubscribeCloudRecords?.();
           unsubscribeCloudRecords = undefined;
           cloudRecords = [];
           updateModeSwitch("customer");
           hideStaffPageTools();
         }
+
+        document.addEventListener("click", (event) => {
+          for (const menu of document.querySelectorAll(".record-menu[open]")) {
+            if (!menu.contains(event.target)) menu.open = false;
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          for (const menu of document.querySelectorAll(".record-menu[open]")) {
+            menu.open = false;
+            menu.querySelector("summary")?.focus();
+          }
+        });
 
         document.addEventListener("click", (event) => {
           if (
@@ -1828,17 +2988,27 @@
         }
 
         function updateStorageStatus() {
+          let label = "Saved on device";
+          let detail =
+            "Saved on this device; staff sign-in syncs records.";
           if (!firebaseClient) {
-            storageStatus.textContent =
-              "Saved on this device; cloud sync is unavailable";
+            detail = "Saved on this device; cloud sync is unavailable.";
           } else if (!navigator.onLine) {
-            storageStatus.textContent =
-              "Offline; shared changes will sync when reconnected";
+            label = "Offline";
+            detail = "Offline; shared changes will sync when reconnected.";
           } else if (currentStaffUser) {
-            storageStatus.textContent = "Shared storage sync is active";
-          } else {
-            storageStatus.textContent =
-              "Saved on this device; staff sign-in syncs records";
+            label = "Synced";
+            detail = "Shared storage sync is active.";
+          }
+          storageStatus.textContent = label;
+          storageStatus.title = detail;
+          const note = storageStatus.closest(".local-note");
+          if (note) {
+            note.title = detail;
+            note.classList.toggle(
+              "offline",
+              Boolean(firebaseClient) && !navigator.onLine,
+            );
           }
         }
 
@@ -1937,6 +3107,11 @@
             normalized.readyAt = null;
           if (!Number.isSafeInteger(normalized.claimedAt))
             normalized.claimedAt = null;
+          if (
+            !Number.isSafeInteger(normalized.claimAmountCentavos) ||
+            normalized.claimAmountCentavos < 0
+          )
+            normalized.claimAmountCentavos = null;
           if (typeof normalized.waitingForParts !== "boolean")
             normalized.waitingForParts = false;
           if (normalized.partsNeeded == null) normalized.partsNeeded = "";
@@ -2119,6 +3294,92 @@
           }).format(date);
         }
 
+        function getManilaDateParts(timestamp) {
+          return Object.fromEntries(
+            manilaDateFormatter
+              .formatToParts(new Date(timestamp))
+              .map(({ type, value }) => [type, value]),
+          );
+        }
+
+        function getManilaDateKey(parts) {
+          return `${parts.year}-${parts.month}-${parts.day}`;
+        }
+
+        function getManilaWeekKey(parts) {
+          const weekStart = new Date(
+            Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)),
+          );
+          const mondayOffset = (weekStart.getUTCDay() + 6) % 7;
+          weekStart.setUTCDate(weekStart.getUTCDate() - mondayOffset);
+          return [
+            weekStart.getUTCFullYear(),
+            String(weekStart.getUTCMonth() + 1).padStart(2, "0"),
+            String(weekStart.getUTCDate()).padStart(2, "0"),
+          ].join("-");
+        }
+
+        function formatClaimAmount(centavos) {
+          return phpCurrencyFormatter.format(centavos / 100);
+        }
+
+        function renderClaimTotalAmounts() {
+          for (const [period, amount] of Object.entries(claimTotalsAmounts)) {
+            claimTotalValues[period].textContent =
+              showClaimTotalsCheckbox.checked
+                ? formatClaimAmount(amount)
+                : "Hidden";
+          }
+        }
+
+        function updateClaimTotals(records) {
+          const nowParts = getManilaDateParts(Date.now());
+          const todayKey = getManilaDateKey(nowParts);
+          const currentWeekKey = getManilaWeekKey(nowParts);
+          const currentMonthKey = todayKey.slice(0, 7);
+          const currentYearKey = todayKey.slice(0, 4);
+          const totals = {
+            today: { amount: 0, count: 0 },
+            week: { amount: 0, count: 0 },
+            month: { amount: 0, count: 0 },
+            year: { amount: 0, count: 0 },
+          };
+
+          for (const record of records) {
+            if (
+              !record.claimed ||
+              !Number.isSafeInteger(record.claimedAt) ||
+              !Number.isSafeInteger(record.claimAmountCentavos) ||
+              record.claimAmountCentavos < 0
+            ) {
+              continue;
+            }
+            const claimDateParts = getManilaDateParts(record.claimedAt);
+            const claimDateKey = getManilaDateKey(claimDateParts);
+            const periods = [
+              ["today", claimDateKey === todayKey],
+              [
+                "week",
+                getManilaWeekKey(claimDateParts) === currentWeekKey,
+              ],
+              ["month", claimDateKey.slice(0, 7) === currentMonthKey],
+              ["year", claimDateKey.slice(0, 4) === currentYearKey],
+            ];
+            for (const [period, matches] of periods) {
+              if (!matches) continue;
+              totals[period].amount += record.claimAmountCentavos;
+              totals[period].count += 1;
+            }
+          }
+
+          for (const [period, total] of Object.entries(totals)) {
+            claimTotalsAmounts[period] = total.amount;
+            claimTotalCounts[period].textContent =
+              `${total.count} ${total.count === 1 ? "claim" : "claims"}`;
+          }
+          renderClaimTotalAmounts();
+        }
+
         function getDaysWithUs(record) {
           const received = new Date(record.createdAt);
           const end = new Date(
@@ -2137,19 +3398,6 @@
             end.getDate(),
           );
           return Math.max(1, Math.floor((endDay - receivedDay) / 86400000) + 1);
-        }
-
-        function createRecordField(label, text, className = "") {
-          const field = document.createElement("div");
-          field.className = `record-field${className ? ` ${className}` : ""}`;
-          const labelElement = document.createElement("span");
-          labelElement.className = "record-field-label";
-          labelElement.textContent = label;
-          const valueElement = document.createElement("span");
-          valueElement.className = "record-field-value";
-          valueElement.textContent = text;
-          field.append(labelElement, valueElement);
-          return field;
         }
 
         function createCustomerTextMessage(record) {
@@ -2183,23 +3431,89 @@
           }
           for (const record of cloudRecords) {
             const existing = mergedRecords.get(record.cloudId);
-            mergedRecords.set(record.cloudId, {
-              ...existing,
-              ...record,
-              localId: existing?.localId,
-            });
+            const localIsPending =
+              existing &&
+              (existing.synced !== true ||
+                (existing.syncState && existing.syncState !== "synced"));
+            mergedRecords.set(
+              record.cloudId,
+              localIsPending
+                ? { ...record, ...existing, localId: existing.localId }
+                : {
+                    ...existing,
+                    ...record,
+                    localId: existing?.localId,
+                  },
+            );
           }
           const records = [...mergedRecords.values()];
-          records.sort((a, b) => b.createdAt - a.createdAt);
+          updateClaimTotals(records);
+          claimTotals.hidden = recordStatusFilter !== "history";
+          const compareNewest = (a, b) => b.createdAt - a.createdAt;
+          if (recordSortSelect.value === "oldest") {
+            records.sort((a, b) => a.createdAt - b.createdAt);
+          } else if (recordSortSelect.value === "name") {
+            records.sort(
+              (a, b) =>
+                a.name.localeCompare(b.name, undefined, {
+                  sensitivity: "base",
+                }) || compareNewest(a, b),
+            );
+          } else {
+            records.sort(compareNewest);
+          }
+          recordCountElements.active.textContent = String(
+            records.filter((record) => !record.claimed).length,
+          );
+          recordCountElements.ready.textContent = String(
+            records.filter(
+              (record) => !record.claimed && record.readyForPickup,
+            ).length,
+          );
+          recordCountElements.parts.textContent = String(
+            records.filter(
+              (record) => !record.claimed && record.waitingForParts,
+            ).length,
+          );
+          recordCountElements.history.textContent = String(
+            records.filter((record) => record.claimed).length,
+          );
+          for (const button of recordFilterButtons) {
+            button.setAttribute(
+              "aria-pressed",
+              String(button.dataset.recordFilter === recordStatusFilter),
+            );
+          }
           const searchTerm = staffRecordSearch.value.trim().toLowerCase();
-          const matchingRecords = records.filter((record) =>
-            [record.name, record.phone, record.item, record.issue].some(
-              (value) =>
+          const matchingRecords = records.filter((record) => {
+            if (searchTerm) {
+              return [
+                record.name,
+                record.phone,
+                record.item,
+                record.issue,
+              ].some((value) =>
                 String(value ?? "")
                   .toLowerCase()
                   .includes(searchTerm),
-            ),
-          );
+              );
+            }
+            if (recordStatusFilter === "history") return record.claimed;
+            if (record.claimed) return false;
+            if (recordStatusFilter === "ready") return record.readyForPickup;
+            if (recordStatusFilter === "parts") return record.waitingForParts;
+            return true;
+          });
+          const filterLabels = {
+            active: "active items",
+            ready: "ready for pickup",
+            parts: "waiting for parts",
+            history: "claimed records",
+          };
+          recordResultsLabel.textContent = searchTerm
+            ? `${matchingRecords.length} matching ${matchingRecords.length === 1 ? "record" : "records"}`
+            : `Showing ${filterLabels[recordStatusFilter]} · ${matchingRecords.length}`;
+          const visibleRecords = matchingRecords.slice(0, recordPageLimit);
           recordList.replaceChildren();
           recordList.hidden = false;
           if (!records.length) {
@@ -2219,11 +3533,19 @@
           }
 
           const recordsByDate = new Map();
-          for (const record of matchingRecords) {
-            const date = new Date(record.createdAt);
-            const dateKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-            if (!recordsByDate.has(dateKey)) recordsByDate.set(dateKey, []);
-            recordsByDate.get(dateKey).push(record);
+          if (recordSortSelect.value === "name") {
+            recordsByDate.set("customer-name", visibleRecords);
+          } else {
+            for (const record of visibleRecords) {
+              const date = new Date(record.createdAt);
+              const dateKey = [
+                date.getFullYear(),
+                date.getMonth(),
+                date.getDate(),
+              ].join("-");
+              if (!recordsByDate.has(dateKey)) recordsByDate.set(dateKey, []);
+              recordsByDate.get(dateKey).push(record);
+            }
           }
 
           for (const groupedRecords of recordsByDate.values()) {
@@ -2231,11 +3553,24 @@
             dateGroup.className = "record-date-group";
             dateGroup.open = true;
             const summary = document.createElement("summary");
-            const groupDate = new Date(groupedRecords[0].createdAt);
-            const formattedGroupDate = new Intl.DateTimeFormat(undefined, {
-              dateStyle: "full",
-            }).format(groupDate);
-            summary.textContent = `${formattedGroupDate} (${groupedRecords.length})`;
+            summary.innerHTML =
+              '<svg class="group-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+            const groupDateLabel = document.createElement("span");
+            groupDateLabel.className = "group-date";
+            if (recordSortSelect.value === "name") {
+              groupDateLabel.textContent = "Customer name (A–Z)";
+            } else {
+              const groupDate = new Date(groupedRecords[0].createdAt);
+              groupDateLabel.textContent = new Intl.DateTimeFormat(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              }).format(groupDate);
+            }
+            const groupCountLabel = document.createElement("span");
+            groupCountLabel.className = "group-count";
+            groupCountLabel.textContent = `${groupedRecords.length} ${groupedRecords.length === 1 ? "item" : "items"}`;
+            summary.append(groupDateLabel, groupCountLabel);
             dateGroup.append(summary);
 
             for (const record of groupedRecords) {
@@ -2244,50 +3579,14 @@
                 ? "record claimed"
                 : record.waitingForParts
                   ? "record waiting-for-parts"
-                : record.readyForPickup
-                  ? "record ready-for-pickup"
-                  : "record";
+                  : record.readyForPickup
+                    ? "record ready-for-pickup"
+                    : "record";
               const daysWithUs = getDaysWithUs(record);
               const duration = `${daysWithUs} ${daysWithUs === 1 ? "day" : "days"}`;
-              const details = document.createElement("div");
-              details.className = "record-details";
-              if (record.claimed) {
-                const claimedDetailsToggle = document.createElement("button");
-                claimedDetailsToggle.className = "claimed-details-toggle";
-                claimedDetailsToggle.type = "button";
-                const summary = `${record.name} — ${record.item || "Item"} · Claimed`;
-                claimedDetailsToggle.textContent = `${summary} · Show details`;
-                claimedDetailsToggle.setAttribute(
-                "aria-expanded",
-                "false",
-                );
-                claimedDetailsToggle.addEventListener("click", () => {
-                const expanded = row.classList.toggle("claimed-expanded");
-                claimedDetailsToggle.textContent = expanded
-                  ? `${summary} · Hide details`
-                  : `${summary} · Show details`;
-                claimedDetailsToggle.setAttribute(
-                  "aria-expanded",
-                  String(expanded),
-                );
-                });
-                details.append(claimedDetailsToggle);
-              }
-              const customer = createRecordField(
-                "Customer",
-                record.name,
-                "record-name",
-              );
-              const phone = createRecordField(
-                "Phone",
-                record.phone,
-                "record-phone",
-              );
-              const item = createRecordField(
-                "Item",
-                record.item || "Not specified",
-                "record-item",
-              );
+
+              const top = document.createElement("div");
+              top.className = "rec-top";
               const days = document.createElement("div");
               days.className = "record-days";
               const dayCountNumber = document.createElement("span");
@@ -2301,10 +3600,53 @@
                 ? `Time at shop: ${duration}`
                 : `With us: ${duration}`;
               days.setAttribute("aria-label", days.title);
-              let photo;
-              let photoField;
+              const who = document.createElement("div");
+              who.className = "who";
+              const name = document.createElement("p");
+              name.className = "name";
+              name.textContent = record.name;
+              const phone = document.createElement("p");
+              phone.className = "phone";
+              phone.textContent = record.phone;
+              who.append(name, phone);
+              top.append(days, who);
+
+              const itemName = document.createElement("p");
+              itemName.className = "item-name";
+              itemName.textContent = record.item || "Item not specified";
+              const issue = document.createElement("p");
+              issue.className = "issue";
+              issue.textContent = record.issue || "Issue not provided";
+              row.append(top, itemName, issue);
+
+              const chips = document.createElement("div");
+              chips.className = "chips";
+              if (record.readyForPickup) {
+                const readyBadge = document.createElement("span");
+                readyBadge.className = "badge ready";
+                readyBadge.textContent = record.readyAt
+                  ? `Ready for pickup · ${formatDate(new Date(record.readyAt))}`
+                  : "Ready for pickup";
+                chips.append(readyBadge);
+              }
+              if (record.claimed) {
+                const claimedBadge = document.createElement("span");
+                claimedBadge.className = "badge claimed";
+                claimedBadge.textContent = record.claimedAt
+                  ? `Claimed · ${formatDate(new Date(record.claimedAt))}`
+                  : "Claimed by customer";
+                chips.append(claimedBadge);
+              }
+              if (record.waitingForParts) {
+                const partsBadge = document.createElement("span");
+                partsBadge.className = "badge parts";
+                partsBadge.textContent = `Waiting for parts · ${record.partsNeeded || "Part not specified"}`;
+                chips.append(partsBadge);
+              }
+              if (chips.childElementCount) row.append(chips);
+
               if (record.photo instanceof Blob) {
-                photo = document.createElement("img");
+                const photo = document.createElement("img");
                 photo.className = "record-photo";
                 photo.alt = `Photo of ${record.item || "the item"}`;
                 photo.role = "button";
@@ -2327,80 +3669,66 @@
                     );
                   }
                 });
-                photoField = createRecordField("Photo", "", "record-photo-field");
-                photoField
-                  .querySelector(".record-field-value")
-                  .append(photo);
+                row.append(photo);
               }
-              const issue = createRecordField(
-                "Issue",
-                record.issue || "Not provided",
-                "record-issue",
-              );
-              const agreement = createRecordField(
-                "Storage agreement",
+
+              const meta = document.createElement("div");
+              meta.className = "record-meta";
+              const addMeta = (text, className = "") => {
+                const span = document.createElement("span");
+                span.className = `meta-item${className ? ` ${className}` : ""}`;
+                span.textContent = text;
+                meta.append(span);
+              };
+              addMeta(`Received ${formatDate(new Date(record.createdAt))}`);
+              addMeta(
                 record.storageAgreement
-                  ? "Accepted: free for up to 7 days"
-                  : "Not recorded",
-                "record-agreement",
+                  ? "Storage agreement accepted"
+                  : "Storage agreement not recorded",
               );
-              const status = document.createElement("div");
-              status.className = "record-status";
-              if (record.readyForPickup) {
-                const readyBadge = document.createElement("span");
-                readyBadge.className = "status-badge";
-                readyBadge.textContent = record.readyAt
-                  ? `Ready for pickup - ${formatDate(new Date(record.readyAt))}`
-                  : "Ready for pickup";
-                status.append(readyBadge);
-              }
               if (record.claimed) {
-                const claimedBadge = document.createElement("span");
-                claimedBadge.className = "status-badge claimed";
-                claimedBadge.textContent = record.claimedAt
-                  ? `Claimed - ${formatDate(new Date(record.claimedAt))}`
-                  : "Claimed by customer";
-                status.append(claimedBadge);
+                addMeta(
+                  `Total collected ${
+                    Number.isSafeInteger(record.claimAmountCentavos) &&
+                    record.claimAmountCentavos >= 0
+                      ? formatClaimAmount(record.claimAmountCentavos)
+                      : "Not recorded"
+                  }`,
+                  "meta-amount",
+                );
               }
-              if (record.waitingForParts) {
-                const partsBadge = document.createElement("span");
-                partsBadge.className = "status-badge parts";
-                partsBadge.textContent = `Waiting for spare parts: ${record.partsNeeded || "Part not specified"}`;
-                status.append(partsBadge);
-              }
-              const statusField = createRecordField("Status", "", "record-status-field");
-              statusField
-                .querySelector(".record-field-value")
-                .append(status);
-              statusField.hidden = !status.childElementCount;
-              const date = createRecordField(
-                "Received",
-                formatDate(new Date(record.createdAt)),
-                "record-date",
-              );
-              const syncStatus = createRecordField("Sync", "", "record-sync-status");
-              const syncStatusValue = syncStatus.querySelector(
-                ".record-field-value",
-              );
-              syncStatus.hidden =
-                !record.syncState || record.syncState === "synced";
               if (record.syncState && record.syncState !== "synced") {
-                syncStatusValue.textContent =
+                addMeta(
                   record.syncState === "syncing"
-                    ? "Syncing to shared storage..."
-                    : "Waiting to sync with shared storage";
+                    ? "Syncing to shared storage…"
+                    : "Waiting to sync with shared storage",
+                  "attention",
+                );
               }
+              row.append(meta);
+
               const recipient = record.phone.replace(/[^\d+]/g, "");
               const textLink = document.createElement("a");
               textLink.className = "button primary";
-              textLink.href = `sms:${recipient}`;
-              textLink.textContent = "Text customer";
+              textLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
               textLink.setAttribute(
                 "aria-label",
                 `Prepare a text message for ${record.name}`,
               );
+              textLink.innerHTML =
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l1.6-3.6A8 8 0 1 1 21 12Z"/></svg><span>Text customer</span>';
+              const editButton = document.createElement("button");
+              editButton.className = "button edit-button";
+              editButton.type = "button";
+              editButton.textContent = "Edit";
+              editButton.setAttribute(
+                "aria-label",
+                `Edit record for ${record.name}`,
+              );
+              editButton.addEventListener("click", () => beginEditRecord(record));
+
               const copyButton = document.createElement("button");
-              copyButton.className = "button";
+              copyButton.className = "menu-item";
               copyButton.type = "button";
               copyButton.textContent = "Copy record";
               copyButton.setAttribute(
@@ -2422,8 +3750,20 @@
                     `Issue: ${record.issue || "Not provided"}`,
                     `Storage agreement: ${record.storageAgreement ? "Accepted (free storage up to 7 days)" : "Not recorded"}`,
                     `Pickup status: ${record.claimed ? "Claimed by customer" : record.readyForPickup ? "Ready for pickup" : "Not ready"}`,
+                    ...(record.claimed
+                      ? [
+                          `Total collected: ${
+                            Number.isSafeInteger(record.claimAmountCentavos) &&
+                            record.claimAmountCentavos >= 0
+                              ? formatClaimAmount(record.claimAmountCentavos)
+                              : "Not recorded"
+                          }`,
+                        ]
+                      : []),
                     ...(record.waitingForParts
-                      ? [`Waiting for spare parts: ${record.partsNeeded || "Part not specified"}`]
+                      ? [
+                          `Waiting for spare parts: ${record.partsNeeded || "Part not specified"}`,
+                        ]
                       : []),
                     `Received: ${formatDate(new Date(record.createdAt))}`,
                   ].join("\n");
@@ -2439,21 +3779,14 @@
                   );
                 }
               });
-              const editButton = document.createElement("button");
-              editButton.className = "button edit-button";
-              editButton.type = "button";
-              editButton.textContent = "Edit";
-              editButton.setAttribute(
-                "aria-label",
-                `Edit record for ${record.name}`,
-              );
-              editButton.addEventListener("click", () => beginEditRecord(record));
+
               const readyButton = document.createElement("button");
-              readyButton.className = "button";
+              readyButton.className = "menu-item";
               readyButton.type = "button";
               readyButton.textContent = record.readyForPickup
-                ? "Ready for pickup ✓"
-                : "Ready for pickup";
+                ? "Not ready for pickup"
+                : "Mark ready for pickup";
+              readyButton.disabled = record.claimed;
               readyButton.addEventListener("click", async () => {
                 try {
                   const now = Date.now();
@@ -2467,9 +3800,6 @@
                           partsNeeded: "",
                           partsRequestedAt: null,
                         }
-                      : {}),
-                    ...(record.readyForPickup && record.claimed
-                      ? { claimed: false, claimedAt: null }
                       : {}),
                   });
                   if (markingReady) {
@@ -2489,46 +3819,84 @@
                   );
                 }
               });
+
               const claimedButton = document.createElement("button");
-              claimedButton.className = "button";
+              claimedButton.className = "menu-item";
               claimedButton.type = "button";
-              claimedButton.textContent = record.claimed
-                ? "Claimed ✓"
-                : "Claimed";
+              const hasPreviousClaim =
+                (Number.isSafeInteger(record.claimAmountCentavos) &&
+                  record.claimAmountCentavos >= 0) ||
+                Number.isSafeInteger(record.claimedAt);
+              claimedButton.textContent = hasPreviousClaim
+                ? "Restore claim"
+                : "Mark claimed";
+              claimedButton.disabled = record.claimed;
+              if (record.claimed) {
+                claimedButton.title =
+                  "Already claimed. Use Undo claim to reverse this status.";
+              }
               claimedButton.addEventListener("click", async () => {
-                try {
-                  const now = Date.now();
-                  await updateRecordStatus(record, {
-                    claimed: !record.claimed,
-                    claimedAt: record.claimed ? null : now,
-                    ...(record.claimed
-                      ? {}
-                      : {
-                          readyForPickup: true,
-                          readyAt: record.readyAt || now,
-                          waitingForParts: false,
-                          partsNeeded: "",
-                          partsRequestedAt: null,
-                        }),
-                  });
-                  setMessage(
-                    record.claimed
-                      ? `${record.name}'s item is no longer marked claimed.`
-                      : `${record.name}'s item is marked claimed by customer.`,
-                    "success",
-                  );
-                } catch (error) {
-                  setMessage(
-                    `Could not update claim status: ${error.message}`,
-                    "error",
-                  );
+                if (record.claimed) return;
+                if (hasPreviousClaim) {
+                  try {
+                    const claimedAt = Number.isSafeInteger(record.claimedAt)
+                      ? record.claimedAt
+                      : Date.now();
+                    await updateRecordStatus(record, {
+                      claimed: true,
+                      claimedAt,
+                      readyForPickup: true,
+                      readyAt: record.readyAt || claimedAt,
+                      waitingForParts: false,
+                      partsNeeded: "",
+                      partsRequestedAt: null,
+                    });
+                    setMessage(
+                      Number.isSafeInteger(record.claimAmountCentavos) &&
+                        record.claimAmountCentavos >= 0
+                        ? `${record.name}'s claim was restored using the saved amount.`
+                        : `${record.name}'s claim was restored without recording a new amount.`,
+                      "success",
+                    );
+                  } catch (error) {
+                    setMessage(
+                      `Could not restore the claim: ${error.message}`,
+                      "error",
+                    );
+                  }
+                  return;
                 }
+
+                claimAmountRecord = record;
+                claimAmountInput.value = "";
+                claimAmountInput.setCustomValidity("");
+                claimAmountMessage.textContent = "";
+                claimAmountMessage.className = "message";
+                claimAmountDialog.showModal();
+                claimAmountInput.focus();
               });
+
+              let undoClaimButton;
+              if (record.claimed) {
+                undoClaimButton = document.createElement("button");
+                undoClaimButton.className = "menu-item";
+                undoClaimButton.type = "button";
+                undoClaimButton.textContent = "Undo claim";
+                undoClaimButton.addEventListener("click", () => {
+                  undoClaimRecord = record;
+                  undoClaimDescription.textContent = `Undo the claim for ${record.name}? Any saved amount and the original claim date will be kept. Restoring it will reuse saved details without asking for payment again.`;
+                  undoClaimMessage.textContent = "";
+                  undoClaimMessage.className = "message";
+                  undoClaimDialog.showModal();
+                });
+              }
+
               const partsButton = document.createElement("button");
-              partsButton.className = "button";
+              partsButton.className = "menu-item";
               partsButton.type = "button";
+              partsButton.disabled = record.claimed;
               partsButton.textContent = record.waitingForParts
-                ? "Waiting for spare parts ✓"
+                ? "Edit needed parts"
                 : "Waiting for spare parts";
               const partsForm = document.createElement("form");
               partsForm.className = "record-parts-form";
@@ -2587,7 +3955,9 @@
                 event.preventDefault();
                 const partsNeeded = partsInput.value.trim();
                 if (!partsNeeded) {
-                  partsInput.setCustomValidity("Enter the part or parts needed.");
+                  partsInput.setCustomValidity(
+                    "Enter the part or parts needed.",
+                  );
                   partsInput.reportValidity();
                   return;
                 }
@@ -2600,8 +3970,6 @@
                     partsRequestedAt: record.partsRequestedAt || now,
                     readyForPickup: false,
                     readyAt: null,
-                    claimed: false,
-                    claimedAt: null,
                   });
                   setMessage(
                     `${record.name}'s record is waiting for ${partsNeeded}.`,
@@ -2620,36 +3988,16 @@
               cancelPartsButton.addEventListener("click", () => {
                 partsForm.hidden = true;
               });
-              const actions = document.createElement("div");
-              actions.className = "record-actions";
-              actions.append(
-                partsButton,
-                readyButton,
-                claimedButton,
-                editButton,
-                copyButton,
-                textLink,
-              );
-              details.append(
-                customer,
-                phone,
-                item,
-                issue,
-                agreement,
-                statusField,
-                date,
-                syncStatus,
-              );
-              const remove = document.createElement("button");
-              remove.className = "delete-button";
-              remove.type = "button";
-              remove.title = `Delete record for ${record.name}`;
-              remove.setAttribute(
+
+              const removeButton = document.createElement("button");
+              removeButton.className = "menu-item danger";
+              removeButton.type = "button";
+              removeButton.textContent = "Delete record";
+              removeButton.setAttribute(
                 "aria-label",
                 `Delete record for ${record.name}`,
               );
-              remove.textContent = "×";
-              remove.addEventListener("click", async () => {
+              removeButton.addEventListener("click", async () => {
                 try {
                   if (record.localId !== undefined) {
                     await transaction("readwrite", (store) =>
@@ -2657,14 +4005,12 @@
                     );
                   }
                   if (record.cloudId && currentStaffUser) {
-                    firebaseClient
-                      .deleteRecord(record.cloudId)
-                      .catch((error) =>
-                        setMessage(
-                          `Could not delete the shared record: ${error.message}`,
-                          "error",
-                        ),
-                      );
+                    firebaseClient.deleteRecord(record.cloudId).catch((error) =>
+                      setMessage(
+                        `Could not delete the shared record: ${error.message}`,
+                        "error",
+                      ),
+                    );
                   }
                   await renderRecords();
                 } catch (error) {
@@ -2674,17 +4020,62 @@
                   );
                 }
               });
-              row.append(
-                details,
-                days,
-                remove,
-                ...(photoField ? [photoField] : []),
-                partsForm,
-                actions,
+
+              const menu = document.createElement("details");
+              menu.className = "record-menu";
+              const menuSummary = document.createElement("summary");
+              menuSummary.setAttribute(
+                "aria-label",
+                `More actions for ${record.name}`,
               );
+              menuSummary.innerHTML =
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+              const menuPanel = document.createElement("div");
+              menuPanel.className = "record-menu-panel";
+              menuPanel.append(
+                copyButton,
+                readyButton,
+                ...(record.claimed ? [] : [claimedButton]),
+                ...(undoClaimButton ? [undoClaimButton] : []),
+                partsButton,
+                removeButton,
+              );
+              menuPanel.addEventListener("click", (event) => {
+                if (event.target.closest("button")) menu.open = false;
+              });
+              menu.addEventListener("toggle", () => {
+                if (!menu.open) return;
+                for (const otherMenu of document.querySelectorAll(
+                  ".record-menu[open]",
+                )) {
+                  if (otherMenu !== menu) otherMenu.open = false;
+                }
+              });
+              menu.append(menuSummary, menuPanel);
+
+              const actions = document.createElement("div");
+              actions.className = "record-actions";
+              actions.append(textLink, editButton, menu);
+              row.append(actions, partsForm);
               dateGroup.append(row);
             }
             recordList.append(dateGroup);
+          }
+          if (matchingRecords.length > visibleRecords.length) {
+            const loadMoreButton = document.createElement("button");
+            loadMoreButton.className = "button load-more-records";
+            loadMoreButton.type = "button";
+            loadMoreButton.textContent = `Load more records (${matchingRecords.length - visibleRecords.length} remaining)`;
+            loadMoreButton.addEventListener("click", () => {
+              recordPageLimit += recordPageSize;
+              renderRecords().catch((error) =>
+                setMessage(
+                  `Could not load more records: ${error.message}`,
+                  "error",
+                ),
+              );
+            });
+            recordList.append(loadMoreButton);
           }
         }
 
@@ -2693,6 +4084,7 @@
           staffLoginForm.hidden = false;
           staffSignedIn.hidden = true;
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           recordList.hidden = true;
           recordList.replaceChildren();
         }
@@ -2719,6 +4111,7 @@
           staffAccountLabel.textContent =
             currentStaffUser.email || "Signed-in staff";
           staffSearch.hidden = false;
+          recordControls.hidden = false;
           recordList.hidden = false;
           unsubscribeCloudRecords?.();
           unsubscribeCloudRecords = firebaseClient.subscribeToRecords(
@@ -2744,6 +4137,7 @@
         staffModeButton.addEventListener("click", () => {
           hideStaffPageTools();
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           staffRecordSearch.value = "";
           setMessage("");
           updateModeSwitch("staff");
@@ -2836,6 +4230,11 @@
                 readyAt: editingRecord.readyAt || null,
                 claimed: Boolean(editingRecord.claimed),
                 claimedAt: editingRecord.claimedAt || null,
+                claimAmountCentavos: Number.isSafeInteger(
+                  editingRecord.claimAmountCentavos,
+                ) && editingRecord.claimAmountCentavos >= 0
+                  ? editingRecord.claimAmountCentavos
+                  : null,
                 waitingForParts: Boolean(editingRecord.waitingForParts),
                 partsNeeded: editingRecord.partsNeeded || "",
                 partsRequestedAt: editingRecord.partsRequestedAt || null,
@@ -2874,6 +4273,7 @@
                 readyAt: null,
                 claimed: false,
                 claimedAt: null,
+                claimAmountCentavos: null,
                 waitingForParts: false,
                 partsNeeded: "",
                 partsRequestedAt: null,
@@ -2888,10 +4288,11 @@
               if (currentStaffUser) queueCloudSync(record);
               const recipient = record.phone.replace(/[^\d+]/g, "");
               successDialogSendSmsLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
+              successDialogSendSmsLink.textContent = "Send text to customer";
               form.reset();
               clearItemPhoto();
               updateAgreementPrompt();
-              successDialogMessage.textContent = `Thank you, ${name}! Your item record is saved on this device. Shared records sync while staff is signed in and will catch up when the device reconnects. Use the button below to prepare a text for this customer.`;
+              successDialogMessage.textContent = `Thank you, ${name}! Your item record is saved on this device. Shared records sync while staff is signed in and will catch up when the device reconnects. Send the customer a text now, or use Resend text if you need to try again.`;
               successDialog.showModal();
             }
           } catch (error) {
@@ -2983,8 +4384,137 @@
           updateAgreementPrompt();
         });
         staffRecordSearch.addEventListener("input", () => {
+          recordPageLimit = recordPageSize;
           renderRecords().catch((error) =>
             setMessage(`Could not search records: ${error.message}`, "error"),
+          );
+        });
+        cancelClaimButton.addEventListener("click", () =>
+          claimAmountDialog.close(),
+        );
+        claimAmountDialog.addEventListener("close", () => {
+          claimAmountRecord = null;
+          claimAmountForm.reset();
+          claimAmountInput.setCustomValidity("");
+          claimAmountMessage.textContent = "";
+          claimAmountMessage.className = "message";
+        });
+        cancelUndoClaimButton.addEventListener("click", () =>
+          undoClaimDialog.close(),
+        );
+        undoClaimDialog.addEventListener("close", () => {
+          undoClaimRecord = null;
+          undoClaimDescription.textContent = "";
+          undoClaimMessage.textContent = "";
+          undoClaimMessage.className = "message";
+        });
+        claimAmountInput.addEventListener("input", () =>
+          claimAmountInput.setCustomValidity(""),
+        );
+        showClaimTotalsCheckbox.addEventListener(
+          "change",
+          renderClaimTotalAmounts,
+        );
+        claimAmountForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const record = claimAmountRecord;
+          if (!record) {
+            claimAmountMessage.textContent =
+              "Select a record before confirming pickup.";
+            claimAmountMessage.className = "message error";
+            return;
+          }
+          const amount = claimAmountInput.valueAsNumber;
+          const amountCentavos = Math.round(amount * 100);
+          if (
+            !Number.isFinite(amount) ||
+            amount < 0 ||
+            !Number.isSafeInteger(amountCentavos)
+          ) {
+            claimAmountInput.setCustomValidity(
+              "Enter a valid amount with up to two decimal places.",
+            );
+            claimAmountInput.reportValidity();
+            return;
+          }
+
+          const saveClaimButton = claimAmountForm.querySelector(
+            'button[type="submit"]',
+          );
+          saveClaimButton.disabled = true;
+          try {
+            const claimedAt = Number.isSafeInteger(record.claimedAt)
+              ? record.claimedAt
+              : Date.now();
+            await updateRecordStatus(record, {
+              claimed: true,
+              claimedAt,
+              claimAmountCentavos: amountCentavos,
+              readyForPickup: true,
+              readyAt: record.readyAt || claimedAt,
+              waitingForParts: false,
+              partsNeeded: "",
+              partsRequestedAt: null,
+            });
+            claimAmountDialog.close();
+            setMessage(
+              `${record.name}'s item is marked claimed. ${formatClaimAmount(amountCentavos)} recorded.`,
+              "success",
+            );
+          } catch (error) {
+            claimAmountMessage.textContent =
+              `Could not mark the item claimed: ${error.message}`;
+            claimAmountMessage.className = "message error";
+          } finally {
+            saveClaimButton.disabled = false;
+          }
+        });
+        undoClaimForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const record = undoClaimRecord;
+          if (!record) {
+            undoClaimMessage.textContent =
+              "Select a record before undoing the claim.";
+            undoClaimMessage.className = "message error";
+            return;
+          }
+          const undoButton = undoClaimForm.querySelector(
+            'button[type="submit"]',
+          );
+          undoButton.disabled = true;
+          try {
+            await updateRecordStatus(record, { claimed: false });
+            undoClaimDialog.close();
+            setMessage(
+              `${record.name}'s claim was undone. Its amount and original date were kept.`,
+              "success",
+            );
+          } catch (error) {
+            undoClaimMessage.textContent =
+              `Could not undo the claim: ${error.message}`;
+            undoClaimMessage.className = "message error";
+          } finally {
+            undoButton.disabled = false;
+          }
+        });
+        for (const button of recordFilterButtons) {
+          button.addEventListener("click", () => {
+            recordStatusFilter = button.dataset.recordFilter;
+            showClaimTotalsCheckbox.checked = false;
+            renderClaimTotalAmounts();
+            recordPageLimit = recordPageSize;
+            renderRecords().catch((error) =>
+              setMessage(
+                `Could not filter records: ${error.message}`,
+                "error",
+              ),
+            );
+          });
+        }
+        recordSortSelect.addEventListener("change", () => {
+          recordPageLimit = recordPageSize;
+          renderRecords().catch((error) =>
+            setMessage(`Could not sort records: ${error.message}`, "error"),
           );
         });
 
