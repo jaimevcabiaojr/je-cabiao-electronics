@@ -27,7 +27,6 @@ service cloud.firestore {
           "readyAt",
           "claimed",
           "claimedAt",
-          "claimAmountCentavos",
           "waitingForParts",
           "partsNeeded",
           "partsRequestedAt"
@@ -54,10 +53,6 @@ service cloud.firestore {
         && (!record.keys().hasAny(["claimedAt"])
           || record.claimedAt == null
           || record.claimedAt is int)
-        && (!record.keys().hasAny(["claimAmountCentavos"])
-          || record.claimAmountCentavos == null
-          || (record.claimAmountCentavos is int
-            && record.claimAmountCentavos >= 0))
         && (!record.keys().hasAny(["waitingForParts"])
           || record.waitingForParts is bool)
         && (!record.keys().hasAny(["partsNeeded"])
