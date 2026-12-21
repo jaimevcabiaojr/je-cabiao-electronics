@@ -8,7 +8,8 @@ Firestore and are shared with other signed-in devices.
 
 1. In Firebase Console, enable **Authentication → Sign-in method → Email/Password**
    and add staff accounts under **Authentication → Users**.
-2. Deploy the Firestore rules in `firestore.rules` to the project:
+2. Deploy or redeploy the Firestore rules in `firestore.rules` after record
+   fields change:
 
    ```sh
    npx firebase-tools deploy --only firestore:rules --project jvcabiao-electronics
@@ -42,6 +43,13 @@ The item intake form can capture an optional item photo directly with the
 device's rear camera or select one from the device. Photos are resized and
 saved with the local record on this device only. They are not uploaded to
 Firebase or shared with other devices.
+
+When staff marks an item claimed, the app asks for the amount collected in
+Philippine pesos. The Claimed view shows totals for today, the current
+Monday-to-Sunday week, month, and year using Manila time. Older claimed records
+without an amount remain in history but are excluded from these totals. Undoing
+a claim keeps its saved amount and date; restoring it reuses those details
+without asking for payment again or recording a second income entry.
 
 ## Build the APK
 

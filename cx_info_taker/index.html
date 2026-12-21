@@ -37,8 +37,13 @@
         box-sizing: border-box;
       }
 
+      html {
+        min-width: 0;
+      }
+
       body {
         margin: 0;
+        min-width: 0;
         overflow-x: clip;
         background:
           radial-gradient(
@@ -490,6 +495,79 @@
         margin: 18px 20px 0;
       }
 
+      .record-controls {
+        margin-top: 12px;
+      }
+      .record-filter-tabs {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 0 20px 4px;
+        scrollbar-width: none;
+      }
+      .record-filter-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .record-filter {
+        display: inline-flex;
+        min-height: 36px;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 6px;
+        padding: 0 11px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: #101e31;
+        color: #b5c5d8;
+        font-size: 11px;
+        font-weight: 650;
+      }
+      .record-filter[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--soft-accent);
+        color: var(--accent-hover);
+      }
+      .record-filter-count {
+        color: inherit;
+        opacity: 0.8;
+      }
+      .record-list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 7px 20px 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .record-search-note {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .record-sort {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 5px;
+      }
+      .record-sort select {
+        min-height: 34px;
+        max-width: 145px;
+        padding: 0 24px 0 8px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #101e31;
+        color: var(--text);
+        font: inherit;
+      }
+      .load-more-records {
+        display: flex;
+        width: calc(100% - 40px);
+        margin: 8px 20px 16px;
+      }
+
       .button {
         display: inline-flex;
         min-height: 40px;
@@ -618,6 +696,119 @@
       #success-dialog::backdrop {
         background: rgb(2 8 23 / 72%);
         backdrop-filter: blur(3px);
+      }
+      #claim-amount-dialog,
+      #undo-claim-dialog {
+        width: min(420px, calc(100% - 32px));
+        max-width: 420px;
+        padding: 0;
+        border: 1px solid #3b5068;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #172b43, #0f1d30);
+        color: var(--text);
+        box-shadow: 0 24px 70px rgb(0 0 0 / 48%);
+      }
+      #claim-amount-dialog::backdrop,
+      #undo-claim-dialog::backdrop {
+        background: rgb(2 8 23 / 72%);
+        backdrop-filter: blur(3px);
+      }
+      .claim-amount-content {
+        padding: 24px;
+      }
+      .claim-amount-content h2 {
+        margin: 0;
+        font-size: 19px;
+      }
+      .claim-amount-content > p {
+        margin: 8px 0 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .claim-amount-content .field {
+        margin-bottom: 16px;
+      }
+      .claim-amount-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+      .claim-amount-actions .button {
+        min-height: 44px;
+      }
+      .claim-totals {
+        margin: 12px 20px 4px;
+      }
+      .claim-totals-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 10px;
+        margin-bottom: 8px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .claim-totals-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .claim-totals-toggle input {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: var(--accent);
+      }
+      .claim-totals-note {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 400;
+      }
+      .claim-totals-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .claim-total {
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid rgb(148 163 184 / 14%);
+        border-radius: 10px;
+        background: rgb(7 16 29 / 38%);
+      }
+      .claim-total-label {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .claim-total-value {
+        display: block;
+        overflow-wrap: anywhere;
+        color: #86efac;
+        font-size: clamp(12px, 3vw, 16px);
+        font-weight: 750;
+        line-height: 1.35;
+      }
+      .claim-total-count {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      @media (max-width: 720px) {
+        .claim-totals {
+          margin-right: 12px;
+          margin-left: 12px;
+        }
+        .claim-totals-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       #photo-zoom-dialog {
         width: min(920px, calc(100% - 24px));
@@ -758,37 +949,36 @@
       .record.claimed {
         border-color: rgb(74 222 128 / 48%);
         background: rgb(34 197 94 / 16%);
-        gap: 8px;
-        padding: 10px;
       }
-      .record.claimed .record-photo {
+      .record.claimed:not(.claimed-expanded) .record-photo {
         width: min(100%, 140px);
         max-height: 90px;
         margin-top: 6px;
       }
-      .record.claimed .record-details {
+      .record.claimed:not(.claimed-expanded) .record-details {
         gap: 4px;
       }
-      .record.claimed .record-days {
+      .record.claimed:not(.claimed-expanded) .record-days {
         margin: 0;
         width: 56px;
         min-height: 56px;
       }
-      .record.claimed .record-actions {
+      .record.claimed:not(.claimed-expanded) .record-actions {
         gap: 6px;
         margin-top: 7px;
       }
-      .record.claimed .record-actions .button {
+      .record.claimed:not(.claimed-expanded) .record-actions .button {
         min-height: 32px;
         padding: 0 10px;
         font-size: 11px;
       }
-      .record.claimed .delete-button {
+      .record.claimed:not(.claimed-expanded) .delete-button {
         width: 28px;
         height: 28px;
       }
       .record.claimed:not(.claimed-expanded) {
         align-items: center;
+        gap: 8px;
         padding: 8px 10px;
       }
       .record.claimed:not(.claimed-expanded) > div > :not(.claimed-details-toggle) {
@@ -1008,8 +1198,18 @@
           min-height: 0;
           padding: 14px 10px 16px;
         }
+        .brand {
+          max-width: 100%;
+        }
+        .brand-name {
+          max-width: 100%;
+          overflow-wrap: anywhere;
+          white-space: normal;
+        }
         .local-note {
+          max-width: 100%;
           padding: 8px 11px;
+          text-align: left;
         }
         .intro {
           margin-top: 20px;
@@ -1063,6 +1263,51 @@
         .page-tools {
           margin-top: 22px;
         }
+        .record-filter-tabs {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          overflow: visible;
+          padding: 0 12px 4px;
+        }
+        .record-filter {
+          width: 100%;
+          min-width: 0;
+          justify-content: center;
+          padding-right: 6px;
+          padding-left: 6px;
+          white-space: nowrap;
+        }
+        .record-list-toolbar {
+          align-items: flex-start;
+          flex-direction: column;
+          margin-right: 12px;
+          margin-left: 12px;
+        }
+        .record-sort {
+          align-self: flex-end;
+        }
+        .load-more-records {
+          width: calc(100% - 24px);
+          margin-right: 12px;
+          margin-left: 12px;
+        }
+        .mode-switch {
+          width: 100%;
+          max-width: 520px;
+        }
+        .mode-switch button {
+          min-width: 0;
+          flex: 1 1 0;
+        }
+        .item-photo-actions {
+          flex-wrap: wrap;
+        }
+        .item-photo-actions .button {
+          flex: 1 1 140px;
+        }
+        .agreement {
+          gap: 9px;
+        }
       }
 
       @media (max-width: 390px) {
@@ -1080,7 +1325,7 @@
           height: 68px;
         }
         .brand-name {
-          font-size: 28px;
+          font-size: clamp(22px, 7vw, 28px);
         }
         .brand-caption {
           font-size: 12px;
@@ -1138,8 +1383,69 @@
         .item-photo-preview {
           max-height: 200px;
         }
+      }
+
+      @media (max-width: 340px) {
+        .page {
+          width: calc(100% - 16px);
+        }
+        .header-inner {
+          padding-right: 8px;
+          padding-left: 8px;
+        }
+        .brand {
+          align-items: center;
+          gap: 8px;
+        }
+        .brand-mark {
+          width: 56px;
+          height: 56px;
+        }
+        .brand-name {
+          font-size: 21px;
+          letter-spacing: 0.03em;
+        }
+        .brand-caption {
+          font-size: 10px;
+          letter-spacing: 0.12em;
+        }
+        .intro {
+          padding-right: 4px;
+          padding-left: 4px;
+        }
+        form,
+        .staff-access {
+          padding: 13px;
+        }
+        .panel-heading {
+          padding-right: 13px;
+          padding-left: 13px;
+        }
+        .record-list {
+          padding-right: 6px;
+          padding-left: 6px;
+        }
+        .record {
+          grid-template-columns: minmax(0, 1fr) 44px 26px;
+          gap: 5px;
+          padding: 8px;
+        }
+        .record-field,
+        .record-parts-form {
+          grid-template-columns: 46px minmax(0, 1fr);
+        }
+        .record-days,
+        .record.claimed .record-days {
+          width: 44px;
+          min-height: 44px;
+        }
         .staff-search {
           margin: 14px 12px 0;
+        }
+        .record-filter {
+          min-height: 34px;
+          padding-right: 9px;
+          padding-left: 9px;
         }
       }
     </style>
@@ -1425,13 +1731,135 @@
             </div>
           </div>
           <div class="field staff-search" id="staff-search" hidden>
-            <label for="staff-record-search">Search records</label>
+            <label for="staff-record-search">Search all records</label>
             <input
               id="staff-record-search"
               type="search"
               autocomplete="off"
-              placeholder="Customer, phone, item, or issue"
+              placeholder="Name, phone, item, or issue"
             />
+          </div>
+          <div class="record-controls" id="record-controls" hidden>
+            <div
+              class="record-filter-tabs"
+              role="group"
+              aria-label="Filter customer records"
+            >
+              <button
+                class="record-filter"
+                type="button"
+                data-record-filter="active"
+                aria-pressed="true"
+              >
+                Active
+                <span class="record-filter-count" id="active-record-count"
+                  >0</span
+                >
+              </button>
+              <button
+                class="record-filter"
+                type="button"
+                data-record-filter="ready"
+                aria-pressed="false"
+              >
+                Ready
+                <span class="record-filter-count" id="ready-record-count"
+                  >0</span
+                >
+              </button>
+              <button
+                class="record-filter"
+                type="button"
+                data-record-filter="parts"
+                aria-pressed="false"
+              >
+                Waiting for parts
+                <span class="record-filter-count" id="parts-record-count">0</span>
+              </button>
+              <button
+                class="record-filter"
+                type="button"
+                data-record-filter="history"
+                aria-pressed="false"
+              >
+                Claimed
+                <span class="record-filter-count" id="history-record-count"
+                  >0</span
+                >
+              </button>
+            </div>
+            <div class="record-list-toolbar">
+              <span
+                class="record-search-note"
+                id="record-results-label"
+                aria-live="polite"
+                >Showing active items</span
+              >
+              <label class="record-sort" for="record-sort">
+                Sort
+                <select id="record-sort">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="name">Customer name</option>
+                </select>
+              </label>
+            </div>
+            <section
+              class="claim-totals"
+              id="claim-totals"
+              aria-label="Claimed totals in Manila time"
+              hidden
+            >
+              <div class="claim-totals-heading">
+                <span>Claimed totals</span>
+                <label class="claim-totals-toggle" for="show-claim-totals">
+                  <input id="show-claim-totals" type="checkbox" />
+                  Show totals
+                </label>
+                <span class="claim-totals-note"
+                  >Current periods · Manila time · week starts Monday. Claims
+                  without an amount are excluded.</span
+                >
+              </div>
+              <div class="claim-totals-grid">
+                <div class="claim-total">
+                  <span class="claim-total-label">Today</span>
+                  <strong class="claim-total-value" id="today-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="today-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+                <div class="claim-total">
+                  <span class="claim-total-label">This week</span>
+                  <strong class="claim-total-value" id="week-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="week-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+                <div class="claim-total">
+                  <span class="claim-total-label">This month</span>
+                  <strong class="claim-total-value" id="month-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="month-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+                <div class="claim-total">
+                  <span class="claim-total-label">This year</span>
+                  <strong class="claim-total-value" id="year-claim-total"
+                    >Hidden</strong
+                  >
+                  <span class="claim-total-count" id="year-claim-count"
+                    >0 claims</span
+                  >
+                </div>
+              </div>
+            </section>
           </div>
           <p class="message" id="staff-message" role="status" hidden></p>
           <div class="record-list" id="record-list" aria-live="polite" hidden>
@@ -1484,6 +1912,67 @@
       </div>
     </dialog>
 
+    <dialog
+      id="claim-amount-dialog"
+      aria-labelledby="claim-amount-title"
+      aria-describedby="claim-amount-description"
+    >
+      <form class="claim-amount-content" id="claim-amount-form">
+        <h2 id="claim-amount-title">Confirm item pickup</h2>
+        <p id="claim-amount-description">
+          Enter the total amount collected from the customer.
+        </p>
+        <div class="field">
+          <label for="claim-amount-input">Total collected (PHP)</label>
+          <input
+            id="claim-amount-input"
+            type="number"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
+            placeholder="0.00"
+            required
+          />
+          <p class="help">Enter 0.00 if no payment was collected.</p>
+        </div>
+        <p
+          class="message"
+          id="claim-amount-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="claim-amount-actions">
+          <button class="button" id="cancel-claim-button" type="button">
+            Cancel
+          </button>
+          <button class="button primary" type="submit">Save and claim</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog
+      id="undo-claim-dialog"
+      aria-labelledby="undo-claim-title"
+      aria-describedby="undo-claim-description"
+    >
+      <form class="claim-amount-content" id="undo-claim-form">
+        <h2 id="undo-claim-title">Undo this claim?</h2>
+        <p id="undo-claim-description"></p>
+        <p
+          class="message"
+          id="undo-claim-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <div class="claim-amount-actions">
+          <button class="button" id="cancel-undo-claim-button" type="button">
+            Keep claimed
+          </button>
+          <button class="button" type="submit">Undo claim</button>
+        </div>
+      </form>
+    </dialog>
+
     <script src="./item-camera.js"></script>
     <script src="./firebase-cloud.js"></script>
     <script>
@@ -1514,6 +2003,40 @@
         );
         const photoZoomDialog = document.getElementById("photo-zoom-dialog");
         const photoZoomImage = document.getElementById("photo-zoom-image");
+        const claimAmountDialog = document.getElementById("claim-amount-dialog");
+        const claimAmountForm = document.getElementById("claim-amount-form");
+        const claimAmountInput = document.getElementById("claim-amount-input");
+        const claimAmountMessage = document.getElementById(
+          "claim-amount-message",
+        );
+        const cancelClaimButton = document.getElementById(
+          "cancel-claim-button",
+        );
+        const undoClaimDialog = document.getElementById("undo-claim-dialog");
+        const undoClaimForm = document.getElementById("undo-claim-form");
+        const undoClaimDescription = document.getElementById(
+          "undo-claim-description",
+        );
+        const undoClaimMessage = document.getElementById("undo-claim-message");
+        const cancelUndoClaimButton = document.getElementById(
+          "cancel-undo-claim-button",
+        );
+        const claimTotals = document.getElementById("claim-totals");
+        const showClaimTotalsCheckbox = document.getElementById(
+          "show-claim-totals",
+        );
+        const claimTotalValues = {
+          today: document.getElementById("today-claim-total"),
+          week: document.getElementById("week-claim-total"),
+          month: document.getElementById("month-claim-total"),
+          year: document.getElementById("year-claim-total"),
+        };
+        const claimTotalCounts = {
+          today: document.getElementById("today-claim-count"),
+          week: document.getElementById("week-claim-count"),
+          month: document.getElementById("month-claim-count"),
+          year: document.getElementById("year-claim-count"),
+        };
         const closePhotoZoomButton =
           document.getElementById("close-photo-zoom");
         const customerPanel = document.getElementById("customer-panel");
@@ -1547,10 +2070,36 @@
         const staffRecordSearch = document.getElementById(
           "staff-record-search",
         );
+        const recordControls = document.getElementById("record-controls");
+        const recordFilterButtons = [
+          ...recordControls.querySelectorAll("[data-record-filter]"),
+        ];
+        const recordResultsLabel = document.getElementById(
+          "record-results-label",
+        );
+        const recordSortSelect = document.getElementById("record-sort");
+        const recordCountElements = {
+          active: document.getElementById("active-record-count"),
+          ready: document.getElementById("ready-record-count"),
+          parts: document.getElementById("parts-record-count"),
+          history: document.getElementById("history-record-count"),
+        };
         const cancelEditButton = document.getElementById("cancel-edit-button");
         const formTitle = document.getElementById("form-title");
         const deviceIdStorageKey = `${databaseName}-device-id`;
         const syncingRecordIds = new Set();
+        const phpCurrencyFormatter = new Intl.NumberFormat("en-PH", {
+          style: "currency",
+          currency: "PHP",
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        const manilaDateFormatter = new Intl.DateTimeFormat("en-PH", {
+          timeZone: "Asia/Manila",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        });
         let database;
         let databaseReady = false;
         let firebaseClient;
@@ -1563,6 +2112,17 @@
         let photoPreviewUrl = null;
         let photoProcessing = false;
         let editingRecord = null;
+        let recordStatusFilter = "active";
+        let recordPageLimit = 20;
+        const recordPageSize = 20;
+        let claimAmountRecord = null;
+        let undoClaimRecord = null;
+        let claimTotalsAmounts = {
+          today: 0,
+          week: 0,
+          month: 0,
+          year: 0,
+        };
         const recordPhotoUrls = new Set();
 
         function setMessage(text, kind = "") {
@@ -1646,6 +2206,7 @@
           recordList.hidden = true;
           staffPanel.hidden = true;
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           customerPanel.hidden = false;
           saveButton.textContent = "Update item record";
           cancelEditButton.hidden = false;
@@ -1746,7 +2307,11 @@
           staffPanel.hidden = true;
           customerPanel.hidden = false;
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           staffRecordSearch.value = "";
+          recordStatusFilter = "active";
+          recordPageLimit = recordPageSize;
+          recordSortSelect.value = "newest";
           unsubscribeCloudRecords?.();
           unsubscribeCloudRecords = undefined;
           cloudRecords = [];
@@ -1937,6 +2502,11 @@
             normalized.readyAt = null;
           if (!Number.isSafeInteger(normalized.claimedAt))
             normalized.claimedAt = null;
+          if (
+            !Number.isSafeInteger(normalized.claimAmountCentavos) ||
+            normalized.claimAmountCentavos < 0
+          )
+            normalized.claimAmountCentavos = null;
           if (typeof normalized.waitingForParts !== "boolean")
             normalized.waitingForParts = false;
           if (normalized.partsNeeded == null) normalized.partsNeeded = "";
@@ -2119,6 +2689,92 @@
           }).format(date);
         }
 
+        function getManilaDateParts(timestamp) {
+          return Object.fromEntries(
+            manilaDateFormatter
+              .formatToParts(new Date(timestamp))
+              .map(({ type, value }) => [type, value]),
+          );
+        }
+
+        function getManilaDateKey(parts) {
+          return `${parts.year}-${parts.month}-${parts.day}`;
+        }
+
+        function getManilaWeekKey(parts) {
+          const weekStart = new Date(
+            Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)),
+          );
+          const mondayOffset = (weekStart.getUTCDay() + 6) % 7;
+          weekStart.setUTCDate(weekStart.getUTCDate() - mondayOffset);
+          return [
+            weekStart.getUTCFullYear(),
+            String(weekStart.getUTCMonth() + 1).padStart(2, "0"),
+            String(weekStart.getUTCDate()).padStart(2, "0"),
+          ].join("-");
+        }
+
+        function formatClaimAmount(centavos) {
+          return phpCurrencyFormatter.format(centavos / 100);
+        }
+
+        function renderClaimTotalAmounts() {
+          for (const [period, amount] of Object.entries(claimTotalsAmounts)) {
+            claimTotalValues[period].textContent =
+              showClaimTotalsCheckbox.checked
+                ? formatClaimAmount(amount)
+                : "Hidden";
+          }
+        }
+
+        function updateClaimTotals(records) {
+          const nowParts = getManilaDateParts(Date.now());
+          const todayKey = getManilaDateKey(nowParts);
+          const currentWeekKey = getManilaWeekKey(nowParts);
+          const currentMonthKey = todayKey.slice(0, 7);
+          const currentYearKey = todayKey.slice(0, 4);
+          const totals = {
+            today: { amount: 0, count: 0 },
+            week: { amount: 0, count: 0 },
+            month: { amount: 0, count: 0 },
+            year: { amount: 0, count: 0 },
+          };
+
+          for (const record of records) {
+            if (
+              !record.claimed ||
+              !Number.isSafeInteger(record.claimedAt) ||
+              !Number.isSafeInteger(record.claimAmountCentavos) ||
+              record.claimAmountCentavos < 0
+            ) {
+              continue;
+            }
+            const claimDateParts = getManilaDateParts(record.claimedAt);
+            const claimDateKey = getManilaDateKey(claimDateParts);
+            const periods = [
+              ["today", claimDateKey === todayKey],
+              [
+                "week",
+                getManilaWeekKey(claimDateParts) === currentWeekKey,
+              ],
+              ["month", claimDateKey.slice(0, 7) === currentMonthKey],
+              ["year", claimDateKey.slice(0, 4) === currentYearKey],
+            ];
+            for (const [period, matches] of periods) {
+              if (!matches) continue;
+              totals[period].amount += record.claimAmountCentavos;
+              totals[period].count += 1;
+            }
+          }
+
+          for (const [period, total] of Object.entries(totals)) {
+            claimTotalsAmounts[period] = total.amount;
+            claimTotalCounts[period].textContent =
+              `${total.count} ${total.count === 1 ? "claim" : "claims"}`;
+          }
+          renderClaimTotalAmounts();
+        }
+
         function getDaysWithUs(record) {
           const received = new Date(record.createdAt);
           const end = new Date(
@@ -2183,23 +2839,89 @@
           }
           for (const record of cloudRecords) {
             const existing = mergedRecords.get(record.cloudId);
-            mergedRecords.set(record.cloudId, {
-              ...existing,
-              ...record,
-              localId: existing?.localId,
-            });
+            const localIsPending =
+              existing &&
+              (existing.synced !== true ||
+                (existing.syncState && existing.syncState !== "synced"));
+            mergedRecords.set(
+              record.cloudId,
+              localIsPending
+                ? { ...record, ...existing, localId: existing.localId }
+                : {
+                    ...existing,
+                    ...record,
+                    localId: existing?.localId,
+                  },
+            );
           }
           const records = [...mergedRecords.values()];
-          records.sort((a, b) => b.createdAt - a.createdAt);
+          updateClaimTotals(records);
+          claimTotals.hidden = recordStatusFilter !== "history";
+          const compareNewest = (a, b) => b.createdAt - a.createdAt;
+          if (recordSortSelect.value === "oldest") {
+            records.sort((a, b) => a.createdAt - b.createdAt);
+          } else if (recordSortSelect.value === "name") {
+            records.sort(
+              (a, b) =>
+                a.name.localeCompare(b.name, undefined, {
+                  sensitivity: "base",
+                }) || compareNewest(a, b),
+            );
+          } else {
+            records.sort(compareNewest);
+          }
+          recordCountElements.active.textContent = String(
+            records.filter((record) => !record.claimed).length,
+          );
+          recordCountElements.ready.textContent = String(
+            records.filter(
+              (record) => !record.claimed && record.readyForPickup,
+            ).length,
+          );
+          recordCountElements.parts.textContent = String(
+            records.filter(
+              (record) => !record.claimed && record.waitingForParts,
+            ).length,
+          );
+          recordCountElements.history.textContent = String(
+            records.filter((record) => record.claimed).length,
+          );
+          for (const button of recordFilterButtons) {
+            button.setAttribute(
+              "aria-pressed",
+              String(button.dataset.recordFilter === recordStatusFilter),
+            );
+          }
           const searchTerm = staffRecordSearch.value.trim().toLowerCase();
-          const matchingRecords = records.filter((record) =>
-            [record.name, record.phone, record.item, record.issue].some(
-              (value) =>
+          const matchingRecords = records.filter((record) => {
+            if (searchTerm) {
+              return [
+                record.name,
+                record.phone,
+                record.item,
+                record.issue,
+              ].some((value) =>
                 String(value ?? "")
                   .toLowerCase()
                   .includes(searchTerm),
-            ),
-          );
+              );
+            }
+            if (recordStatusFilter === "history") return record.claimed;
+            if (record.claimed) return false;
+            if (recordStatusFilter === "ready") return record.readyForPickup;
+            if (recordStatusFilter === "parts") return record.waitingForParts;
+            return true;
+          });
+          const filterLabels = {
+            active: "active items",
+            ready: "ready for pickup",
+            parts: "waiting for parts",
+            history: "claimed history",
+          };
+          recordResultsLabel.textContent = searchTerm
+            ? `Search across all records · ${matchingRecords.length} found`
+            : `Showing ${filterLabels[recordStatusFilter]} · ${matchingRecords.length}`;
+          const visibleRecords = matchingRecords.slice(0, recordPageLimit);
           recordList.replaceChildren();
           recordList.hidden = false;
           if (!records.length) {
@@ -2219,11 +2941,19 @@
           }
 
           const recordsByDate = new Map();
-          for (const record of matchingRecords) {
-            const date = new Date(record.createdAt);
-            const dateKey = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-            if (!recordsByDate.has(dateKey)) recordsByDate.set(dateKey, []);
-            recordsByDate.get(dateKey).push(record);
+          if (recordSortSelect.value === "name") {
+            recordsByDate.set("customer-name", visibleRecords);
+          } else {
+            for (const record of visibleRecords) {
+              const date = new Date(record.createdAt);
+              const dateKey = [
+                date.getFullYear(),
+                date.getMonth(),
+                date.getDate(),
+              ].join("-");
+              if (!recordsByDate.has(dateKey)) recordsByDate.set(dateKey, []);
+              recordsByDate.get(dateKey).push(record);
+            }
           }
 
           for (const groupedRecords of recordsByDate.values()) {
@@ -2231,17 +2961,24 @@
             dateGroup.className = "record-date-group";
             dateGroup.open = true;
             const summary = document.createElement("summary");
-            const groupDate = new Date(groupedRecords[0].createdAt);
-            const formattedGroupDate = new Intl.DateTimeFormat(undefined, {
-              dateStyle: "full",
-            }).format(groupDate);
-            summary.textContent = `${formattedGroupDate} (${groupedRecords.length})`;
+            if (recordSortSelect.value === "name") {
+              summary.textContent =
+                `Customer name (A-Z) (${groupedRecords.length})`;
+            } else {
+              const groupDate = new Date(groupedRecords[0].createdAt);
+              const formattedGroupDate = new Intl.DateTimeFormat(undefined, {
+                dateStyle: "full",
+              }).format(groupDate);
+              summary.textContent = `${formattedGroupDate} (${groupedRecords.length})`;
+            }
             dateGroup.append(summary);
 
             for (const record of groupedRecords) {
               const row = document.createElement("article");
+              const showClaimedDetails =
+                record.claimed && recordStatusFilter === "history";
               row.className = record.claimed
-                ? "record claimed"
+                ? `record claimed${showClaimedDetails ? " claimed-expanded" : ""}`
                 : record.waitingForParts
                   ? "record waiting-for-parts"
                 : record.readyForPickup
@@ -2251,11 +2988,16 @@
               const duration = `${daysWithUs} ${daysWithUs === 1 ? "day" : "days"}`;
               const details = document.createElement("div");
               details.className = "record-details";
-              if (record.claimed) {
+              if (record.claimed && !showClaimedDetails) {
                 const claimedDetailsToggle = document.createElement("button");
                 claimedDetailsToggle.className = "claimed-details-toggle";
                 claimedDetailsToggle.type = "button";
-                const summary = `${record.name} — ${record.item || "Item"} · Claimed`;
+                const amountSummary =
+                  Number.isSafeInteger(record.claimAmountCentavos) &&
+                  record.claimAmountCentavos >= 0
+                    ? formatClaimAmount(record.claimAmountCentavos)
+                    : "Amount not recorded";
+                const summary = `${record.name} — ${record.item || "Item"} · Claimed · ${amountSummary}`;
                 claimedDetailsToggle.textContent = `${summary} · Show details`;
                 claimedDetailsToggle.setAttribute(
                 "aria-expanded",
@@ -2373,6 +3115,16 @@
                 .querySelector(".record-field-value")
                 .append(status);
               statusField.hidden = !status.childElementCount;
+              const claimAmountField = record.claimed
+                ? createRecordField(
+                    "Total collected",
+                    Number.isSafeInteger(record.claimAmountCentavos) &&
+                      record.claimAmountCentavos >= 0
+                      ? formatClaimAmount(record.claimAmountCentavos)
+                      : "Not recorded",
+                    "record-claim-amount",
+                  )
+                : null;
               const date = createRecordField(
                 "Received",
                 formatDate(new Date(record.createdAt)),
@@ -2422,6 +3174,16 @@
                     `Issue: ${record.issue || "Not provided"}`,
                     `Storage agreement: ${record.storageAgreement ? "Accepted (free storage up to 7 days)" : "Not recorded"}`,
                     `Pickup status: ${record.claimed ? "Claimed by customer" : record.readyForPickup ? "Ready for pickup" : "Not ready"}`,
+                    ...(record.claimed
+                      ? [
+                          `Total collected: ${
+                            Number.isSafeInteger(record.claimAmountCentavos) &&
+                            record.claimAmountCentavos >= 0
+                              ? formatClaimAmount(record.claimAmountCentavos)
+                              : "Not recorded"
+                          }`,
+                        ]
+                      : []),
                     ...(record.waitingForParts
                       ? [`Waiting for spare parts: ${record.partsNeeded || "Part not specified"}`]
                       : []),
@@ -2454,6 +3216,7 @@
               readyButton.textContent = record.readyForPickup
                 ? "Ready for pickup ✓"
                 : "Ready for pickup";
+              readyButton.disabled = record.claimed;
               readyButton.addEventListener("click", async () => {
                 try {
                   const now = Date.now();
@@ -2467,9 +3230,6 @@
                           partsNeeded: "",
                           partsRequestedAt: null,
                         }
-                      : {}),
-                    ...(record.readyForPickup && record.claimed
-                      ? { claimed: false, claimedAt: null }
                       : {}),
                   });
                   if (markingReady) {
@@ -2492,41 +3252,79 @@
               const claimedButton = document.createElement("button");
               claimedButton.className = "button";
               claimedButton.type = "button";
+              const hasPreviousClaim =
+                (Number.isSafeInteger(record.claimAmountCentavos) &&
+                  record.claimAmountCentavos >= 0) ||
+                Number.isSafeInteger(record.claimedAt);
               claimedButton.textContent = record.claimed
                 ? "Claimed ✓"
-                : "Claimed";
+                : hasPreviousClaim
+                  ? "Restore claim"
+                  : "Claimed";
+              claimedButton.disabled = record.claimed;
+              if (record.claimed) {
+                claimedButton.title =
+                  "Already claimed. Use Undo claim to reverse this status.";
+              }
               claimedButton.addEventListener("click", async () => {
-                try {
-                  const now = Date.now();
-                  await updateRecordStatus(record, {
-                    claimed: !record.claimed,
-                    claimedAt: record.claimed ? null : now,
-                    ...(record.claimed
-                      ? {}
-                      : {
-                          readyForPickup: true,
-                          readyAt: record.readyAt || now,
-                          waitingForParts: false,
-                          partsNeeded: "",
-                          partsRequestedAt: null,
-                        }),
-                  });
-                  setMessage(
-                    record.claimed
-                      ? `${record.name}'s item is no longer marked claimed.`
-                      : `${record.name}'s item is marked claimed by customer.`,
-                    "success",
-                  );
-                } catch (error) {
-                  setMessage(
-                    `Could not update claim status: ${error.message}`,
-                    "error",
-                  );
+                if (record.claimed) return;
+                if (hasPreviousClaim) {
+                  try {
+                    const claimedAt = Number.isSafeInteger(record.claimedAt)
+                      ? record.claimedAt
+                      : Date.now();
+                    await updateRecordStatus(record, {
+                      claimed: true,
+                      claimedAt,
+                      readyForPickup: true,
+                      readyAt: record.readyAt || claimedAt,
+                      waitingForParts: false,
+                      partsNeeded: "",
+                      partsRequestedAt: null,
+                    });
+                    setMessage(
+                      Number.isSafeInteger(record.claimAmountCentavos) &&
+                        record.claimAmountCentavos >= 0
+                        ? `${record.name}'s claim was restored using the saved amount.`
+                        : `${record.name}'s claim was restored without recording a new amount.`,
+                      "success",
+                    );
+                  } catch (error) {
+                    setMessage(
+                      `Could not restore the claim: ${error.message}`,
+                      "error",
+                    );
+                  }
+                  return;
                 }
+
+                claimAmountRecord = record;
+                claimAmountInput.value = "";
+                claimAmountInput.setCustomValidity("");
+                claimAmountMessage.textContent = "";
+                claimAmountMessage.className = "message";
+                claimAmountDialog.showModal();
+                claimAmountInput.focus();
               });
+              let undoClaimButton;
+              if (record.claimed) {
+                undoClaimButton = document.createElement("button");
+                undoClaimButton.className = "button";
+                undoClaimButton.type = "button";
+                undoClaimButton.textContent = "Undo claim";
+                undoClaimButton.addEventListener("click", () => {
+                  undoClaimRecord = record;
+                  undoClaimDescription.textContent =
+                    `Undo the claim for ${record.name}? Any saved amount and the original claim date will be kept. Restoring it will reuse saved details without asking for payment again.`;
+                  undoClaimMessage.textContent = "";
+                  undoClaimMessage.className = "message";
+                  undoClaimDialog.showModal();
+                });
+              }
               const partsButton = document.createElement("button");
               partsButton.className = "button";
               partsButton.type = "button";
+              partsButton.disabled = record.claimed;
               partsButton.textContent = record.waitingForParts
                 ? "Waiting for spare parts ✓"
                 : "Waiting for spare parts";
@@ -2600,8 +3398,6 @@
                     partsRequestedAt: record.partsRequestedAt || now,
                     readyForPickup: false,
                     readyAt: null,
-                    claimed: false,
-                    claimedAt: null,
                   });
                   setMessage(
                     `${record.name}'s record is waiting for ${partsNeeded}.`,
@@ -2626,6 +3422,7 @@
                 partsButton,
                 readyButton,
                 claimedButton,
+                ...(undoClaimButton ? [undoClaimButton] : []),
                 editButton,
                 copyButton,
                 textLink,
@@ -2637,6 +3434,7 @@
                 issue,
                 agreement,
                 statusField,
+                ...(claimAmountField ? [claimAmountField] : []),
                 date,
                 syncStatus,
               );
@@ -2686,6 +3484,23 @@
             }
             recordList.append(dateGroup);
           }
+          if (matchingRecords.length > visibleRecords.length) {
+            const loadMoreButton = document.createElement("button");
+            loadMoreButton.className = "button load-more-records";
+            loadMoreButton.type = "button";
+            loadMoreButton.textContent =
+              `Load more records (${matchingRecords.length - visibleRecords.length} remaining)`;
+            loadMoreButton.addEventListener("click", () => {
+              recordPageLimit += recordPageSize;
+              renderRecords().catch((error) =>
+                setMessage(
+                  `Could not load more records: ${error.message}`,
+                  "error",
+                ),
+              );
+            });
+            recordList.append(loadMoreButton);
+          }
         }
 
         function showStaffSignIn() {
@@ -2693,6 +3508,7 @@
           staffLoginForm.hidden = false;
           staffSignedIn.hidden = true;
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           recordList.hidden = true;
           recordList.replaceChildren();
         }
@@ -2719,6 +3535,7 @@
           staffAccountLabel.textContent =
             currentStaffUser.email || "Signed-in staff";
           staffSearch.hidden = false;
+          recordControls.hidden = false;
           recordList.hidden = false;
           unsubscribeCloudRecords?.();
           unsubscribeCloudRecords = firebaseClient.subscribeToRecords(
@@ -2744,6 +3561,7 @@
         staffModeButton.addEventListener("click", () => {
           hideStaffPageTools();
           staffSearch.hidden = true;
+          recordControls.hidden = true;
           staffRecordSearch.value = "";
           setMessage("");
           updateModeSwitch("staff");
@@ -2836,6 +3654,11 @@
                 readyAt: editingRecord.readyAt || null,
                 claimed: Boolean(editingRecord.claimed),
                 claimedAt: editingRecord.claimedAt || null,
+                claimAmountCentavos: Number.isSafeInteger(
+                  editingRecord.claimAmountCentavos,
+                ) && editingRecord.claimAmountCentavos >= 0
+                  ? editingRecord.claimAmountCentavos
+                  : null,
                 waitingForParts: Boolean(editingRecord.waitingForParts),
                 partsNeeded: editingRecord.partsNeeded || "",
                 partsRequestedAt: editingRecord.partsRequestedAt || null,
@@ -2874,6 +3697,7 @@
                 readyAt: null,
                 claimed: false,
                 claimedAt: null,
+                claimAmountCentavos: null,
                 waitingForParts: false,
                 partsNeeded: "",
                 partsRequestedAt: null,
@@ -2983,8 +3807,137 @@
           updateAgreementPrompt();
         });
         staffRecordSearch.addEventListener("input", () => {
+          recordPageLimit = recordPageSize;
           renderRecords().catch((error) =>
             setMessage(`Could not search records: ${error.message}`, "error"),
+          );
+        });
+        cancelClaimButton.addEventListener("click", () =>
+          claimAmountDialog.close(),
+        );
+        claimAmountDialog.addEventListener("close", () => {
+          claimAmountRecord = null;
+          claimAmountForm.reset();
+          claimAmountInput.setCustomValidity("");
+          claimAmountMessage.textContent = "";
+          claimAmountMessage.className = "message";
+        });
+        cancelUndoClaimButton.addEventListener("click", () =>
+          undoClaimDialog.close(),
+        );
+        undoClaimDialog.addEventListener("close", () => {
+          undoClaimRecord = null;
+          undoClaimDescription.textContent = "";
+          undoClaimMessage.textContent = "";
+          undoClaimMessage.className = "message";
+        });
+        claimAmountInput.addEventListener("input", () =>
+          claimAmountInput.setCustomValidity(""),
+        );
+        showClaimTotalsCheckbox.addEventListener(
+          "change",
+          renderClaimTotalAmounts,
+        );
+        claimAmountForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const record = claimAmountRecord;
+          if (!record) {
+            claimAmountMessage.textContent =
+              "Select a record before confirming pickup.";
+            claimAmountMessage.className = "message error";
+            return;
+          }
+          const amount = claimAmountInput.valueAsNumber;
+          const amountCentavos = Math.round(amount * 100);
+          if (
+            !Number.isFinite(amount) ||
+            amount < 0 ||
+            !Number.isSafeInteger(amountCentavos)
+          ) {
+            claimAmountInput.setCustomValidity(
+              "Enter a valid amount with up to two decimal places.",
+            );
+            claimAmountInput.reportValidity();
+            return;
+          }
+
+          const saveClaimButton = claimAmountForm.querySelector(
+            'button[type="submit"]',
+          );
+          saveClaimButton.disabled = true;
+          try {
+            const claimedAt = Number.isSafeInteger(record.claimedAt)
+              ? record.claimedAt
+              : Date.now();
+            await updateRecordStatus(record, {
+              claimed: true,
+              claimedAt,
+              claimAmountCentavos: amountCentavos,
+              readyForPickup: true,
+              readyAt: record.readyAt || claimedAt,
+              waitingForParts: false,
+              partsNeeded: "",
+              partsRequestedAt: null,
+            });
+            claimAmountDialog.close();
+            setMessage(
+              `${record.name}'s item is marked claimed. ${formatClaimAmount(amountCentavos)} recorded.`,
+              "success",
+            );
+          } catch (error) {
+            claimAmountMessage.textContent =
+              `Could not mark the item claimed: ${error.message}`;
+            claimAmountMessage.className = "message error";
+          } finally {
+            saveClaimButton.disabled = false;
+          }
+        });
+        undoClaimForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const record = undoClaimRecord;
+          if (!record) {
+            undoClaimMessage.textContent =
+              "Select a record before undoing the claim.";
+            undoClaimMessage.className = "message error";
+            return;
+          }
+          const undoButton = undoClaimForm.querySelector(
+            'button[type="submit"]',
+          );
+          undoButton.disabled = true;
+          try {
+            await updateRecordStatus(record, { claimed: false });
+            undoClaimDialog.close();
+            setMessage(
+              `${record.name}'s claim was undone. Its amount and original date were kept.`,
+              "success",
+            );
+          } catch (error) {
+            undoClaimMessage.textContent =
+              `Could not undo the claim: ${error.message}`;
+            undoClaimMessage.className = "message error";
+          } finally {
+            undoButton.disabled = false;
+          }
+        });
+        for (const button of recordFilterButtons) {
+          button.addEventListener("click", () => {
+            recordStatusFilter = button.dataset.recordFilter;
+            showClaimTotalsCheckbox.checked = false;
+            renderClaimTotalAmounts();
+            recordPageLimit = recordPageSize;
+            renderRecords().catch((error) =>
+              setMessage(
+                `Could not filter records: ${error.message}`,
+                "error",
+              ),
+            );
+          });
+        }
+        recordSortSelect.addEventListener("change", () => {
+          recordPageLimit = recordPageSize;
+          renderRecords().catch((error) =>
+            setMessage(`Could not sort records: ${error.message}`, "error"),
           );
         });
 
