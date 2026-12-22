@@ -70,6 +70,11 @@ export function getFirebaseClient() {
         readyAt: record.readyAt || null,
         claimed: Boolean(record.claimed),
         claimedAt: record.claimedAt || null,
+        claimAmountCentavos:
+          Number.isSafeInteger(record.claimAmountCentavos) &&
+          record.claimAmountCentavos >= 0
+            ? record.claimAmountCentavos
+            : null,
         waitingForParts: Boolean(record.waitingForParts),
         partsNeeded: record.partsNeeded || "",
         partsRequestedAt: record.partsRequestedAt || null,

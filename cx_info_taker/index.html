@@ -3178,6 +3178,33 @@
           }
         }
 
+        async function backfillClaimAmounts(cloudRecords) {
+          if (!databaseReady || !firebaseClient || !currentStaffUser) return;
+          const localRecords = await transaction("readonly", (store) =>
+            store.getAll(),
+          );
+          for (const local of localRecords) {
+            if (!local.cloudId) continue;
+            if (
+              !Number.isSafeInteger(local.claimAmountCentavos) ||
+              local.claimAmountCentavos < 0
+            )
+              continue;
+            const cloud = cloudRecords.find(
+              (record) => record.cloudId === local.cloudId,
+            );
+            if (
+              !cloud ||
+              cloud.claimAmountCentavos === local.claimAmountCentavos
+            )
+              continue;
+            local.synced = false;
+            local.syncState = "pending";
+            await transaction("readwrite", (store) => store.put(local));
+            queueCloudSync(local);
+          }
+        }
+
         function queueCloudSync(record) {
           if (
             !firebaseClient ||
@@ -3463,7 +3490,9 @@
             records.sort(compareNewest);
           }
           recordCountElements.active.textContent = String(
-            records.filter((record) => !record.claimed).length,
+            records.filter(
+              (record) => !record.claimed && !record.readyForPickup,
+            ).length,
           );
           recordCountElements.ready.textContent = String(
             records.filter(
@@ -3502,7 +3531,7 @@
             if (record.claimed) return false;
             if (recordStatusFilter === "ready") return record.readyForPickup;
             if (recordStatusFilter === "parts") return record.waitingForParts;
-            return true;
+            return !record.readyForPickup;
           });
           const filterLabels = {
             active: "active items",
@@ -3710,7 +3739,7 @@
               const recipient = record.phone.replace(/[^\d+]/g, "");
               const textLink = document.createElement("a");
               textLink.className = "button primary";
-              textLink.href = `sms:${recipient}?body=${encodeURIComponent(createCustomerTextMessage(record))}`;
+              textLink.href = `sms:${recipient}`;
               textLink.setAttribute(
                 "aria-label",
                 `Prepare a text message for ${record.name}`,
@@ -4117,6 +4146,12 @@
           unsubscribeCloudRecords = firebaseClient.subscribeToRecords(
             (records) => {
               cloudRecords = records;
+              backfillClaimAmounts(records).catch((error) =>
+                setMessage(
+                  `Could not sync saved payment amounts: ${error.message}`,
+                  "error",
+                ),
+              );
               renderRecords().catch((error) =>
                 setMessage(
                   `Could not refresh shared records: ${error.message}`,
